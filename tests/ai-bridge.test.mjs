@@ -16,7 +16,8 @@ function fakeAdapter() {
     preview:async v=>rows(v.taxRate>21.7?20:0),
     apply:async v=>{value=v.taxRate;return rows(10);},
     reset:async()=>{value=0;return rows(0);},
-    select:async()=>{},
+    selected:[],
+    async select(code,startYear){this.selected.push([code,startYear]);value=0;},
     series:async(name)=>({name,rows:[{year:2025,value:1}]})
   };
 }
@@ -29,6 +30,19 @@ test('tools validate names and ranges', async () => {
   const preview=await callTool(a,'preview_scenario',{values:{taxRate:22.2}});
   assert.equal(preview.difference[0].result,20);
   assert.ok(TOOLS.every(t=>t.inputSchema.type==='object'));
+});
+
+test('choosing the municipality the page shows keeps the assumptions', async () => {
+  const a=fakeAdapter();
+  await callTool(a,'set_assumptions',{values:{taxRate:22.2}});
+  const same=await callTool(a,'select_municipality',{municipality:'0583'});
+  assert.match(same.note,/redan valda/);
+  assert.deepEqual(same.changed,{taxRate:22.2});
+  await callTool(a,'select_municipality',{municipality:'0583',startYear:2026});
+  assert.deepEqual(a.selected,[]);
+  await callTool(a,'select_municipality',{municipality:'0583',startYear:2022});
+  assert.deepEqual(a.selected,[['0583',2022]]);
+  await assert.rejects(callTool(a,'select_municipality',{municipality:'0583',startYear:2030}),/kan starta/);
 });
 
 test('bridge forwards MCP calls to the connected page and requires the token', async t => {
