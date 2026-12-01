@@ -28,7 +28,7 @@ export const TOOLS=[
     inputSchema:{type:'object',properties:{values:valuesArg,reason:{type:'string'}},required:['values']}},
   {name:'reset_assumptions',description:'Återställ sidans antaganden till grundvärdena.',
     inputSchema:{type:'object',properties:{reason:{type:'string'}}}},
-  {name:'select_municipality',description:'Byt kommun och startår på sidan. Antagandena återställs.',
+  {name:'select_municipality',description:'Byt kommun och startår på sidan. Vid byte återställs antagandena; visar sidan redan kommunen och startåret händer inget, och antagandena står kvar. Utan startYear behålls sidans startår för samma kommun.',
     inputSchema:{type:'object',properties:{municipality:municipalityArg,startYear:{type:'integer',description:'Första prognosåret, till exempel 2026'}},required:['municipality']}},
   {name:'get_results',description:'Sidans nuvarande scenario år för år: befolkning, skatt, bidrag, nettokostnad, resultat, resultat i procent av skatt och bidrag, investering, ränta, skuld och kassa.',
     inputSchema:{type:'object',properties:{}}},
@@ -97,8 +97,12 @@ export async function callTool(adapter,name,args={}) {
       const code=String(args.municipality??'');
       const choice=adapter.municipalities().find(m=>m.code===code);
       if(!choice) throw Error(`Okänd kommun ${code}; se list_municipalities.`);
-      const startYear=args.startYear==null?choice.startYears[0]:Number(args.startYear);
+      const now=adapter.state();
+      const shown=now.municipality===code?now.forecastYears?.[0]:undefined;
+      const startYear=args.startYear==null?(shown??choice.startYears[0]):Number(args.startYear);
       if(!choice.startYears.includes(startYear)) throw Error(`${choice.name} kan starta ${choice.startYears.join(', ')}.`);
+      // Choosing what the page already shows would only throw away the assumptions.
+      if(startYear===shown) return {...now,note:'Kommunen och startåret var redan valda; inget ändrades.'};
       await adapter.select(code,startYear);
       return callTool(adapter,'get_state');
     }
