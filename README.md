@@ -303,6 +303,13 @@ For Claude Code:
 | `get_results` | The page's scenario year by year |
 | `list_series`, `get_series` | Accounts per municipality (SCB), cost growth, SKR 26:28, PKV, Sweden's population, the hindcast |
 
+Whatever the AI sets is marked as the AI's, by chat or bridge alike: a purple
+banner over the results says what it set and why, the scenario line turns purple
+and is called AI-scenariot, and each control it set gets an AI chip. A control the
+user moves becomes the user's. "Behåll som mitt" takes all of it over, "Ångra
+AI:ns ändringar" puts back the values from before. A shared link and the PDF
+keep the mark.
+
 It is all opt-in and local. The link is off until you connect, and the chat sends nothing until you ask. The bridge listens
 on 127.0.0.1 only, makes no outgoing requests, holds no API keys, and needs the
 token from both the page and HTTP clients. The page sends only to the address you
