@@ -67,7 +67,7 @@ body.picking main>:not(#start-view){display:none!important}
 .back-link{display:inline-block;font-size:12px;color:var(--green);text-decoration:none;margin-bottom:18px}
 .back-link:hover{text-decoration:underline}
 /* Scenario buttons */
-.heading-actions{display:flex;gap:12px}
+.heading-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 12px}.heading-actions .text-button{white-space:nowrap}
 .preset-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .preset-button{border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:11px;cursor:pointer}
 .preset-button:hover{border-color:var(--green)}
