@@ -188,8 +188,27 @@
     <footer><span>KOEKMO · <span id="municipality-footer">Motala</span> / 2026 · <a href="utjamning.html">Så fungerar utjämningen</a> · <a href="LICENSE.txt">MIT-licens</a></span><span>Oberoende forskningsprototyp · Ingen officiell kommunprognos</span></footer>
   </main>
   <aside id="ai-panel" class="ai-panel" aria-labelledby="ai-panel-title" hidden>
-    <div class="ai-panel-heading"><div><p class="eyebrow">LOKAL KOPPLING</p><h2 id="ai-panel-title">Koppla till AI</h2></div><button id="ai-close" type="button" class="text-button" aria-label="Stäng AI-menyn">Stäng ✕</button></div>
-    <p class="small muted">Av tills du kopplar. Ett AI-program på din dator kan då läsa antagandena och serierna, pröva scenarier och ändra sidan. Sidan skickar bara till adressen du anger.</p>
+    <div class="ai-panel-heading"><div><p class="eyebrow">LOKAL KOPPLING</p><h2 id="ai-panel-title">AI på din dator</h2></div><button id="ai-close" type="button" class="text-button" aria-label="Stäng AI-menyn">Stäng ✕</button></div>
+    <p class="small muted">Av tills du använder det. En AI kan läsa antagandena och serierna, pröva scenarier och ändra sidan. Sidan skickar bara till adressen du anger.</p>
+    <h3 class="ai-section-title">Chatta med en lokal modell</h3>
+    <p class="small muted">Ange adressen till en modellserver med OpenAI-kompatibelt API, till exempel <code>llama-server</code> (llama.cpp), LM Studio eller Ollama. Servern ska tillåta sidan (CORS) och kunna anropa verktyg.</p>
+    <label class="select-label" for="ai-llm-address">Modellens adress</label>
+    <input id="ai-llm-address" type="url" value="http://127.0.0.1:8080" autocomplete="off" spellcheck="false">
+    <p id="ai-llm-remote" class="small warning-text" hidden>Adressen är inte den egna datorn. Frågor, sidans siffror och verktygens svar skickas dit.</p>
+    <details class="ai-more small"><summary>Modellnamn och API-nyckel</summary>
+      <label class="select-label" for="ai-llm-model">Modellnamn (tomt: serverns första)</label>
+      <input id="ai-llm-model" type="text" autocomplete="off" spellcheck="false">
+      <label class="select-label" for="ai-llm-key">API-nyckel (oftast ingen)</label>
+      <input id="ai-llm-key" type="password" autocomplete="off" spellcheck="false">
+    </details>
+    <ol id="ai-chat" class="ai-chat small" aria-live="polite"></ol>
+    <form id="ai-chat-form" class="ai-chat-form">
+      <label class="select-label" for="ai-chat-input">Fråga</label>
+      <textarea id="ai-chat-input" rows="3" placeholder="Vad händer med resultatet om skatten höjs 50 öre?"></textarea>
+      <div class="ai-chat-actions"><button id="ai-chat-send" type="submit" class="button">Skicka</button><button id="ai-chat-new" type="button" class="text-button">Ny chatt</button></div>
+    </form>
+    <p id="ai-chat-status" class="small muted" aria-live="polite"></p>
+    <h3 class="ai-section-title">Eller koppla ett MCP-program via bryggan</h3>
     <ol class="ai-steps small">
       <li>Starta bryggan på din dator: <code>node mcp/bridge.ts</code>. Den skriver ut adress och token.</li>
       <li>Klistra in adress och token här och välj Koppla.</li>

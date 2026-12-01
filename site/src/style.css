@@ -120,6 +120,21 @@ details.assumption-group .slider:last-child{border-bottom:0}
 .ai-panel input[type=url],.ai-panel input[type=password]{width:100%;border:1px solid var(--line);border-radius:7px;background:#f7f8f4;padding:9px;font-size:12px;margin:7px 0 10px}
 .ai-panel .warning-text{color:var(--red);margin:0 0 8px}
 .ai-panel #ai-status:empty{display:none}
+.ai-section-title{font-size:13px;margin:20px 0 4px;padding-top:16px;border-top:1px solid var(--line)}
+.ai-panel input[type=text],.ai-panel textarea{width:100%;border:1px solid var(--line);border-radius:7px;background:#f7f8f4;padding:9px;font-size:12px;margin:7px 0 10px;font-family:inherit}
+.ai-panel textarea{resize:vertical}
+.ai-more{margin:0 0 10px;color:var(--muted)}
+.ai-more summary{cursor:pointer;margin-bottom:6px}
+.ai-chat{list-style:none;padding:0;margin:6px 0 0}
+.ai-chat:empty{display:none}
+.ai-chat li{margin:0 0 8px;padding:8px 10px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-chat .user{background:#eef3ee;margin-left:24px}
+.ai-chat .assistant{border:1px solid var(--line)}
+.ai-chat .tool{padding:0 10px;margin-bottom:4px;color:var(--muted);font-size:11px}
+.ai-chat .error{color:var(--red);border:1px solid var(--line)}
+.ai-chat-form{margin-top:8px}
+.ai-chat-actions{display:flex;align-items:center;gap:12px}
+.ai-panel #ai-chat-status:empty{display:none}
 .ai-log-title{font-size:12px;margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line)}
 .ai-log{padding-left:16px;margin:8px 0 0;color:var(--muted)}
 .ai-log li{margin-bottom:4px}

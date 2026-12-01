@@ -6,6 +6,7 @@ import {modelicaSource} from './modelica-adapter.js';
 import {openScenarioReport} from './pdf-report.js';
 import {createModelView} from './model-view.js';
 import {connect as connectAi,isLoopback} from './ai-link.js';
+import {createChat} from './ai-chat.js';
 const $=id=>document.getElementById(id),nf=new Intl.NumberFormat('sv-SE',{maximumFractionDigits:0}),nf1=new Intl.NumberFormat('sv-SE',{maximumFractionDigits:1}),
   unsignedZero=text=>/^[−-]0(,0+)?$/.test(text)?text.slice(1):text,  // a stock that is paid off is 0, not −0
   fmt=x=>unsignedZero(nf.format(x)),decimal=x=>unsignedZero(nf1.format(x));
@@ -1186,26 +1187,31 @@ function toOverrides(values){
   }));
 }
 function logAi(text){$('ai-log-empty').hidden=true;const item=document.createElement('li');item.textContent=`${new Date().toLocaleTimeString('sv-SE')} ${text}`;$('ai-log').prepend(item);while($('ai-log').children.length>30)$('ai-log').lastChild.remove();}
+// Before a municipality is chosen the page shows the overview and has no scenario: say so, and point to select_municipality.
+const NOTHING_CHOSEN='Ingen kommun är vald: sidan visar översikten. Välj en med select_municipality.';
+const chosen=()=>{if(!b)throw Error(NOTHING_CHOSEN);};
 const aiAdapter={
-  state:()=>({municipality:activeMunicipality,name:municipalities[activeMunicipality].name,baseYear:b.baseYear,
+  state:()=>!b?{municipality:null,note:NOTHING_CHOSEN}:({municipality:activeMunicipality,name:municipalities[activeMunicipality].name,baseYear:b.baseYear,
     forecastYears:[b.baseYear+1,b.baseYear+b.assumptions.years],
     revenue:path?`SKR:s kommunvisa intäkter (${path.vintage})`:b.planningInputs?'SKR:s årsvisa antaganden':'Illustrativa antaganden',
     timeModel:'kontinuerlig tid (Kommunekonomi.Continuous.Economy): flöden under året, årsvärden vid bokslutet',
     changed:Object.fromEntries(assumptionList().filter(a=>a.changed).map(a=>[a.key,a.value]))}),
   municipalities:()=>Object.entries(municipalities).map(([code,{name,firstYears}])=>({code,name,startYears:firstYears})),
-  assumptions:assumptionList,
+  assumptions:()=>{chosen();return assumptionList();},
   results:()=>run?.rows??null,
   async preview(values){
+    chosen();
     const [result]=await engine.simulateMany(b,history,[{overrides:{...overrides,...toOverrides(values)},revenuePath:path}]);
     if(result.error) throw Error(result.error);
     return result.run.rows;
   },
   async apply(values,reason){
+    chosen();
     Object.assign(overrides,toOverrides(values));$('preset').value='custom';syncControls();
     logAi(`Ändrade ${Object.entries(values).map(([k,v])=>`${k} = ${v}`).join(', ')}${reason?`: ${reason}`:''}`);
     await settled();return run.rows;
   },
-  async reset(reason){overrides={};$('preset').value='base';syncControls();logAi(`Återställde antagandena${reason?`: ${reason}`:''}`);await settled();return run.rows;},
+  async reset(reason){chosen();overrides={};$('preset').value='base';syncControls();logAi(`Återställde antagandena${reason?`: ${reason}`:''}`);await settled();return run.rows;},
   async select(code,startYear){
     const url=new URL(location.href);url.search='';url.searchParams.set('kommun',code);if(startYear!==2026)url.searchParams.set('start',startYear);
     window.history.pushState(null,'',url);openMunicipality(code,startYear);logAi(`Valde ${municipalities[code].name}, start ${startYear}`);await settled();
@@ -1213,6 +1219,7 @@ const aiAdapter={
   async series(name,code){
     code=code??activeMunicipality;
     if(['skrPlanning','skrRevenue'].includes(name)){
+      chosen();
       if(code!==activeMunicipality) throw Error('SKR-serierna gäller kommunen sidan visar; välj den först med select_municipality.');
       if(name==='skrPlanning') return b.planningInputs?{municipality:code,unit:'procent per år',sources:b.planningInputs.sources,rows:b.planningInputs.rows}:{municipality:code,rows:[],note:'Planeringsunderlagen är avstängda eller saknas för perioden.'};
       return path?{municipality:code,unit:'mnkr; befolkning 1 november året före',vintage:path.vintage,source:path.source??path.provenance?.workbook,rows:path.rows}:{municipality:code,rows:[],note:'Ingen SKR-bana för kommunen och perioden.'};
@@ -1241,7 +1248,7 @@ function setupAiLink(){
     $('ai-toggle').setAttribute('aria-expanded',String(open));
     document.body.classList.toggle('ai-open',open);
     try{localStorage.setItem('koekmo.ai-panel',open?'open':'closed');}catch{}
-    if(focus)(open?$('ai-address'):$('ai-toggle')).focus();
+    if(focus)(open?$('ai-chat-input'):$('ai-toggle')).focus();
   };
   $('ai-toggle').onclick=()=>show($('ai-panel').hidden,true);
   $('ai-close').onclick=()=>show(false,true);
@@ -1259,6 +1266,43 @@ function setupAiLink(){
       try{localStorage.setItem('koekmo.ai-address',address);}catch{}
       $('ai-status').textContent='Kopplar …';
     }catch(e){status('error',e.message);}
+  };
+  setupAiChat();
+}
+// The page's own chat with a model server the user runs (ai-chat.js). The conversation lives until Ny chatt or a new
+// address, model or key; a running question can be stopped.
+const CHANGING_TOOLS=['set_assumptions','reset_assumptions','select_municipality'];
+function setupAiChat(){
+  let chat=null,settings='',running=null;
+  const fields=['ai-llm-address','ai-llm-model'];
+  try{for(const id of fields)$(id).value=localStorage.getItem(`koekmo.${id}`)??$(id).value;}catch{}
+  const line=(kind,text)=>{const item=document.createElement('li');item.className=kind;item.textContent=text;$('ai-chat').append(item);item.scrollIntoView({block:'nearest'});return item;};
+  const busy=on=>{$('ai-chat-send').textContent=on?'Avbryt':'Skicka';$('ai-chat-input').disabled=on;$('ai-chat-status').textContent=on?'Modellen arbetar …':'';};
+  const checkAddress=()=>{$('ai-llm-remote').hidden=isLoopback($('ai-llm-address').value.trim());};
+  $('ai-llm-address').oninput=checkAddress;checkAddress();
+  $('ai-chat-new').onclick=()=>{running?.abort();chat=null;$('ai-chat').replaceChildren();$('ai-chat-input').focus();};
+  $('ai-chat-input').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('ai-chat-form').requestSubmit();}};
+  $('ai-chat-form').onsubmit=async e=>{
+    e.preventDefault();
+    if(running){running.abort();return;}
+    const text=$('ai-chat-input').value.trim();
+    if(!text)return;
+    const address=$('ai-llm-address').value.trim(),model=$('ai-llm-model').value.trim(),apiKey=$('ai-llm-key').value.trim();
+    const now=JSON.stringify([address,model,apiKey]);
+    try{
+      if(chat&&settings!==now)line('tool','Ny adress, modell eller nyckel: samtalet börjar om.');
+      if(!chat||settings!==now){chat=createChat({address,model,apiKey,adapter:aiAdapter,onTool:({name,error})=>{
+        line('tool',`→ ${name}${error?` (fel: ${error})`:''}`);
+        if(!CHANGING_TOOLS.includes(name))logAi(`${name}${error?` (fel: ${error})`:''}`);
+      }});settings=now;}
+      try{for(const id of fields)localStorage.setItem(`koekmo.${id}`,$(id).value.trim());}catch{}
+    }catch(err){$('ai-chat-status').textContent=`Fel: ${err.message}`;return;}
+    line('user',text);$('ai-chat-input').value='';
+    running=new AbortController();busy(true);
+    const current=chat; // Ny chatt during a question drops its answer
+    try{const answer=await current.send(text,{signal:running.signal});if(chat===current)line('assistant',answer||'(Modellen svarade utan text.)');}
+    catch(err){if(chat===current)line('error',err.name==='AbortError'?'Avbruten.':`Fel: ${err.message}`);}
+    finally{running=null;busy(false);$('ai-chat-input').focus();}
   };
 }
 const SHARE_VERSION=1;
