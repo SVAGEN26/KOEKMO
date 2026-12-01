@@ -7,6 +7,7 @@ import {openScenarioReport} from './pdf-report.js';
 import {createModelView} from './model-view.js';
 import {connect as connectAi,isLoopback} from './ai-link.js';
 import {createChat,markdown,withoutThinking} from './ai-chat.js';
+import {checkState,scenarioFile,readScenarioFile} from './scenario-file.js';
 const $=id=>document.getElementById(id),nf=new Intl.NumberFormat('sv-SE',{maximumFractionDigits:0}),nf1=new Intl.NumberFormat('sv-SE',{maximumFractionDigits:1}),
   unsignedZero=text=>/^[−-]0(,0+)?$/.test(text)?text.slice(1):text,  // a stock that is paid off is 0, not −0
   fmt=x=>unsignedZero(nf.format(x)),decimal=x=>unsignedZero(nf1.format(x));
@@ -303,13 +304,16 @@ function selectPeriod(firstYear,settings={}) {
   if(!motala) renderMunicipalityEvidence(period);
   updatePeriod();
 }
-function selectMunicipality(code,firstYear=null) {
-  if(code!==activeMunicipality) for(const id of savedControlIds) {
+function defaultControls(){
+  for(const id of savedControlIds) {
     const control=$(id);
     if(control.type==='checkbox') control.checked=control.defaultChecked;
     else if(control.tagName==='SELECT') control.selectedIndex=Math.max(0,[...control.options].findIndex(option=>option.defaultSelected));
     else control.value=control.defaultValue;
   }
+}
+function selectMunicipality(code,firstYear=null) {
+  if(code!==activeMunicipality) defaultControls();
   activeMunicipality=code;
   const {name,packageName,firstYears}=municipalities[code],motala=code===DEFAULT_MUNICIPALITY;
   $('municipality').value=code;
@@ -1253,10 +1257,7 @@ const aiAdapter={
     await settled();return run.rows;
   },
   async reset(reason){chosen();overrides={};aiChanges={};$('preset').value='base';syncControls();logAi(`Återställde antagandena${reason?`: ${reason}`:''}`);await settled();return run.rows;},
-  async select(code,startYear){
-    const url=new URL(location.href);url.search='';url.searchParams.set('kommun',code);if(startYear!==2026)url.searchParams.set('start',startYear);
-    window.history.pushState(null,'',url);openMunicipality(code,startYear);logAi(`Valde ${municipalities[code].name}, start ${startYear}`);await settled();
-  },
+  async select(code,startYear){goTo(code,startYear);logAi(`Valde ${municipalities[code].name}, start ${startYear}`);await settled();},
   async series(name,code){
     code=code??activeMunicipality;
     if(['skrPlanning','skrRevenue'].includes(name)){
@@ -1401,17 +1402,26 @@ function setupAiChat(){
   };
 }
 const SHARE_VERSION=1;
+// The model options the user changed from the page's defaults.
+function changedControls(){
+  return Object.fromEntries(savedControlIds.filter($).map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value])
+    .filter(([id,value])=>{const el=$(id);return el.type==='checkbox'?value!==el.defaultChecked:el.tagName==='SELECT'?el.selectedIndex!==Math.max(0,[...el.options].findIndex(o=>o.defaultSelected)):value!==el.defaultValue;}));
+}
+const aiReasons=()=>Object.fromEntries(aiKeys().map(k=>[k,aiChanges[k].reason??'']));
+const knownState=()=>({keys:new Set([...definitions,...advanced].map(d=>d[0])),controlIds:savedControlIds,presets});
+function goTo(code,startYear){
+  const url=new URL(location.href);url.search='';url.searchParams.set('kommun',code);if(startYear!==2026)url.searchParams.set('start',startYear);
+  window.history.pushState(null,'',url);openMunicipality(code,startYear);
+}
 function shareUrl(){
   const url=new URL(location.href);
   url.search='';url.hash='';
   url.searchParams.set('kommun',activeMunicipality);
   url.searchParams.set('start',b.baseYear+1);
   url.searchParams.set('slut',b.baseYear+b.assumptions.years);
-  const controls=Object.fromEntries(savedControlIds.filter($).map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value])
-    .filter(([id,value])=>{const el=$(id);return el.type==='checkbox'?value!==el.defaultChecked:el.tagName==='SELECT'?el.selectedIndex!==Math.max(0,[...el.options].findIndex(o=>o.defaultSelected)):value!==el.defaultValue;}));
-  const ai=aiKeys();
+  const controls=changedControls(),ai=aiReasons();
   const state={v:SHARE_VERSION,p:$('preset').value,o:overrides,c:controls,...(resultTarget()!=null?{t:resultTarget()}:{}),
-    ...(ai.length?{a:Object.fromEntries(ai.map(k=>[k,aiChanges[k].reason??'']))}:{})};
+    ...(Object.keys(ai).length?{a:ai}:{})};
   if(state.p==='base'&&!Object.keys(overrides).length&&!Object.keys(controls).length&&state.t===undefined) return url;
   url.searchParams.set('s',btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(state)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));
   return url;
@@ -1422,12 +1432,7 @@ function readShared(text){
     // UTF-8 inside base64: the AI's reasons are Swedish text. Older links are plain ASCII and read the same.
     const state=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(text.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
     if(state?.v!==SHARE_VERSION) return null;
-    const keys=new Set([...definitions,...advanced].map(d=>d[0]));
-    const o=Object.fromEntries(Object.entries(state.o??{}).filter(([k,v])=>keys.has(k)&&Number.isFinite(v)));
-    const c=Object.fromEntries(Object.entries(state.c??{}).filter(([k,v])=>savedControlIds.includes(k)&&['string','boolean'].includes(typeof v)));
-    const p=state.p in presets||state.p==='custom'?state.p:'base';
-    const a=Object.fromEntries(Object.entries(state.a??{}).filter(([k,v])=>k in o&&typeof v==='string').map(([k,v])=>[k,v.slice(0,300)]));
-    return {o,c,p,a,t:Number.isFinite(state.t)?state.t:null};
+    return checkState(state,knownState());
   }catch(e){return null;}
 }
 function applyShared(state,firstYear,endYear){
@@ -1623,6 +1628,33 @@ async function boot(){try{
     const button=event.target.closest('[data-apply]');
     if(!button) return;
     overrides[button.dataset.apply]=Number(button.dataset.value);$('preset').value='custom';syncControls();draw();
+  };
+  $('save-file').onclick=()=>{
+    if(!b) return;
+    const file=scenarioFile({municipality:activeMunicipality,name:municipalities[activeMunicipality].name,startYear:b.baseYear+1,
+      endYear:b.baseYear+b.assumptions.years,preset:$('preset').value,overrides,controls:changedControls(),target:resultTarget(),ai:aiReasons()});
+    download(`${municipalities[activeMunicipality].packageName.toLowerCase()}-${b.baseYear+1}-antaganden.json`,JSON.stringify(file,null,2),'application/json');
+    $('share-status').textContent='Antagandena är sparade som JSON.'+(customPath?' Ett importerat SKR-underlag följer inte med.':'');
+  };
+  $('open-file').onclick=()=>$('scenario-file').click();
+  $('scenario-file').onchange=async()=>{
+    const [file]=$('scenario-file').files;
+    $('scenario-file').value='';
+    if(!file) return;
+    try{
+      const loaded=readScenarioFile(await file.text(),{municipalities,...knownState()});
+      defaultControls();$('result-target').value='';
+      goTo(loaded.municipality,loaded.startYear);
+      applyShared(loaded,b.baseYear+1,loaded.endYear);
+      // The ranges depend on the municipality and options: check the values against the controls they now meet.
+      const skipped=[...loaded.skipped];
+      for(const a of assumptionList()) if(a.key in loaded.o&&(a.value<a.min-1e-9||a.value>a.max+1e-9)){
+        skipped.push(`${a.label} ${a.value} (utanför ${a.min}–${a.max})`);delete overrides[a.key];delete aiChanges[a.key];
+      }
+      if(skipped.length>loaded.skipped.length){$('preset').value=Object.keys(overrides).some(changedKey)?'custom':'base';syncControls();draw();}
+      $('share-status').textContent=`Öppnade ${file.name}: ${municipalities[loaded.municipality].name}, ${Object.keys(overrides).length} ändrade antaganden.`
+        +(skipped.length?` Hoppade över: ${skipped.join('; ')}.`:'');
+    }catch(e){$('share-status').textContent=`Kunde inte öppna ${file.name}: ${e.message}`;}
   };
   $('share').onclick=async()=>{
     if(!b) return;

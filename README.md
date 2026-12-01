@@ -119,6 +119,12 @@ extended the grants' sum, which stood still at about 1 150 mnkr and gave −354.
 - **Shareable address.** The address always describes the scenario on screen:
   municipality, period, changed assumptions and options (`s=`). "Kopiera länk"
   copies it. An imported SKR file is not part of the link.
+- **Scenario files.** "Spara fil" saves the same scenario as a small JSON file
+  (`kind: "koekmo-scenario"`): municipality, period, preset, changed assumptions
+  in model units, options, result target and the AI's reasons. "Öppna fil…"
+  opens it again, or the full "Hämta scenario JSON" export, and runs the model.
+  Assumptions the model no longer has, options the page no longer offers, and
+  values outside a control's range are left out and named.
 - **Comparison.** Save named runs in the browser and compare them; "Varför
   skiljer sig banorna?" splits the difference into revenue and costs per year.
   The comparison tab shows the latest accounts and SKR 26:28 for the
