@@ -42,3 +42,11 @@ test('report escapes imported labels and preserves a frozen parameter snapshot',
  assert.equal(JSON.stringify(snapshot()),before);
  assert.throws(()=>buildScenarioReport({baseline:b}),/beräknat scenario/);
 });
+test('a scenario the AI set says so, with what it set and why, escaped',{skip},()=>{
+ const state=snapshot({taxRate:22.2});
+ const plain=buildScenarioReport(state);
+ assert.doesNotMatch(plain,/AI-scenario/);assert.match(plain,/Scenariot: grön linje/);
+ const html=buildScenarioReport({...state,ai:[{key:'taxRate',label:'Kommunal skattesats',value:22.2,unit:'%',reason:'Prov <b>'}]});
+ assert.match(html,/<strong>AI-scenario\.<\/strong> AI har satt kommunal skattesats till 22,2 %\. Skäl: Prov &lt;b&gt;/);
+ assert.match(html,/AI-scenariot: lila linje/);assert.match(html,/Lila linje: AI-scenariot/);
+});

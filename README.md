@@ -258,16 +258,35 @@ run in the staged compiler by `tests/jit-continuous.test.mjs`.
 
 An AI assistant can work in the page you have open, the way it works in OMEdit:
 read the assumptions and the series, try scenarios and change the page while you
-watch. A page cannot listen for connections, so a small local bridge sits between
-the assistant (MCP) and the page:
+watch. There are two ways in, both under "AI" at the top right.
+
+**Chat with a local model.** Give the address of a model server with an
+OpenAI-compatible API (`/v1/chat/completions` with tools), such as llama.cpp's
+`llama-server`, LM Studio or Ollama, and ask in the panel. The page sends the
+question and the tools to that address, runs each tool call itself and sends the
+result back until the model answers. No bridge is needed. The server must allow
+the page's origin (llama-server allows all by default; Ollama needs
+`OLLAMA_ORIGINS`, LM Studio its CORS switch) and its chat template must support
+tool calls. Model name and API key are optional; without a name the page takes
+the first model the server lists. The answer and the model's reasoning stream in
+as they are written; each tool call can be opened to show its values and result.
+Each question carries what the page shows, and what you changed on it since the
+last answer, so you can move a control and ask why. The chat is in
+`site/src/ai-chat.js`.
+
+```sh
+llama-server -m Qwen3.8-27B-Q3_K_M.gguf --port 8080   # then give http://127.0.0.1:8080 in the panel
+```
+
+**Connect an MCP client through the bridge.** A page cannot listen for
+connections, so a small local bridge sits between the assistant (MCP) and the page:
 
 ```sh
 node mcp/bridge.ts            # prints the page address, a token and http://127.0.0.1:8765/mcp
 node mcp/bridge.ts --stdio    # MCP over stdin/stdout, for clients that start the bridge
 ```
 
-In the page, press "AI" at the top right. A panel opens on the right; give the
-address and token there and press Koppla. The panel stays open beside the
+In the panel, give the bridge's address and token and press Koppla. The panel stays open beside the
 charts on a wide screen and lists the calls the assistant makes. The assistant connects to
 `http://127.0.0.1:8765/mcp` with `Authorization: Bearer <token>`, or starts the
 bridge with `--stdio` (give it a fixed `--token` so you can type it in the page).
@@ -284,7 +303,14 @@ For Claude Code:
 | `get_results` | The page's scenario year by year |
 | `list_series`, `get_series` | Accounts per municipality (SCB), cost growth, SKR 26:28, PKV, Sweden's population, the hindcast |
 
-It is all opt-in and local. The link is off until you connect. The bridge listens
+Whatever the AI sets is marked as the AI's, by chat or bridge alike: a purple
+banner over the results says what it set and why, the scenario line turns purple
+and is called AI-scenariot, and each control it set gets an AI chip. A control the
+user moves becomes the user's. "Behåll som mitt" takes all of it over, "Ångra
+AI:ns ändringar" puts back the values from before. A shared link and the PDF
+keep the mark.
+
+It is all opt-in and local. The link is off until you connect, and the chat sends nothing until you ask. The bridge listens
 on 127.0.0.1 only, makes no outgoing requests, holds no API keys, and needs the
 token from both the page and HTTP clients. The page sends only to the address you
 give, and warns when that is not this computer. The page runs every tool with its

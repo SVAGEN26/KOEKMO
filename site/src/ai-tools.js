@@ -1,6 +1,14 @@
 // Tools an AI assistant can call to work with the scenario lab: what can be set, try scenarios, read series.
-// Written once and used by the page (through the local bridge, mcp/bridge.ts) and by tests.
+// Written once and used by the page (through the local bridge, mcp/bridge.ts, or its own chat, ai-chat.js) and by tests.
 // The tools only call the adapter the page provides; no model text or code from the assistant reaches the compiler.
+
+// What the assistant should know and how it should work; the bridge (MCP) and the page's own chat (ai-chat.js) both send it.
+export const INSTRUCTIONS='Scenariolabb för kommunekonomin i Östergötlands 13 kommuner. Verktygen arbetar i den sida användaren har öppen: '
+  +'börja med get_state och list_assumptions, pröva med preview_scenario och visa med set_assumptions.';
+export const GUIDANCE='Börja med get_state och list_assumptions och läs förklaringarna. Hämta utfall med get_series (accounts) om historiken behövs. '
+  +'Pröva alternativ med preview_scenario och jämför resultat, skuld och kassa. Visa det scenario du rekommenderar med set_assumptions '
+  +'och ett kort skäl. Säg vilka antaganden som avgör slutsatsen och att modellen inte är en prognos att lita på framför enklare: '
+  +'i bakåttestet slår den "basårets resultatandel kvar" bara de tre första åren (get_series hindcast).';
 
 const municipalityArg={type:'string',description:'Kommunkod, till exempel 0583 (Motala) eller 0580 (Linköping)'};
 const valuesArg={type:'object',description:'Antaganden som nyckel och värde, i samma enheter som reglagen på sidan (list_assumptions). '+

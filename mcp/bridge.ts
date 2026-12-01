@@ -12,7 +12,9 @@ import {createServer} from 'node:http';
 import type {IncomingMessage, ServerResponse} from 'node:http';
 import {randomBytes, timingSafeEqual} from 'node:crypto';
 import {createInterface} from 'node:readline';
-import {TOOLS} from '../site/src/ai-tools.js';
+import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
+import {TOOLS,INSTRUCTIONS,GUIDANCE} from '../site/src/ai-tools.js';
 
 type Json = null | boolean | number | string | Json[] | {[key: string]: Json};
 type Message = {jsonrpc?: string; id?: string | number | null; method?: string; params?: {[key: string]: any}};
@@ -93,8 +95,7 @@ export function createBridge(options: ReturnType<typeof parseArgs>) {
         case 'initialize':
           return reply({protocolVersion: PROTOCOLS.includes(params.protocolVersion) ? params.protocolVersion : PROTOCOLS[0],
             capabilities: {tools: {listChanged: false}, prompts: {listChanged: false}}, serverInfo: SERVER_INFO,
-            instructions: 'Scenariolabb för kommunekonomin i Östergötlands 13 kommuner. Verktygen arbetar i den sida användaren har öppen: '
-              + 'börja med get_state och list_assumptions, pröva med preview_scenario och visa med set_assumptions.'});
+            instructions: INSTRUCTIONS});
         case 'ping': return reply({});
         case 'tools/list': return reply({tools: TOOLS as unknown as Json});
         case 'tools/call': {
@@ -114,11 +115,7 @@ export function createBridge(options: ReturnType<typeof parseArgs>) {
           if (params.name !== 'scenario_lab') throw Error('Okänd prompt');
           const question = params.arguments?.question ?? 'Hur påverkar skattesats, investeringar och ränta resultatet och skulden?';
           return reply({description: 'Scenariolabb', messages: [{role: 'user', content: {type: 'text', text:
-            `Du arbetar i KOEKMO:s sida via verktygen. Fråga: ${question}\n`
-            + 'Börja med get_state och list_assumptions och läs förklaringarna. Hämta utfall med get_series (accounts) om historiken behövs. '
-            + 'Pröva alternativ med preview_scenario och jämför resultat, skuld och kassa. Visa det scenario du rekommenderar med set_assumptions '
-            + 'och ett kort skäl. Säg vilka antaganden som avgör slutsatsen och att modellen inte är en prognos att lita på framför enklare: '
-            + 'i bakåttestet slår den "basårets resultatandel kvar" bara de tre första åren (get_series hindcast).'}}]});
+            `Du arbetar i KOEKMO:s sida via verktygen. Fråga: ${question}\n${GUIDANCE}`}}]});
         }
         default:
           return {jsonrpc: '2.0', id, error: {code: -32601, message: `Method not found: ${method}`}};
@@ -257,7 +254,8 @@ async function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main().catch(error => {
+// Compare paths, not URLs: on Windows argv[1] is C:\…\bridge.ts and the URL file:///C:/…/bridge.ts.
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) main().catch(error => {
   log(String(error.message ?? error));
   process.exit(1);
 });

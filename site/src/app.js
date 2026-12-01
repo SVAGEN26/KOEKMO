@@ -6,6 +6,7 @@ import {modelicaSource} from './modelica-adapter.js';
 import {openScenarioReport} from './pdf-report.js';
 import {createModelView} from './model-view.js';
 import {connect as connectAi,isLoopback} from './ai-link.js';
+import {createChat,markdown,withoutThinking} from './ai-chat.js';
 const $=id=>document.getElementById(id),nf=new Intl.NumberFormat('sv-SE',{maximumFractionDigits:0}),nf1=new Intl.NumberFormat('sv-SE',{maximumFractionDigits:1}),
   unsignedZero=text=>/^[−-]0(,0+)?$/.test(text)?text.slice(1):text,  // a stock that is paid off is 0, not −0
   fmt=x=>unsignedZero(nf.format(x)),decimal=x=>unsignedZero(nf1.format(x));
@@ -290,6 +291,7 @@ function selectPeriod(firstYear,settings={}) {
   b={...b,municipality:activeMunicipality,rateEpisodes:rateStress.episodes,investmentPlan:investmentPlanFor(activeMunicipality,year),liquidity:liquidityFor(liquidityTable,activeMunicipality),migrationBasis:migrationBasis(migrationGroups,activeMunicipality,year),assumptions:{migrationGroupWeight:MIGRATION_GROUP_WEIGHT,costDrift:0,grantIncrease:0,inflationShock:0,inflationPersistence:0.5,inflationWagePassThrough:0.4,inflationPensionPassThrough:8,inflationRateResponse:0.5,inflationGrantCompensation:0,stormCost:0,stormYear:2,rateShock:0,rateShockMonth:1,rateFixingYears:rateFixing(rateFixingTable,activeMunicipality,year).years,...b.assumptions}};
   history=period.history;
   overrides={...settings.overrides};
+  aiChanges={...settings.ai};
   customPath=settings.customPath;
   $('preset').value=settings.preset??'base';
   $('start-year').value=firstYear;
@@ -365,16 +367,45 @@ function makeGroups(defs){
   container.innerHTML=assumptionGroups.map(([id,title,sub,keys])=>`<details class="assumption-group" data-group="${id}"${open.has(id)?' open':''}><summary><span class="group-title">${title}<small>${sub}</small></span><span class="group-changes" data-changes="${id}"></span><button type="button" class="text-button group-reset" data-reset="${id}" hidden aria-label="Återställ ${title.toLowerCase()}">↺</button></summary>${keys.filter(k=>byKey.has(k)).map(k=>sliderMarkup(byKey.get(k))).join('')}</details>`).join('');
 }
 const changedKey=k=>overrides[k]!==undefined&&Math.abs(overrides[k]-b.assumptions[k])>1e-9;
+// Assumptions the AI set (ai-tools.js through aiAdapter.apply): key → the value it set, the value before and its reason.
+// The mark lasts while the value is what the AI set; once the user moves the control, the value is the user's.
+let aiChanges={};
+const AI_COLOR='#6a4c93',SCENARIO_COLOR='#17634e';
+const aiKeys=()=>Object.keys(aiChanges).filter(k=>overrides[k]!==undefined&&Math.abs(overrides[k]-aiChanges[k].value)<1e-9&&changedKey(k));
+const scenarioLine=()=>aiKeys().length?{name:'AI-scenariot',color:AI_COLOR,ai:true}:{name:'Scenariot',color:SCENARIO_COLOR};
+function aiSummary(){
+  const list=new Map(assumptionList().map(a=>[a.key,a]));
+  return aiKeys().map(k=>({key:k,label:list.get(k)?.label??k,value:list.get(k)?.value,unit:list.get(k)?.unit??'',reason:aiChanges[k].reason??''}));
+}
+function renderAiScenario(){
+  const items=aiSummary();
+  $('ai-scenario').hidden=!items.length;
+  if(!items.length) return;
+  const reasons=[...new Set(items.map(i=>i.reason).filter(Boolean))];
+  $('ai-scenario-text').textContent=`AI har satt ${items.map(i=>`${i.label.toLowerCase()} till ${decimal(i.value)} ${i.unit}`.trim()).join(', ')}.`
+    +(reasons.length?` Skäl: ${reasons.join(' ')}`:'')+' Scenariot är lila i diagrammen.';
+}
 function syncGroups(){
+  const active=new Set(aiKeys());
+  for(const k of Object.keys(aiChanges)) if(!active.has(k)) delete aiChanges[k];
+  for(const [k] of [...definitions,...advanced]){
+    const slider=$(k)?.closest('.slider');
+    if(!slider) continue;
+    slider.classList.toggle('ai-set',active.has(k));
+    slider.querySelector('label').title=active.has(k)?`Satt av AI${aiChanges[k].reason?`: ${aiChanges[k].reason}`:''}`:'';
+  }
   for(const [id,,,keys] of assumptionGroups){
     const n=keys.filter(changedKey).length,label=document.querySelector(`[data-changes="${id}"]`);
     if(!label) continue;
-    label.textContent=n?`${n} ändrad${n>1?'e':''}`:'';
+    const ai=keys.filter(k=>active.has(k)).length;
+    label.textContent=n?`${n} ändrad${n>1?'e':''}${ai?`, ${ai} av AI`:''}`:'';
+    label.classList.toggle('ai',ai>0);
     document.querySelector(`[data-reset="${id}"]`).hidden=!n;
   }
   const value=$('preset').value;
   for(const button of $('preset-buttons').children) button.setAttribute('aria-pressed',String(button.dataset.preset===value));
-  $('preset-status').textContent=value==='custom'?'Eget scenario: du har ändrat antagandena.':'';
+  $('preset-status').textContent=active.size?'AI-scenario: antaganden märkta AI är satta av AI.':value==='custom'?'Eget scenario: du har ändrat antagandena.':'';
+  renderAiScenario();
 }
 // `editing` is the field the user is typing in. Rewriting its value mid-edit drops a trailing decimal point ("2." → "2").
 function syncControls(editing=null){for(const [k] of [...definitions,...advanced]){const value=(overrides[k]??b.assumptions[k])-(sourcedRate(k)?b.assumptions[k]:0);if($(k)!==editing)$(k).value=Number(value.toFixed(2));$(k).step='any';if($(k+'-range')!==editing)$(k+'-range').value=value;}syncGroups();}
@@ -414,8 +445,15 @@ function marker(shape,x,y,r,color,title='') {
   return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r}" fill="${color}">${tip}</circle>`;
 }
 // A legend entry that shows the line and the marker as the chart draws them.
+// A legend entry is drawn from the series itself, as chart() draws it: colour, width, dash and point marker.
+const seriesSymbol=s=>legendSymbol(s.color,s.plain||(s.thin&&!s.marker)?null:(s.marker??'circle'),{thin:s.thin,dash:s.dash});
+const SWATCHES={deficit:'Underskott',uncertainty:'SKR:s prognosfel 2021–2025'};
+function legend(id,items,{swatches=[],note=''}={}){
+  $(id).innerHTML=items.map(s=>`<span class="legend-item${s.ai?' ai':''}">${seriesSymbol(s)}${safe(s.name)}</span>`).join('')
+    +swatches.map(k=>`<span class="legend-swatch ${k}">${SWATCHES[k]}</span>`).join('')+(note?`<span class="legend-note">${safe(note)}</span>`:'');
+}
 function legendSymbol(color,shape=null,{thin=false,dash=false}={}) {
-  return `<svg class="legend-symbol" width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><line x1="1" y1="6" x2="25" y2="6" stroke="${color}" stroke-width="${thin?1.5:2.8}" ${dash?'stroke-dasharray="4 3"':''}/>${shape?marker(shape,13,6,3.2,color):''}</svg>`;
+  return `<svg class="legend-symbol" width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><line x1="1" y1="6" x2="25" y2="6" stroke="${color}" stroke-width="${thin?1.3:2.8}" ${dash?'stroke-dasharray="5 5"':''}/>${shape?marker(shape,13,6,3.2,color):''}</svg>`;
 }
 function chart(id,series,options={}) {
   if(!run) return;
@@ -854,7 +892,7 @@ const RESULT_SERIES=[
   ['migration','Flyttnetto','personer',r=>r.migration],
   ['births','Födda','personer',r=>r.births],
   ['deaths','Döda','personer',r=>r.deaths]];
-let resultChartInputs=null,RESULT_LEGEND='';
+let resultChartInputs=null;
 // Any variable of the model: the compiled model is run again with every variable stored (omc-session.js, inspect),
 // once for the list and once per variable chosen, for the scenario and the base path. No new compilation.
 let modelCatalogue=null,modelVariableToken=0;
@@ -862,7 +900,8 @@ async function renderModelVariable() {
   const token=++modelVariableToken,name=$('model-variable').value.trim();
   const message=text=>{$('result-chart').innerHTML=`<p class="chart-message">${safe(text)}</p>`;};
   $('result-chart-title').textContent=name||'Valfri variabel i modellen';
-  $('result-legend').innerHTML='<span class="legend-line primary">Scenariot</span><span class="legend-line baseline">Grundbana</span>';
+  const reference={name:'Grundbana',color:'#ad8053',dash:true},scenarioStyle=scenarioLine();
+  legend('result-legend',[scenarioStyle,reference]);
   try {
     if(!modelCatalogue||modelCatalogue.municipality!==b.municipality||modelCatalogue.baseYear!==b.baseYear) {
       message('Hämtar modellens variabler …');
@@ -877,8 +916,8 @@ async function renderModelVariable() {
     message('Räknar …');
     const results=await engine.simulateMany(b,history,[{overrides,revenuePath:path,inspect:{names:[name]}},{overrides:{},revenuePath:path,inspect:{names:[name]}}]);
     if(token!==modelVariableToken) return;
-    const [scenario,reference]=results.map(r=>{if(r.error)throw Error(r.error);return r.run.inspect.picked[name];});
-    chart('result-chart',[{name:'Grundbana',values:reference,color:'#ad8053',dash:true},{name:'Scenariot',values:scenario,color:'#17634e'}],{unit:info.unit});
+    const [scenario,referenceValues]=results.map(r=>{if(r.error)throw Error(r.error);return r.run.inspect.picked[name];});
+    chart('result-chart',[{...reference,values:referenceValues},{...scenarioStyle,values:scenario}],{unit:info.unit});
     $('result-chart-title').textContent=info.comment?`${info.comment} (${name})`:name;
     $('result-chart-unit').textContent=info.unit;
   } catch(e) {if(token===modelVariableToken)message(`Kunde inte visa variabeln: ${e.message}`);}
@@ -901,7 +940,7 @@ function renderShares([,label,unit,lines]) {
   $('result-chart').innerHTML=`<div class="share-view"><svg viewBox="0 0 300 260" role="img" aria-label="${safe(label)} ${years[i]}, andelar"><title>${safe(label)} ${years[i]}</title>${parts.map(arc).join('')}<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="20" font-weight="600" fill="#193835">${fmt(total)}</text><text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="11" fill="#78837d">${safe(unit)} ${years[i]}</text></svg><table class="share-table"><tbody>${rows}</tbody></table></div>`;
   $('result-chart-title').textContent=`${label}, ${years[i]}`;
   $('result-chart-unit').textContent='andelar';
-  $('result-legend').innerHTML='<span class="legend-note">Scenariot. Välj år bredvid väljaren.</span>';
+  legend('result-legend',[],{note:`${scenarioLine().name}. Välj år bredvid väljaren.`});
 }
 function renderResultChart() {
   if(!resultChartInputs) return;
@@ -918,26 +957,25 @@ function renderResultChart() {
     chart('result-chart',series,{unit});
     $('result-chart-title').textContent=label;
     $('result-chart-unit').textContent=unit;
-    $('result-legend').innerHTML=series.map(s=>`<span class="legend-item">${legendSymbol(s.color,null)}${safe(s.name)}</span>`).join('')+'<span class="legend-note">Scenariot</span>';
+    legend('result-legend',series,{note:scenarioLine().name});
     return;
   }
-  if(!$('target-legend')) $('result-legend').innerHTML=RESULT_LEGEND;  // a view or a model variable replaced it
   const [key,label,unit,value]=RESULT_SERIES.find(s=>s[0]===$('result-series').value)??RESULT_SERIES[0];
   const values=rows=>rows.map(r=>{const v=value(r);return Number.isFinite(v)?v:NaN;});
   const isResult=key==='result',isShare=key==='resultShare';
   const targetSeries=target==null||!(isResult||isShare)?[]:[{name:`Resultatmål ${decimal(target)} %`,values:run.rows.map(r=>isShare?target:target/100*(r.tax+r.grants)),color:'#516e9c',dash:true,thin:true}];
   const lines=isResult?stresses:isShare?stresses.map(s=>({...s,values:s.share})):[];
   const range=key==='taxGrants'?revenueRange(values(run.rows)):null;
-  chart('result-chart',[...lines,...targetSeries,{name:'Grundbana',values:values(base.rows),color:'#ad8053',dash:true},{name:'Scenariot',values:values(run.rows),color:'#17634e'}],
+  const reference={name:'Grundbana',values:values(base.rows),color:'#ad8053',dash:true},scenario={...scenarioLine(),values:values(run.rows)};
+  chart('result-chart',[...lines,...targetSeries,reference,scenario],
     {unit,range,bands:isResult||isShare?run.rows.map((r,i)=>i>0&&r.result<0?i:-1).filter(i=>i>0):[]});
-  $('uncertainty-legend').hidden=!range;
+  // The stress lines share one entry; each is drawn like the first.
+  legend('result-legend',[scenario,reference,...(lines.length&&!path?[{...lines[0],name:'Stresscenarier'}]:[]),...targetSeries],
+    {swatches:[...(isResult||isShare?['deficit']:[]),...(range?['uncertainty']:[])]});
   $('uncertainty-note').hidden=!range;
   if(range) $('uncertainty-note').textContent=range.note;
   $('result-chart-title').textContent=label;
   $('result-chart-unit').textContent=unit;
-  $('target-legend').hidden=!targetSeries.length;
-  document.querySelector('#result-legend .legend-line.stress').hidden=!!path||!lines.length;
-  document.querySelector('#result-legend .legend-swatch.deficit').hidden=!(isResult||isShare);
 }
 // How far SKR's forecasts of tax and grants have been from the outcome (data/revenue-uncertainty.json), as a band
 // around the scenario: the mean absolute error by years ahead of the forecast's year, held after the last horizon
@@ -1030,10 +1068,10 @@ function renderRateStress(a,results) {
   const episodes=rateStress.episodes,rows=run.rows.slice(1);
   const market=e=>rows.map((_,i)=>Math.max(0,a.interestRate+e.changes[Math.min(i,e.changes.length-1)]));
   const runs=episodes.map((e,i)=>({e,color:RATE_COLORS[i%RATE_COLORS.length],marker:RATE_MARKERS[i%RATE_MARKERS.length],run:results[i]?.run,error:results[i]?.error}));
-  chart('rate-stress-chart',[...runs.filter(r=>r.run).map(r=>({name:r.e.label,values:r.run.rows.map(x=>x.result),color:r.color,thin:true,marker:r.marker})),
-    {name:'Scenariot',values:run.rows.map(r=>r.result),color:'#17634e',plain:true}],{unit:'mnkr',height:230});
-  $('rate-stress-legend').innerHTML=`<span class="legend-item">${legendSymbol('#17634e',null)}Scenariot</span>`+
-    runs.map(r=>`<span class="legend-item">${legendSymbol(r.color,r.marker,{thin:true})}${safe(r.e.label)}</span>`).join('');
+  const scenario={...scenarioLine(),values:run.rows.map(r=>r.result),plain:true};
+  const episodeLine=r=>({name:r.e.label,values:r.run?.rows.map(x=>x.result)??[],color:r.color,thin:true,marker:r.marker});
+  chart('rate-stress-chart',[...runs.filter(r=>r.run).map(episodeLine),scenario],{unit:'mnkr',height:230});
+  legend('rate-stress-legend',[scenario,...runs.map(episodeLine)]);
   const summary=(label,description,rates,r,symbol)=>{
     const changes=r.rows.slice(1).map((x,i)=>({year:x.year,delta:x.result-rows[i].result})),worst=changes.reduce((m,x)=>x.delta<m.delta?x:m);
     const deficits=r.rows.slice(1).filter(x=>x.result<0).map(x=>x.year);
@@ -1044,8 +1082,8 @@ function renderRateStress(a,results) {
   const own=rows.map(()=>a.interestRate);
   $('rate-stress-table').innerHTML=`<caption>Marknadsräntan för nya och omsatta lån. Kommunens snittränta följer efter med räntebindningen (${decimal(a.rateFixingYears??0)} år). Belopp i mnkr, ${rows[0].year}–${rows.at(-1).year}.</caption>`+
     `<thead><tr><th scope="col">Räntebana</th><th scope="col">Högsta marknadsränta</th><th scope="col">Högsta räntekostnad</th><th scope="col">Största försämring av resultatet (år)</th><th scope="col">Underskott</th><th scope="col">Skuld ${rows.at(-1).year}</th></tr></thead><tbody>`+
-    summary('Scenariot','Räntan i antagandena',own,run,legendSymbol('#17634e',null))+
-    runs.map(r=>r.run?summary(r.e.label,r.e.description,market(r.e),r.run,legendSymbol(r.color,r.marker,{thin:true})):`<tr><th scope="row">${safe(r.e.label)}</th><td colspan="5">${safe(r.error??'Beräkningen misslyckades')}</td></tr>`).join('')+'</tbody>';
+    summary(scenario.name,'Räntan i antagandena',own,run,seriesSymbol(scenario))+
+    runs.map(r=>r.run?summary(r.e.label,r.e.description,market(r.e),r.run,seriesSymbol(episodeLine(r))):`<tr><th scope="row">${safe(r.e.label)}</th><td colspan="5">${safe(r.error??'Beräkningen misslyckades')}</td></tr>`).join('')+'</tbody>';
 }
 async function drawOnce() {
   try {
@@ -1089,13 +1127,14 @@ async function drawOnce() {
     resultChartInputs={stresses,target,path};
     renderResultChart();
     renderBalanceFlag(deficits,belowTarget,target,forecastRows);
-    chart('debt-chart',[{name:'Grundbana',values:base.rows.map(r=>r.debt),color:'#ad8053',dash:true},{name:'Låneskuld',values:run.rows.map(r=>r.debt),color:'#17634e'}],{unit:'mnkr',height:205});
+    const debtLines=[{name:'Grundbana',values:base.rows.map(r=>r.debt),color:'#ad8053',dash:true},{...scenarioLine(),values:run.rows.map(r=>r.debt)}];
+    chart('debt-chart',debtLines,{unit:'mnkr',height:205});legend('debt-legend',[debtLines[1],debtLines[0]]);
     const sensitivities=sensitivityCases.map(([,,label],i)=>({label,delta:sensitivityRuns[i].run?sensitivityRuns[i].run.rows.at(-1).result-end.result:NaN}));
     const max=Math.max(...sensitivities.filter(s=>Number.isFinite(s.delta)).map(s=>Math.abs(s.delta)),1);$('sensitivity').innerHTML=sensitivities.map(s=>`<div class="sensitivity-row"><div class="sensitivity-label"><span>${s.label}</span><strong>${Number.isFinite(s.delta)?`${s.delta>0?'+':''}${fmt(s.delta)} mnkr`:'—'}</strong></div><div class="sensitivity-track"><div class="sensitivity-fill ${s.delta>0?'positive':''}" style="width:${Number.isFinite(s.delta)?Math.abs(s.delta)/max*100:0}%"></div></div></div>`).join('');
     renderRateStress(a,results.slice(rateIndex,targetIndex));
     renderTargetSolve(a,target,target!=null?solveForTarget(a,target,results[targetIndex]?.run,results[targetIndex+1]?.run,COST_STEP):null,!!path&&a.revenueMode===1);
-    const colors=['#17634e','#80a979','#c8d779','#ad8053','#516e9c'];chart('population-chart',b.ageGroups.map((name,i)=>({name,values:run.rows.map(r=>r.cohorts[i]),color:colors[i]})),{unit:'personer'});
-    $('age-legend').innerHTML=b.ageGroups.map((x,i)=>`<span><span style="color:${colors[i]}">●</span> ${x}</span>`).join('');chart('demand-chart',[{name:'Utbildning',values:run.rows.map(r=>r.educationIndex*100),color:'#17634e'},{name:'Äldreomsorg',values:run.rows.map(r=>r.careIndex*100),color:'#ad8053'}],{unit:'index'});
+    const colors=['#17634e','#80a979','#c8d779','#ad8053','#516e9c'];const ageLines=b.ageGroups.map((name,i)=>({name,values:run.rows.map(r=>r.cohorts[i]),color:colors[i]}));chart('population-chart',ageLines,{unit:'personer'});legend('age-legend',ageLines);
+    const demandLines=[{name:'Utbildning',values:run.rows.map(r=>r.educationIndex*100),color:'#17634e'},{name:'Äldreomsorg',values:run.rows.map(r=>r.careIndex*100),color:'#ad8053'}];chart('demand-chart',demandLines,{unit:'index'});legend('demand-legend',demandLines);
     $('revenue-status').textContent=path?`SKR-referens för ${b.name} · ${path.vintage}`:(b.planningInputs?'Nationella SKR-antaganden · lokal intäktsbana enligt modellen':'Illustrativ intäktsbana · SKR ej importerad');$('clear-import').hidden=!path;
     for(const k of ['taxGrowth','grantGrowth']){$(k).disabled=!!path;$(k+'-range').disabled=!!path;}
     const exactRevenue=!!path&&a.revenueMode===1;
@@ -1186,26 +1225,34 @@ function toOverrides(values){
   }));
 }
 function logAi(text){$('ai-log-empty').hidden=true;const item=document.createElement('li');item.textContent=`${new Date().toLocaleTimeString('sv-SE')} ${text}`;$('ai-log').prepend(item);while($('ai-log').children.length>30)$('ai-log').lastChild.remove();}
+// Before a municipality is chosen the page shows the overview and has no scenario: say so, and point to select_municipality.
+const NOTHING_CHOSEN='Ingen kommun är vald: sidan visar översikten. Välj en med select_municipality.';
+const chosen=()=>{if(!b)throw Error(NOTHING_CHOSEN);};
 const aiAdapter={
-  state:()=>({municipality:activeMunicipality,name:municipalities[activeMunicipality].name,baseYear:b.baseYear,
+  state:()=>!b?{municipality:null,note:NOTHING_CHOSEN}:({municipality:activeMunicipality,name:municipalities[activeMunicipality].name,baseYear:b.baseYear,
     forecastYears:[b.baseYear+1,b.baseYear+b.assumptions.years],
     revenue:path?`SKR:s kommunvisa intäkter (${path.vintage})`:b.planningInputs?'SKR:s årsvisa antaganden':'Illustrativa antaganden',
     timeModel:'kontinuerlig tid (Kommunekonomi.Continuous.Economy): flöden under året, årsvärden vid bokslutet',
     changed:Object.fromEntries(assumptionList().filter(a=>a.changed).map(a=>[a.key,a.value]))}),
   municipalities:()=>Object.entries(municipalities).map(([code,{name,firstYears}])=>({code,name,startYears:firstYears})),
-  assumptions:assumptionList,
+  assumptions:()=>{chosen();return assumptionList();},
   results:()=>run?.rows??null,
   async preview(values){
+    chosen();
     const [result]=await engine.simulateMany(b,history,[{overrides:{...overrides,...toOverrides(values)},revenuePath:path}]);
     if(result.error) throw Error(result.error);
     return result.run.rows;
   },
   async apply(values,reason){
-    Object.assign(overrides,toOverrides(values));$('preset').value='custom';syncControls();
+    chosen();
+    const set=toOverrides(values),active=new Set(aiKeys());
+    // A second change by the AI keeps the value from before its first, so Ångra goes back to the user's.
+    for(const [k,v] of Object.entries(set)) aiChanges[k]={value:v,previous:active.has(k)?aiChanges[k].previous:overrides[k],reason};
+    Object.assign(overrides,set);$('preset').value='custom';syncControls();
     logAi(`Ändrade ${Object.entries(values).map(([k,v])=>`${k} = ${v}`).join(', ')}${reason?`: ${reason}`:''}`);
     await settled();return run.rows;
   },
-  async reset(reason){overrides={};$('preset').value='base';syncControls();logAi(`Återställde antagandena${reason?`: ${reason}`:''}`);await settled();return run.rows;},
+  async reset(reason){chosen();overrides={};aiChanges={};$('preset').value='base';syncControls();logAi(`Återställde antagandena${reason?`: ${reason}`:''}`);await settled();return run.rows;},
   async select(code,startYear){
     const url=new URL(location.href);url.search='';url.searchParams.set('kommun',code);if(startYear!==2026)url.searchParams.set('start',startYear);
     window.history.pushState(null,'',url);openMunicipality(code,startYear);logAi(`Valde ${municipalities[code].name}, start ${startYear}`);await settled();
@@ -1213,6 +1260,7 @@ const aiAdapter={
   async series(name,code){
     code=code??activeMunicipality;
     if(['skrPlanning','skrRevenue'].includes(name)){
+      chosen();
       if(code!==activeMunicipality) throw Error('SKR-serierna gäller kommunen sidan visar; välj den först med select_municipality.');
       if(name==='skrPlanning') return b.planningInputs?{municipality:code,unit:'procent per år',sources:b.planningInputs.sources,rows:b.planningInputs.rows}:{municipality:code,rows:[],note:'Planeringsunderlagen är avstängda eller saknas för perioden.'};
       return path?{municipality:code,unit:'mnkr; befolkning 1 november året före',vintage:path.vintage,source:path.source??path.provenance?.workbook,rows:path.rows}:{municipality:code,rows:[],note:'Ingen SKR-bana för kommunen och perioden.'};
@@ -1241,7 +1289,7 @@ function setupAiLink(){
     $('ai-toggle').setAttribute('aria-expanded',String(open));
     document.body.classList.toggle('ai-open',open);
     try{localStorage.setItem('koekmo.ai-panel',open?'open':'closed');}catch{}
-    if(focus)(open?$('ai-address'):$('ai-toggle')).focus();
+    if(focus)(open?$('ai-chat-input'):$('ai-toggle')).focus();
   };
   $('ai-toggle').onclick=()=>show($('ai-panel').hidden,true);
   $('ai-close').onclick=()=>show(false,true);
@@ -1260,6 +1308,97 @@ function setupAiLink(){
       $('ai-status').textContent='Kopplar …';
     }catch(e){status('error',e.message);}
   };
+  setupAiChat();
+}
+// The page's own chat with a model server the user runs (ai-chat.js). The conversation lives until Ny chatt or a new
+// address, model or key; a running question can be stopped. The answer and the model's reasoning fill in as they stream;
+// each tool call can be opened to show its values and result.
+const CHANGING_TOOLS=['set_assumptions','reset_assumptions','select_municipality'];
+const SUGGESTIONS=['Vad driver resultatet de närmaste åren?','Vad händer om skatten höjs 50 öre?',
+  'Hur mycket kan kommunen investera per år utan att skulden växer?','Hur säker är modellen, enligt bakåttestet?'];
+function setupAiChat(){
+  let chat=null,settings='',running=null,bubble=null,frame=0,pending=null;
+  const fields=['ai-llm-address','ai-llm-model'];
+  try{for(const id of fields)$(id).value=localStorage.getItem(`koekmo.${id}`)??$(id).value;}catch{}
+  const element=(tag,className,text)=>{const el=document.createElement(tag);if(className)el.className=className;if(text!=null)el.textContent=text;return el;};
+  const add=item=>{$('ai-chat').append(item);$('ai-chat-suggestions').hidden=true;item.scrollIntoView({block:'nearest'});return item;};
+  const line=(kind,text)=>add(element('li',kind,text));
+  const status=text=>{$('ai-chat-status').textContent=text;};
+  const busy=on=>{$('ai-chat-send').textContent=on?'Avbryt':'Skicka';$('ai-chat-input').disabled=on;status(on?'Modellen arbetar …':'');};
+  // One bubble per model turn: its reasoning folded away, its text as Markdown.
+  const newBubble=()=>{
+    const item=element('li','assistant'),thinking=element('details','ai-thinking'),answer=element('div','ai-answer');
+    thinking.append(element('summary',null,'Modellens resonemang'),element('div','ai-thinking-text'));thinking.hidden=true;
+    item.append(thinking,answer);return add(item);
+  };
+  const paint=()=>{
+    frame=0;if(!pending)return;
+    const {content,reasoning}=pending;pending=null;
+    bubble??=newBubble();
+    const thinking=bubble.querySelector('.ai-thinking');
+    if(reasoning){thinking.hidden=false;bubble.querySelector('.ai-thinking-text').textContent=reasoning;}
+    const text=withoutThinking(content);
+    bubble.querySelector('.ai-answer').innerHTML=markdown(text);
+    bubble.classList.toggle('empty',!text);
+    status(text?'Modellen skriver …':'Modellen tänker …');
+    bubble.scrollIntoView({block:'nearest'});
+  };
+  const toolLine=({name,arguments:args,result,error})=>{
+    const item=element('li','tool'),details=element('details');
+    details.append(element('summary',null,`→ ${name}${error?' (fel)':''}`));
+    if(args&&Object.keys(args).length)details.append(element('pre',null,JSON.stringify(args,null,1)));
+    const shown=error??JSON.stringify(result,null,1)??'';
+    details.append(element('pre',error?'error':null,shown.length>3000?`${shown.slice(0,3000)} …`:shown));
+    item.append(details);add(item);
+  };
+  const suggestions=$('ai-chat-suggestions');
+  suggestions.replaceChildren(...SUGGESTIONS.map(text=>{const b=element('button','ai-suggestion',text);b.type='button';
+    b.onclick=()=>{$('ai-chat-input').value=text;$('ai-chat-form').requestSubmit();};return b;}));
+  const checkAddress=()=>{$('ai-llm-remote').hidden=isLoopback($('ai-llm-address').value.trim());};
+  $('ai-llm-address').oninput=checkAddress;checkAddress();
+  $('ai-chat-new').onclick=()=>{running?.abort();chat=null;$('ai-chat').replaceChildren();suggestions.hidden=false;$('ai-chat-input').focus();};
+  $('ai-chat-input').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('ai-chat-form').requestSubmit();}};
+  $('ai-chat-form').onsubmit=async e=>{
+    e.preventDefault();
+    if(running){running.abort();return;}
+    const text=$('ai-chat-input').value.trim();
+    if(!text)return;
+    const address=$('ai-llm-address').value.trim(),model=$('ai-llm-model').value.trim(),apiKey=$('ai-llm-key').value.trim();
+    const now=JSON.stringify([address,model,apiKey]);
+    try{
+      if(chat&&settings!==now)line('note','Ny adress, modell eller nyckel: samtalet börjar om.');
+      if(!chat||settings!==now){
+        const mine=()=>chat===current; // events from a chat dropped by Ny chatt draw nothing
+        let current=null;
+        current=chat=createChat({address,model,apiKey,adapter:aiAdapter,
+          onStep:()=>{if(!mine())return;if(frame){cancelAnimationFrame(frame);paint();}bubble=null;},
+          onDelta:delta=>{if(!mine())return;pending=delta;frame||=requestAnimationFrame(paint);},
+          onContext:changes=>{if(mine())line('note',`Modellen får veta att du ändrade: ${changes.join('; ')}`);},
+          onTool:call=>{
+            if(!mine())return;
+            toolLine(call);status(`Kör ${call.name} …`);
+            if(!CHANGING_TOOLS.includes(call.name))logAi(`${call.name}${call.error?` (fel: ${call.error})`:''}`);
+          }});
+        settings=now;
+      }
+      try{for(const id of fields)localStorage.setItem(`koekmo.${id}`,$(id).value.trim());}catch{}
+    }catch(err){status(`Fel: ${err.message}`);return;}
+    line('user',text);$('ai-chat-input').value='';
+    running=new AbortController();busy(true);
+    const current=chat;
+    try{
+      const answer=await current.send(text,{signal:running.signal});
+      if(chat===current){
+        if(frame){cancelAnimationFrame(frame);paint();}
+        bubble??=newBubble();
+        bubble.querySelector('.ai-answer').innerHTML=markdown(answer||'(Modellen svarade utan text.)');
+        bubble.classList.remove('empty');
+        bubble.querySelector('.ai-thinking').open=false;
+      }
+    }
+    catch(err){if(chat===current)line('error',err.name==='AbortError'?'Avbruten.':`Fel: ${err.message}`);}
+    finally{running=null;bubble=null;pending=null;busy(false);$('ai-chat-input').focus();}
+  };
 }
 const SHARE_VERSION=1;
 function shareUrl(){
@@ -1270,28 +1409,33 @@ function shareUrl(){
   url.searchParams.set('slut',b.baseYear+b.assumptions.years);
   const controls=Object.fromEntries(savedControlIds.filter($).map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value])
     .filter(([id,value])=>{const el=$(id);return el.type==='checkbox'?value!==el.defaultChecked:el.tagName==='SELECT'?el.selectedIndex!==Math.max(0,[...el.options].findIndex(o=>o.defaultSelected)):value!==el.defaultValue;}));
-  const state={v:SHARE_VERSION,p:$('preset').value,o:overrides,c:controls,...(resultTarget()!=null?{t:resultTarget()}:{})};
+  const ai=aiKeys();
+  const state={v:SHARE_VERSION,p:$('preset').value,o:overrides,c:controls,...(resultTarget()!=null?{t:resultTarget()}:{}),
+    ...(ai.length?{a:Object.fromEntries(ai.map(k=>[k,aiChanges[k].reason??'']))}:{})};
   if(state.p==='base'&&!Object.keys(overrides).length&&!Object.keys(controls).length&&state.t===undefined) return url;
-  url.searchParams.set('s',btoa(JSON.stringify(state)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));
+  url.searchParams.set('s',btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(state)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));
   return url;
 }
 // Only known keys and plain values are accepted; anything else in the link is ignored.
 function readShared(text){
   try{
-    const state=JSON.parse(atob(text.replace(/-/g,'+').replace(/_/g,'/')));
+    // UTF-8 inside base64: the AI's reasons are Swedish text. Older links are plain ASCII and read the same.
+    const state=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(text.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
     if(state?.v!==SHARE_VERSION) return null;
     const keys=new Set([...definitions,...advanced].map(d=>d[0]));
     const o=Object.fromEntries(Object.entries(state.o??{}).filter(([k,v])=>keys.has(k)&&Number.isFinite(v)));
     const c=Object.fromEntries(Object.entries(state.c??{}).filter(([k,v])=>savedControlIds.includes(k)&&['string','boolean'].includes(typeof v)));
     const p=state.p in presets||state.p==='custom'?state.p:'base';
-    return {o,c,p,t:Number.isFinite(state.t)?state.t:null};
+    const a=Object.fromEntries(Object.entries(state.a??{}).filter(([k,v])=>k in o&&typeof v==='string').map(([k,v])=>[k,v.slice(0,300)]));
+    return {o,c,p,a,t:Number.isFinite(state.t)?state.t:null};
   }catch(e){return null;}
 }
 function applyShared(state,firstYear,endYear){
   for(const [id,value] of Object.entries(state.c)){const el=$(id);if(el.type==='checkbox')el.checked=value;else el.value=value;}
   if(state.t!=null) $('result-target').value=state.t;
   const ends=Array.from({length:MAX_YEARS},(_,i)=>firstYear+i);
-  selectPeriod(firstYear,{overrides:state.o,preset:state.p,...(ends.includes(endYear)?{endYear}:{})});
+  const ai=Object.fromEntries(Object.entries(state.a).map(([k,reason])=>[k,{value:state.o[k],previous:undefined,reason}]));
+  selectPeriod(firstYear,{overrides:state.o,preset:state.p,ai,...(ends.includes(endYear)?{endYear}:{})});
 }
 function renderMunicipalityCards(){
   const ordered=Object.entries(municipalities).sort(([,a],[,b])=>a.name.localeCompare(b.name,'sv'));
@@ -1439,6 +1583,12 @@ async function boot(){try{
   document.querySelectorAll('.tab').forEach(el=>el.addEventListener('click',()=>{document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==el.dataset.tab);document.querySelectorAll('.tab').forEach(t=>{t.classList.toggle('active',t===el);t.setAttribute('aria-pressed',String(t===el));});}));
   $('docs-link').onclick=e=>{e.preventDefault();document.querySelector('.tab[data-tab="model"]').click();$('model').scrollIntoView({behavior:'smooth'});};
   $('reset').onclick=()=>{overrides={};$('preset').value='base';syncControls();draw();};
+  $('ai-keep').onclick=()=>{aiChanges={};syncControls();draw();};
+  $('ai-undo').onclick=()=>{
+    for(const k of aiKeys()){if(aiChanges[k].previous===undefined)delete overrides[k];else overrides[k]=aiChanges[k].previous;}
+    aiChanges={};$('preset').value=Object.keys(overrides).some(changedKey)?'custom':'base';
+    logAi('Du ångrade AI:ns ändringar');syncControls();draw();
+  };
   $('preset').onchange=()=>{overrides={...presetOverrides($('preset').value)};syncControls();draw();};
   $('preset-buttons').innerHTML=[...$('preset').options].filter(o=>o.value!=='custom').map(o=>`<button type="button" class="preset-button" data-preset="${o.value}" aria-pressed="false">${safe(o.text)}</button>`).join('');
   $('preset-buttons').onclick=event=>{
@@ -1463,7 +1613,6 @@ async function boot(){try{
     }
   });
   $('result-target').oninput=()=>{if(run&&$('result-target').validity.valid)draw();};
-  RESULT_LEGEND=$('result-legend').innerHTML;
   const seriesLabel=key=>(RESULT_SERIES.find(s=>s[0]===key)??RESULT_VIEWS.find(v=>v[0]===key))[1];
   $('result-series').innerHTML=SERIES_GROUPS.map(([group,keys])=>`<optgroup label="${group}">${keys.map(k=>`<option value="${k}">${seriesLabel(k)}</option>`).join('')}</optgroup>`).join('');
   $('result-series').onchange=()=>renderResultChart();
@@ -1503,7 +1652,7 @@ async function boot(){try{
       const [current,reference]=await Promise.all([engine.simulate(snapshot,history,overrides,revenuePath),engine.simulate(snapshot,history,{},revenuePath)]);
       await draw();
       if(b!==snapshot) throw Error('Scenariot ändrades. Öppna exporten igen.');
-      openScenarioReport({baseline:structuredClone(snapshot),run:current,referenceRun:reference,revenuePath:structuredClone(revenuePath),charts:Object.fromEntries(['result-chart','debt-chart','population-chart','demand-chart','sensitivity'].map(id=>[id,$(id).innerHTML]))},tab);
+      openScenarioReport({baseline:structuredClone(snapshot),run:current,referenceRun:reference,revenuePath:structuredClone(revenuePath),ai:aiSummary(),charts:Object.fromEntries(['result-chart','debt-chart','population-chart','demand-chart','sensitivity'].map(id=>[id,$(id).innerHTML]))},tab);
     }catch(e){tab.close();report(e);}};
   $('csv').onclick=()=>{if(!run||drawing)return;const keys=['year','population','tax','grants','payroll','pensionExpense','pensionCashPayments','otherOperatingExpense','operatingRevenue','cost','depreciation','interest','otherFinancialExpense','result','operatingCash','investment','debt','cash'];if(run.assumptions.constructionYears>0)keys.push('commissioned','workInProgress','assets');if(run.assumptions.liquidityPolicy)keys.push('outstandingDeferredInvestment','borrowing','prefinancing','repayment');if(run.assumptions.workingCapitalEnabled)keys.push('tradeReceivables','tradePayables','deferredGrants','workingCapitalCash');if(['planned','delay'].includes(run.assumptions.projectChoice))keys.push('projectPaid','projectCommissioned','projectWorkInProgress','projectPlacesInUse','missingProjectPlaces');download(`${municipalities[b.municipality].packageName.toLowerCase()}-scenario.csv`,keys.join(',')+'\n'+run.rows.map(r=>keys.map(k=>r[k]).join(',')).join('\n'),'text/csv');};
   $('json').onclick=$('municipal-json').onclick=async()=>{
