@@ -6,7 +6,7 @@ import {modelicaSource} from './modelica-adapter.js';
 import {openScenarioReport} from './pdf-report.js';
 import {createModelView} from './model-view.js';
 import {connect as connectAi,isLoopback} from './ai-link.js';
-import {createChat} from './ai-chat.js';
+import {createChat,markdown,withoutThinking} from './ai-chat.js';
 const $=id=>document.getElementById(id),nf=new Intl.NumberFormat('sv-SE',{maximumFractionDigits:0}),nf1=new Intl.NumberFormat('sv-SE',{maximumFractionDigits:1}),
   unsignedZero=text=>/^[−-]0(,0+)?$/.test(text)?text.slice(1):text,  // a stock that is paid off is 0, not −0
   fmt=x=>unsignedZero(nf.format(x)),decimal=x=>unsignedZero(nf1.format(x));
@@ -1270,17 +1270,52 @@ function setupAiLink(){
   setupAiChat();
 }
 // The page's own chat with a model server the user runs (ai-chat.js). The conversation lives until Ny chatt or a new
-// address, model or key; a running question can be stopped.
+// address, model or key; a running question can be stopped. The answer and the model's reasoning fill in as they stream;
+// each tool call can be opened to show its values and result.
 const CHANGING_TOOLS=['set_assumptions','reset_assumptions','select_municipality'];
+const SUGGESTIONS=['Vad driver resultatet de närmaste åren?','Vad händer om skatten höjs 50 öre?',
+  'Hur mycket kan kommunen investera per år utan att skulden växer?','Hur säker är modellen, enligt bakåttestet?'];
 function setupAiChat(){
-  let chat=null,settings='',running=null;
+  let chat=null,settings='',running=null,bubble=null,frame=0,pending=null;
   const fields=['ai-llm-address','ai-llm-model'];
   try{for(const id of fields)$(id).value=localStorage.getItem(`koekmo.${id}`)??$(id).value;}catch{}
-  const line=(kind,text)=>{const item=document.createElement('li');item.className=kind;item.textContent=text;$('ai-chat').append(item);item.scrollIntoView({block:'nearest'});return item;};
-  const busy=on=>{$('ai-chat-send').textContent=on?'Avbryt':'Skicka';$('ai-chat-input').disabled=on;$('ai-chat-status').textContent=on?'Modellen arbetar …':'';};
+  const element=(tag,className,text)=>{const el=document.createElement(tag);if(className)el.className=className;if(text!=null)el.textContent=text;return el;};
+  const add=item=>{$('ai-chat').append(item);$('ai-chat-suggestions').hidden=true;item.scrollIntoView({block:'nearest'});return item;};
+  const line=(kind,text)=>add(element('li',kind,text));
+  const status=text=>{$('ai-chat-status').textContent=text;};
+  const busy=on=>{$('ai-chat-send').textContent=on?'Avbryt':'Skicka';$('ai-chat-input').disabled=on;status(on?'Modellen arbetar …':'');};
+  // One bubble per model turn: its reasoning folded away, its text as Markdown.
+  const newBubble=()=>{
+    const item=element('li','assistant'),thinking=element('details','ai-thinking'),answer=element('div','ai-answer');
+    thinking.append(element('summary',null,'Modellens resonemang'),element('div','ai-thinking-text'));thinking.hidden=true;
+    item.append(thinking,answer);return add(item);
+  };
+  const paint=()=>{
+    frame=0;if(!pending)return;
+    const {content,reasoning}=pending;pending=null;
+    bubble??=newBubble();
+    const thinking=bubble.querySelector('.ai-thinking');
+    if(reasoning){thinking.hidden=false;bubble.querySelector('.ai-thinking-text').textContent=reasoning;}
+    const text=withoutThinking(content);
+    bubble.querySelector('.ai-answer').innerHTML=markdown(text);
+    bubble.classList.toggle('empty',!text);
+    status(text?'Modellen skriver …':'Modellen tänker …');
+    bubble.scrollIntoView({block:'nearest'});
+  };
+  const toolLine=({name,arguments:args,result,error})=>{
+    const item=element('li','tool'),details=element('details');
+    details.append(element('summary',null,`→ ${name}${error?' (fel)':''}`));
+    if(args&&Object.keys(args).length)details.append(element('pre',null,JSON.stringify(args,null,1)));
+    const shown=error??JSON.stringify(result,null,1)??'';
+    details.append(element('pre',error?'error':null,shown.length>3000?`${shown.slice(0,3000)} …`:shown));
+    item.append(details);add(item);
+  };
+  const suggestions=$('ai-chat-suggestions');
+  suggestions.replaceChildren(...SUGGESTIONS.map(text=>{const b=element('button','ai-suggestion',text);b.type='button';
+    b.onclick=()=>{$('ai-chat-input').value=text;$('ai-chat-form').requestSubmit();};return b;}));
   const checkAddress=()=>{$('ai-llm-remote').hidden=isLoopback($('ai-llm-address').value.trim());};
   $('ai-llm-address').oninput=checkAddress;checkAddress();
-  $('ai-chat-new').onclick=()=>{running?.abort();chat=null;$('ai-chat').replaceChildren();$('ai-chat-input').focus();};
+  $('ai-chat-new').onclick=()=>{running?.abort();chat=null;$('ai-chat').replaceChildren();suggestions.hidden=false;$('ai-chat-input').focus();};
   $('ai-chat-input').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('ai-chat-form').requestSubmit();}};
   $('ai-chat-form').onsubmit=async e=>{
     e.preventDefault();
@@ -1290,19 +1325,38 @@ function setupAiChat(){
     const address=$('ai-llm-address').value.trim(),model=$('ai-llm-model').value.trim(),apiKey=$('ai-llm-key').value.trim();
     const now=JSON.stringify([address,model,apiKey]);
     try{
-      if(chat&&settings!==now)line('tool','Ny adress, modell eller nyckel: samtalet börjar om.');
-      if(!chat||settings!==now){chat=createChat({address,model,apiKey,adapter:aiAdapter,onTool:({name,error})=>{
-        line('tool',`→ ${name}${error?` (fel: ${error})`:''}`);
-        if(!CHANGING_TOOLS.includes(name))logAi(`${name}${error?` (fel: ${error})`:''}`);
-      }});settings=now;}
+      if(chat&&settings!==now)line('note','Ny adress, modell eller nyckel: samtalet börjar om.');
+      if(!chat||settings!==now){
+        const mine=()=>chat===current; // events from a chat dropped by Ny chatt draw nothing
+        let current=null;
+        current=chat=createChat({address,model,apiKey,adapter:aiAdapter,
+          onStep:()=>{if(!mine())return;if(frame){cancelAnimationFrame(frame);paint();}bubble=null;},
+          onDelta:delta=>{if(!mine())return;pending=delta;frame||=requestAnimationFrame(paint);},
+          onContext:changes=>{if(mine())line('note',`Modellen får veta att du ändrade: ${changes.join('; ')}`);},
+          onTool:call=>{
+            if(!mine())return;
+            toolLine(call);status(`Kör ${call.name} …`);
+            if(!CHANGING_TOOLS.includes(call.name))logAi(`${call.name}${call.error?` (fel: ${call.error})`:''}`);
+          }});
+        settings=now;
+      }
       try{for(const id of fields)localStorage.setItem(`koekmo.${id}`,$(id).value.trim());}catch{}
-    }catch(err){$('ai-chat-status').textContent=`Fel: ${err.message}`;return;}
+    }catch(err){status(`Fel: ${err.message}`);return;}
     line('user',text);$('ai-chat-input').value='';
     running=new AbortController();busy(true);
-    const current=chat; // Ny chatt during a question drops its answer
-    try{const answer=await current.send(text,{signal:running.signal});if(chat===current)line('assistant',answer||'(Modellen svarade utan text.)');}
+    const current=chat;
+    try{
+      const answer=await current.send(text,{signal:running.signal});
+      if(chat===current){
+        if(frame){cancelAnimationFrame(frame);paint();}
+        bubble??=newBubble();
+        bubble.querySelector('.ai-answer').innerHTML=markdown(answer||'(Modellen svarade utan text.)');
+        bubble.classList.remove('empty');
+        bubble.querySelector('.ai-thinking').open=false;
+      }
+    }
     catch(err){if(chat===current)line('error',err.name==='AbortError'?'Avbruten.':`Fel: ${err.message}`);}
-    finally{running=null;busy(false);$('ai-chat-input').focus();}
+    finally{running=null;bubble=null;pending=null;busy(false);$('ai-chat-input').focus();}
   };
 }
 const SHARE_VERSION=1;

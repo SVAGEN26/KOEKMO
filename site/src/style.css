@@ -127,11 +127,34 @@ details.assumption-group .slider:last-child{border-bottom:0}
 .ai-more summary{cursor:pointer;margin-bottom:6px}
 .ai-chat{list-style:none;padding:0;margin:6px 0 0}
 .ai-chat:empty{display:none}
-.ai-chat li{margin:0 0 8px;padding:8px 10px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere}
-.ai-chat .user{background:#eef3ee;margin-left:24px}
-.ai-chat .assistant{border:1px solid var(--line)}
-.ai-chat .tool{padding:0 10px;margin-bottom:4px;color:var(--muted);font-size:11px}
-.ai-chat .error{color:var(--red);border:1px solid var(--line)}
+.ai-chat>li{margin:0 0 8px;padding:8px 10px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-chat>.user{background:#eef3ee;margin-left:24px}
+.ai-chat>.assistant{border:1px solid var(--line);white-space:normal}
+.ai-chat>.assistant.empty{border:0;padding:0 10px;margin-bottom:4px}
+.ai-chat>.assistant.empty .ai-thinking{margin:0}
+.ai-chat>.tool,.ai-chat>.note{padding:0 10px;margin-bottom:4px;color:var(--muted);font-size:11px}
+.ai-chat>.note{font-style:italic}
+.ai-chat .tool summary{cursor:pointer}
+.ai-chat pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow-y:auto;background:#f7f8f4;border-radius:5px;padding:6px;margin:4px 0;font-size:10px}
+.ai-chat pre.error{color:var(--red)}
+.ai-chat>.error{color:var(--red);border:1px solid var(--line)}
+.ai-thinking{color:var(--muted);font-size:11px;margin-bottom:6px}
+.ai-thinking summary{cursor:pointer}
+.ai-thinking-text{white-space:pre-wrap;max-height:160px;overflow-y:auto;margin-top:4px}
+.ai-answer>:first-child{margin-top:0}.ai-answer>:last-child{margin-bottom:0}
+.ai-answer p,.ai-answer ul,.ai-answer ol{margin:0 0 6px}
+.ai-answer ul,.ai-answer ol{padding-left:18px}
+.ai-answer li{margin:0 0 2px}
+.ai-answer h4{font-size:12px;margin:8px 0 4px}
+.ai-answer code{font-size:11px;background:#f1f4ef;border-radius:3px;padding:0 3px}
+.ai-table{overflow-x:auto;margin:0 0 6px}
+.ai-table table{border-collapse:collapse;font-size:11px}
+.ai-table tbody tr:last-child{background:none;font-weight:inherit}
+.ai-table th,.ai-table td{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left;white-space:nowrap}
+.ai-suggestions{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:4px 0 6px}
+.ai-suggestions[hidden]{display:none}
+.ai-suggestion{border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--green);font-size:11px;padding:5px 10px;text-align:left;cursor:pointer}
+.ai-suggestion:hover{border-color:var(--green)}
 .ai-chat-form{margin-top:8px}
 .ai-chat-actions{display:flex;align-items:center;gap:12px}
 .ai-panel #ai-chat-status:empty{display:none}

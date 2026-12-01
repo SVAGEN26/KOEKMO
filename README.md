@@ -268,7 +268,11 @@ result back until the model answers. No bridge is needed. The server must allow
 the page's origin (llama-server allows all by default; Ollama needs
 `OLLAMA_ORIGINS`, LM Studio its CORS switch) and its chat template must support
 tool calls. Model name and API key are optional; without a name the page takes
-the first model the server lists. The chat is in `site/src/ai-chat.js`.
+the first model the server lists. The answer and the model's reasoning stream in
+as they are written; each tool call can be opened to show its values and result.
+Each question carries what the page shows, and what you changed on it since the
+last answer, so you can move a control and ask why. The chat is in
+`site/src/ai-chat.js`.
 
 ```sh
 llama-server -m Qwen3.8-27B-Q3_K_M.gguf --port 8080   # then give http://127.0.0.1:8080 in the panel
