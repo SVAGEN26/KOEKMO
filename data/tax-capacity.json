@@ -1,5 +1,5 @@
 {
- "source": "Källa: SCB, Statistikdatabasen (CC BY 4.0), OE0101 SkatteKraft",
+ "source": "Bearbetning av data från SCB, Statistikdatabasen (CC0), OE0101 SkatteKraft",
  "archive": "data/downloads/20261109T172015Z",
  "note": "Year = equalisation year; income of year t-2. relative = skattekraft / Sweden's mean.",
  "sweden": {

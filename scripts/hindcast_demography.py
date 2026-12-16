@@ -90,7 +90,7 @@ def main():
     benchmark = {'source': 'SCB regional projection for Motala, base year 2024 (BefProgOsiktRegN)',
                  'year': 2025, 'births': scb['Födda'], 'deaths': scb['Döda'], 'population': scb['Folkmängd'],
                  'observed': observed[2025]}
-    out = {'source': 'Källa: SCB (CC BY 4.0); model Kommunekonomi.Municipalities.Motala.Examples.DemographyOnly',
+    out = {'source': 'Bearbetning av data från SCB (CC0); model Kommunekonomi.Municipalities.Motala.Examples.DemographyOnly',
            'note': 'Calibration per base year uses data up to that year only. No scenario changes. '
                    'Births, deaths and population are compared with SCB outcomes.',
            'summaryByHorizon': summary, 'scbProjection2025': benchmark, 'runs': runs}

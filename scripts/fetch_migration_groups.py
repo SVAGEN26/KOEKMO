@@ -21,7 +21,7 @@ data/migration-groups.json holds, per year 2000-2025 and for the age groups 0-6,
 net migration (domestic and foreign) per inhabitant of the age group at the start of the year: pooled for each
 of SKR's nine groups, and for each of Östergötland's 13 municipalities. Age is the age at the end of the year,
 as in SCB's migration tables. All 290 municipalities are in the archive, not in the repository.
-Källa: SCB, Statistikdatabasen (CC BY 4.0); SKR, Kommungruppsindelning 2023.
+Källa: SCB, Statistikdatabasen (CC0); SKR, Kommungruppsindelning 2023.
 """
 import hashlib
 import json
@@ -93,7 +93,7 @@ def xlsx_rows(path, sheet):
 
 def download(out):
     manifest = {'retrieved_at': datetime.now(timezone.utc).isoformat(), 'files': [],
-                'source': 'SCB, Statistikdatabasen (CC BY 4.0); SKR, Kommungruppsindelning 2023'}
+                'source': 'SCB, Statistikdatabasen (CC0); SKR, Kommungruppsindelning 2023'}
 
     def save(name, data, url, query=None):
         (out / name).write_bytes(data)
@@ -123,7 +123,7 @@ def download(out):
                                                          'Kon': ['TotSa'], 'ContentsCode': ['0000086D', '0000086E', '00000869', '00000867'], 'Tid': ['2025']})
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
     (out / 'README.md').write_text(
-        '# Flyttningar per ålder och SKR:s kommungrupper\n\nKälla: SCB, Statistikdatabasen (CC BY 4.0), och SKR, Kommungruppsindelning 2023. '
+        '# Flyttningar per ålder och SKR:s kommungrupper\n\nKälla: SCB, Statistikdatabasen (CC0), och SKR, Kommungruppsindelning 2023. '
         'Alla 290 kommuner, 1999-2025. Hämtat med `scripts/fetch_migration_groups.py`; bearbetat till `data/migration-groups.json`. '
         'Se manifest.json för URL, fråga och SHA-256.\n')
 
@@ -195,7 +195,7 @@ def prepare(archive):
     members = {}
     for code, m in municipalities.items():
         members.setdefault(m['group'], []).append(code)
-    out = {'source': 'Källa: SCB, Statistikdatabasen (CC BY 4.0): folkmängd och flyttningar per ålder; SKR, Kommungruppsindelning 2023',
+    out = {'source': 'Bearbetning av data från SCB, Statistikdatabasen (CC0): folkmängd och flyttningar per ålder; SKR, Kommungruppsindelning 2023',
            'archive': str(archive.relative_to(ROOT)) if archive.is_relative_to(ROOT) else str(archive),
            'method': 'python3 scripts/fetch_migration_groups.py',
            'unit': 'net migration (domestic and foreign) per inhabitant of the age group at the start of the year; age at the end of the year',

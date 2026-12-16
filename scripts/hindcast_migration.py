@@ -136,7 +136,7 @@ def main():
     for code, (pop, changes) in data.items():
         rates = death_rates(pop[LAST], changes[LAST]['deaths'])
         flows[code] = {'population': round(sum(pop[LAST])), **{str(w): round(sum(residual(pop, changes, LAST, w, rates)), 1) for w in WINDOWS}}
-    out = {'source': 'SCB, Statistikdatabasen (CC BY 4.0): folkmängd per ålder, födda och döda, 2009-2025',
+    out = {'source': 'Bearbetning av data från SCB, Statistikdatabasen (CC0): folkmängd per ålder, födda och döda, 2009-2025',
            'method': __doc__.split('\n\n', 2)[2].strip(),
            'unit': 'procent av utfallet; grupper 0-6, 7-15, 16-18, 19-64, 65+; flöden i personer per år',
            'windows': list(WINDOWS), 'summary': summary,

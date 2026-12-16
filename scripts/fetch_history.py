@@ -10,7 +10,7 @@ before, for two uses:
 - scripts/prepare_municipality.py: base years 2017-2019, so the hindcast can run eight years
   ahead to 2025 (scripts/hindcast_long.py). A base year needs the population two years back.
 
-Tables (SCB, Statistikdatabasen, CC BY 4.0):
+Tables (SCB, Statistikdatabasen, CC0):
 - TAB6777 income statement and TAB6779 balance sheet, 2009-2016 (tkr). The balance sheet gives the
   opening debt of base year 2017.
 - BefolkningNy: population by single year of age and sex, 31 December, 2009-2016.
@@ -35,7 +35,7 @@ def main():
     out = ROOT / 'data/downloads' / f'{stamp}-history'
     out.mkdir(parents=True, exist_ok=False)
     manifest = {'retrieved_at': datetime.now(timezone.utc).isoformat(), 'municipalities': CODES,
-                'source': 'Statistics Sweden (SCB), Statistikdatabasen, CC BY 4.0', 'files': []}
+                'source': 'Statistics Sweden (SCB), Statistikdatabasen, CC0', 'files': []}
 
     def save(name, data, url, query=None):
         (out / name).write_bytes(data)
@@ -61,7 +61,7 @@ def main():
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
     (out / 'README.md').write_text(
         '# Östergötlands kommuner 2009-2016: räkenskaper och befolkning från SCB\n\n'
-        'Källa: SCB, Statistikdatabasen (CC BY 4.0). Hämtat med `scripts/fetch_history.py`. '
+        'Källa: SCB, Statistikdatabasen (CC0). Hämtat med `scripts/fetch_history.py`. '
         'Se manifest.json för tabeller, frågor och SHA-256.\n')
     print(out.relative_to(ROOT))
 

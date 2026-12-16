@@ -7,7 +7,7 @@ A municipality does not pay all its investments itself. Connection fees (water a
 public investment grants come in when the investment is made and are then spread over the asset's
 life in the income statement. The model needs to know how large a part of the investments they pay.
 
-Tables (SCB, Statistikdatabasen, CC BY 4.0):
+Tables (SCB, Statistikdatabasen, CC0):
 - TAB4201 operating revenue by account: 210 connection and facility fees (investments), 560 public
   grants (investments), 580 investment grants spread over the useful life (the part taken to income
   in the year) and 892 gains from sales of fixed assets, 2011-2025.
@@ -47,7 +47,7 @@ def main():
     out = ROOT / 'data/downloads' / f'{stamp}-investment-income'
     out.mkdir(parents=True, exist_ok=False)
     manifest = {'retrieved_at': datetime.now(timezone.utc).isoformat(), 'municipalities': CODES,
-                'source': 'Statistics Sweden (SCB), Statistikdatabasen, CC BY 4.0', 'files': []}
+                'source': 'Statistics Sweden (SCB), Statistikdatabasen, CC0', 'files': []}
     for table, dimension, items, years in TABLES:
         url = (V2.format(table) + ''.join(f'&valueCodes[Region]={c}' for c in CODES)
                + ''.join(f'&valueCodes[{dimension}]={i}' for i in items)
@@ -61,7 +61,7 @@ def main():
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
     (out / 'README.md').write_text(
         '# Östergötlands kommuner: investeringsinkomster och investeringsutgifter från SCB\n\n'
-        'Källa: SCB, Statistikdatabasen (CC BY 4.0), tabellerna TAB4201 (2011-2025) och TAB5179 (2015-2025). '
+        'Källa: SCB, Statistikdatabasen (CC0), tabellerna TAB4201 (2011-2025) och TAB5179 (2015-2025). '
         'Hämtat med `scripts/fetch_investment_income.py`. Se manifest.json för frågor och SHA-256.\n')
     sources = ROOT / 'data/municipalities/ostergotland-sources.json'
     index = json.loads(sources.read_text())

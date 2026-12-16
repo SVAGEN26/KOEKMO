@@ -147,7 +147,7 @@ def series(pop, net, gross, prices, care, shares):
 
 def main():
     prices = pkv()
-    result = {'source': 'SKR PKV (oktober 2026) and SCB TAB6777 and BefolkningNy, CC BY 4.0; '
+    result = {'source': 'SKR PKV (oktober 2026) and SCB TAB6777 and BefolkningNy, CC0; '
                         f'{ARCHIVE.relative_to(ROOT)}, {HISTORY.relative_to(ROOT)} and the municipal archives',
               'method': __doc__.split('\n\n', 1)[1].strip(), 'pkv': prices, 'municipalities': {}}
     for code, name in NAMES.items():

@@ -1,5 +1,5 @@
 {
- "source": "Källa: SCB (CC BY 4.0); model Kommunekonomi.Municipalities.Motala.Examples.DemographyOnly",
+ "source": "Bearbetning av data från SCB (CC0); model Kommunekonomi.Municipalities.Motala.Examples.DemographyOnly",
  "note": "Calibration per base year uses data up to that year only. No scenario changes. Births, deaths and population are compared with SCB outcomes.",
  "summaryByHorizon": {
   "fertility 1.41": {

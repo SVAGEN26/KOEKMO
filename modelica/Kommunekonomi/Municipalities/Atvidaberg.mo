@@ -304,7 +304,7 @@ package Atvidaberg "Åtvidaberg: kommunens ekonomi år för år med biblioteket 
         "Åtvidaberg vid slutet av 2025; dödlighetskvot 2021-2025, restflöden 2023-2025";
     end SCB;
     constant Real olderShares[3] = {0.675249, 0.27422, 0.050531} "Andel av 65+ som är 65-79, 80-89 och 90+ vid slutet av 2025 (SCB)";
-    annotation(Documentation(info = "<html><p>Källa: SCB, Statistikdatabasen (CC BY 4.0): räkenskapssammandraget (TAB6777, TAB6779,
+    annotation(Documentation(info = "<html><p>Bearbetning av data från SCB, Statistikdatabasen (CC0): räkenskapssammandraget (TAB6777, TAB6779,
 TAB6782, TAB4202, TAB5179), befolkningen per ettårsålder och befolkningsförändringar; Kolada för omsorgskostnad per invånare
 och nettokostnad per verksamhet. Arkiv data/downloads/20261119T090411Z. Kompletteringar från årsredovisning och kontroll av total befolkning dokumenteras i respektive kommuns data. Anläggningstillgångarna innehåller
 pågående arbeten, som SCB inte särredovisar. Skulden är kommunens egna lån: det som

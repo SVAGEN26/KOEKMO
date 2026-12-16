@@ -303,7 +303,7 @@ package {package} "{name}: kommunens ekonomi år för år med biblioteket Kommun
 {newline.join(constants)}
 
 {cohort_package}    constant Real olderShares[3] = {vector(older_shares, 6)} "Andel av 65+ som är 65-79, 80-89 och 90+ vid slutet av {last} (SCB)";
-    annotation(Documentation(info = "<html><p>Källa: SCB, Statistikdatabasen (CC BY 4.0): räkenskapssammandraget (TAB6777, TAB6779,
+    annotation(Documentation(info = "<html><p>Bearbetning av data från SCB, Statistikdatabasen (CC0): räkenskapssammandraget (TAB6777, TAB6779,
 TAB6782, TAB4202, TAB5179), befolkningen per ettårsålder och befolkningsförändringar; Kolada för omsorgskostnad per invånare
 och nettokostnad per verksamhet. Arkiv {archive}. Kompletteringar från årsredovisning och kontroll av total befolkning dokumenteras i respektive kommuns data. Anläggningstillgångarna innehåller
 pågående arbeten, som SCB inte särredovisar. Skulden är kommunens egna lån: det som
@@ -349,7 +349,7 @@ def main():
     folder = ROOT / f'data/municipalities/{args.code}'
     folder.mkdir(parents=True, exist_ok=True)
     (folder / 'base-years.json').write_text(json.dumps(
-        {'source': 'Källa: SCB, Statistikdatabasen (CC BY 4.0); Kolada (RKA)', 'archive': str(archive.relative_to(ROOT)),
+        {'source': 'Bearbetning av data från SCB, Statistikdatabasen (CC0), och Kolada (RKA)', 'archive': str(archive.relative_to(ROOT)),
          'municipality': args.code, 'name': args.name, 'packageName': args.package, 'unit': 'mnkr; persons',
          'definitions': __doc__.split('Definitions (SCB item codes):', 1)[1].strip(),
          'olderShares': older_shares, 'years': {str(y): r for y, r in years.items()}}, indent=1, ensure_ascii=False) + '\n')

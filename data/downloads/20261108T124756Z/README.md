@@ -1,6 +1,6 @@
 # SCB: dödlighet, fruktsamhet och befolkning per ettårsålder
 
-Hämtat 2026-11-08 med `python3 scripts/fetch_mortality_data.py`. Källa: SCB, Statistikdatabasen (CC BY 4.0).
+Hämtat 2026-11-08 med `python3 scripts/fetch_mortality_data.py`. Källa: SCB, Statistikdatabasen (CC0).
 Anrop, svarsstorlek och SHA-256 för varje fil finns i manifest.json; metadata per tabell i *-metadata.json.
 
 | Fil | SCB-tabell | Innehåll |

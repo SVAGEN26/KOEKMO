@@ -5,7 +5,7 @@
 
 Writes a new timestamped folder under data/downloads/ with the raw responses and a manifest
 (URL, query, bytes, SHA-256). scripts/prepare_municipality.py turns it into base years.
-Källa: SCB, Statistikdatabasen (CC BY 4.0).
+Källa: SCB, Statistikdatabasen (CC0).
 
 Tables:
 - TAB6777 income statement, TAB6779 balance sheet, TAB6782 tax, equalisation and financial
@@ -53,7 +53,7 @@ def main():
     out = ROOT / 'data/downloads' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     out.mkdir(parents=True, exist_ok=False)
     manifest = {'retrieved_at': datetime.now(timezone.utc).isoformat(), 'municipality': code,
-                'source': 'Statistics Sweden (SCB), Statistikdatabasen, CC BY 4.0', 'files': []}
+                'source': 'Statistics Sweden (SCB), Statistikdatabasen, CC0', 'files': []}
 
     def save(name, data, url, query=None):
         (out / name).write_bytes(data)
@@ -92,7 +92,7 @@ def main():
         time.sleep(1)
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
     (out / 'README.md').write_text(
-        f'# Kommun {code}: räkenskapssammandrag och befolkning från SCB\n\nKälla: SCB, Statistikdatabasen (CC BY 4.0). '
+        f'# Kommun {code}: räkenskapssammandrag och befolkning från SCB\n\nKälla: SCB, Statistikdatabasen (CC0). '
         'Hämtat med `scripts/fetch_municipality.py`; bearbetat med `scripts/prepare_municipality.py`. '
         'Se manifest.json för tabeller, frågor och SHA-256.\n')
     print(out.relative_to(ROOT))

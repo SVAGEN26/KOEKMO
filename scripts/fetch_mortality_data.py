@@ -19,7 +19,7 @@ Tables (SCB Statistikdatabasen, PxWeb API v1):
   (Sweden and Motala).
 - FoddaK / FoddaKCKM: births in Motala by mother's age, 2015-2025.
 - BefProgFruktTotNb: fertility assumed in SCB's latest national projection, 2026-2070.
-SCB's open data are CC BY 4.0: cite "Källa: SCB" and the table.
+SCB's open data are CC0: cite "Källa: SCB" and the table.
 """
 import hashlib
 import json
@@ -114,7 +114,7 @@ def main():
     out = ROOT / 'data/downloads' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     out.mkdir(parents=True, exist_ok=False)
     manifest = {'retrieved_at': datetime.now(timezone.utc).isoformat(), 'municipality': MOTALA,
-                'source': 'Statistics Sweden (SCB), Statistikdatabasen, CC BY 4.0', 'files': [], 'errors': []}
+                'source': 'Statistics Sweden (SCB), Statistikdatabasen, CC0', 'files': [], 'errors': []}
 
     def save(name, data, url, query=None, cells=None):
         (out / name).write_bytes(data)

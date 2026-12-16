@@ -12,9 +12,13 @@ WORKBOOK = ROOT / 'data/Prognosunderlag-K-2026-2033-26028.xlsm'
 def prepare():
     baseline = json.loads((ROOT / 'data/baseline.json').read_text())
     receipt = json.loads((ARCHIVE / 'manifest.json').read_text())
+    # The PDFs are Motala's documents and stay local (not in git); the page links to the originals.
     for item in receipt['files']:
+        if item['file'].endswith('.pdf'):
+            continue
         if hashlib.sha256((ARCHIVE / item['file']).read_bytes()).hexdigest() != item['sha256']:
             raise ValueError('Archive checksum mismatch: ' + item['file'])
+    urls = {item['file']: item['url'] for item in receipt['files']}
     book = read_workbook(WORKBOOK)
     cells = book['Blad 2 Indata']
     population = json.loads((ARCHIVE / 'bep6001-motala.json').read_text(encoding='utf-8-sig'))
@@ -69,14 +73,15 @@ def prepare():
           'revenueImport':{'status':'needs-municipality-selection-and-recalculation','selectionCell':'Prognosunderlag!B1','cachedSelection':selection,'cachedTax2026':book['Prognosunderlag']['C4']['value'],
                            'message':'Ingen kommun är vald och cachade intäkter är noll. Välj Motala (0583) i B1 och beräkna/spara en kopia innan en kommunal intäktsbana kan importeras. Makron har inte körts.'},
           'koladaLatest':sorted(latest,key=lambda r:r['id']),
-          'documents':[{'title':'Budget 2026, plan 2027–2028','file':'budget-2026-plan-2027-2028.pdf'},
-                       {'title':'Budget 2025, plan 2026–2027','file':'budget-2025-plan-2026-2027.pdf'}]+[{'title':f'Årsredovisning {y}','file':f'arsredovisning-{y}.pdf'} for y in range(2025,2021,-1)],
+          'documents':[{'title':title,'url':urls[file]} for title,file in
+                       [('Budget 2026, plan 2027–2028','budget-2026-plan-2027-2028.pdf'),('Budget 2025, plan 2026–2027','budget-2025-plan-2026-2027.pdf')]
+                       +[(f'Årsredovisning {y}',f'arsredovisning-{y}.pdf') for y in range(2025,2021,-1)]],
           'limitations':['Femårsåldrar delas proportionellt vid modellens åldersgränser. Förändringarna förankras i bokslutets kohorter och totalbefolkning; källprognosens 2025-total är 43132 mot bokslutets 43131.',
                          'Årsvisa restflöden återskapar den förankrade befolkningsbanan. De är inte observerad migration; födslar och dödsfall är fortfarande modellantaganden.',
                          'SKR:s nationella skatteunderlagstillväxt används som förenklad trend från bokslutets skatteintäkter, inte som Motala-prognos över skatter och bidrag.',
                          'SKR:s arbetskraftskostnadsindex är en proxy för lönekostnader exklusive pensioner. Separat pensionskostnad är fortsatt illustrativ.',
                          'Kolada-serier används som jämförelseunderlag, inte som automatiskt skattade kostnadsvikter. Definitioner och enheter måste hållas isär.',
-                         'Budget-PDF:erna är tillgängliga som referenser. Framtida budgetbelopp och investeringsplaner är inte numeriskt importerade.']}
+                         'Budgetarna och boksluten länkas hos Motala kommun som referenser. Framtida budgetbelopp och investeringsplaner är inte numeriskt importerade.']}
     revenue_file=ROOT/'data/skr-revenue-path.json'
     if revenue_file.exists():
         revenue=json.loads(revenue_file.read_text())

@@ -487,7 +487,7 @@ def main():
     debt = financing(debt_cases(data))
     debt['investmentIncomeShare'] = investment_income(data)
     depreciation = {h: report(cases) for h, cases in depreciation_cases(data).items()}
-    out = {'source': 'SCB TAB6777 and BefolkningNy (CC BY 4.0), SKR PKV, Kolada sector shares and care weights; '
+    out = {'source': 'SCB TAB6777 and BefolkningNy (CC0), SKR PKV, Kolada sector shares and care weights; '
                      'data/municipalities/<code>/base-years.json and the history archive',
            'method': __doc__.split('\n\n', 1)[1].strip(),
            'reading': 'slope 1 = history moved as the model says; low and high are a 95 % interval from resampling municipalities',

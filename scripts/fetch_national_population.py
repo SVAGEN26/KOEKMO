@@ -5,7 +5,7 @@
 
 Writes a new timestamped folder under data/downloads/ with the raw SCB responses and a
 manifest (URL, query, cells, bytes, SHA-256), then data/national-population.json with
-the population on 31 December per year. Källa: SCB (CC BY 4.0).
+the population on 31 December per year. Källa: SCB (CC0).
 
 Tables: BE0101A/BefolkningNy (1968-2024) and BefolkningCKM (2025), region 00 (riket),
 summed over civil status, age and sex; BE0401A/BefPrognosOversiktN, Folkmängd.
@@ -49,7 +49,7 @@ def main():
     out = ROOT / 'data/downloads' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     out.mkdir(parents=True, exist_ok=False)
     manifest = {'retrieved_at': datetime.now(timezone.utc).isoformat(), 'region': '00 (riket)',
-                'source': 'Statistics Sweden (SCB), Statistikdatabasen, CC BY 4.0', 'files': []}
+                'source': 'Statistics Sweden (SCB), Statistikdatabasen, CC0', 'files': []}
     population = {}
     for name, (path, selection) in QUERIES.items():
         url = API + path
@@ -71,7 +71,7 @@ def main():
             population[year] = population.get(year, 0) + float(row['values'][0])
         time.sleep(1)
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
-    result = {'source': 'Källa: SCB, Statistikdatabasen (CC BY 4.0)', 'archive': str(out.relative_to(ROOT)),
+    result = {'source': 'Bearbetning av data från SCB, Statistikdatabasen (CC0)', 'archive': str(out.relative_to(ROOT)),
               'note': 'Sweden, population on 31 December. Outcome to 2025, then SCB\'s latest projection.',
               'lastOutcome': 2025, 'population': {str(y): population[y] for y in sorted(population)}}
     (ROOT / 'data/national-population.json').write_text(json.dumps(result, indent=1, ensure_ascii=False) + '\n')

@@ -1,5 +1,5 @@
 {
- "source": "Källa: SCB, Statistikdatabasen (CC BY 4.0): folkmängd och flyttningar per ålder; SKR, Kommungruppsindelning 2023",
+ "source": "Bearbetning av data från SCB, Statistikdatabasen (CC0): folkmängd och flyttningar per ålder; SKR, Kommungruppsindelning 2023",
  "archive": "data/downloads/20261126T093433Z",
  "method": "python3 scripts/fetch_migration_groups.py",
  "unit": "net migration (domestic and foreign) per inhabitant of the age group at the start of the year; age at the end of the year",

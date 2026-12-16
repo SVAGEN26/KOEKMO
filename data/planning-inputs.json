@@ -381,27 +381,27 @@
   "documents": [
     {
       "title": "Budget 2026, plan 2027–2028",
-      "file": "budget-2026-plan-2027-2028.pdf"
+      "url": "https://www.motala.se/media/uploads/Budget-Mal-och-resursplan-for-2026-med-plan-for-2027-2028.pdf"
     },
     {
       "title": "Budget 2025, plan 2026–2027",
-      "file": "budget-2025-plan-2026-2027.pdf"
+      "url": "https://www.motala.se/media/uploads/Budget_260323.pdf"
     },
     {
       "title": "Årsredovisning 2025",
-      "file": "arsredovisning-2025.pdf"
+      "url": "https://www.motala.se/media/uploads/Arsredovisning-2025.pdf"
     },
     {
       "title": "Årsredovisning 2024",
-      "file": "arsredovisning-2024.pdf"
+      "url": "https://www.motala.se/media/uploads/Arsredovisning-2024.pdf"
     },
     {
       "title": "Årsredovisning 2023",
-      "file": "arsredovisning-2023.pdf"
+      "url": "https://www.motala.se/media/uploads/MK-arsredovisning-2023-laguppl.pdf"
     },
     {
       "title": "Årsredovisning 2022",
-      "file": "arsredovisning-2022.pdf"
+      "url": "https://www.motala.se/media/uploads/arsredovisning-2022.pdf"
     }
   ],
   "limitations": [
@@ -410,7 +410,7 @@
     "SKR:s omräknade Motala-belopp är referens. Modellens scenariobelopp kan avvika genom förenklad befolknings-, skattesats- och utjämningsjustering; detta är inte en ny officiell SKR-prognos.",
     "SKR:s arbetskraftskostnadsindex är en proxy för lönekostnader exklusive pensioner. Separat pensionskostnad är fortsatt illustrativ.",
     "Kolada-serier används som jämförelseunderlag, inte som automatiskt skattade kostnadsvikter. Definitioner och enheter måste hållas isär.",
-    "Budget-PDF:erna är tillgängliga som referenser. Framtida budgetbelopp och investeringsplaner är inte numeriskt importerade."
+    "Budgetarna och boksluten länkas hos Motala kommun som referenser. Framtida budgetbelopp och investeringsplaner är inte numeriskt importerade."
   ],
   "revenuePath": {
     "municipality": "0583",

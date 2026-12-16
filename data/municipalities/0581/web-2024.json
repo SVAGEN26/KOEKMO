@@ -632,7 +632,7 @@
     "annual2025": "https://norrkoping.se/download/18.3a8c6b3019eafce305b3e1/1781159178882/%C3%85rsredovisning%202025%20-%20del%201.pdf",
     "annual2021": "https://norrkoping.se/kommun-och-politik/om-norrkoping/ekonomi-fakturor-och-budget/arsredovisning",
     "annual2023": "https://norrkoping.se/kommun-och-politik/om-norrkoping/ekonomi-fakturor-och-budget/arsredovisning",
-    "statistics": "Källa: SCB, Statistikdatabasen (CC BY 4.0); Kolada (RKA)",
+    "statistics": "Bearbetning av data från SCB, Statistikdatabasen (CC0), och Kolada (RKA)",
     "archive": "data/downloads/20261119T090421Z",
     "accounts": "https://www.statistikdatabasen.scb.se/goto/sv/ssd/TAB6777",
     "population": "https://api.kolada.se/v3/data/kpi/N01951/municipality/0581/year/2024"

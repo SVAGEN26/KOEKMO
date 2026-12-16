@@ -157,9 +157,6 @@ def main():
     shutil.copytree(OMC, DIST / 'omc-web')
     shutil.copy2(ROOT / 'docs/methodology.md', DIST / 'methodology.md')
     shutil.copy2(ROOT / 'LICENSE', DIST / 'LICENSE.txt')
-    planning = json.loads((ROOT / 'data/planning-inputs.json').read_text())
-    for document in planning['documents']:
-        shutil.copy2(ROOT / planning['sources']['archive'] / document['file'], DIST / document['file'])
     (DIST / '.nojekyll').write_text('')
     print('Static site ready in', DIST, '· OpenModelica', manifest['revision'])
 

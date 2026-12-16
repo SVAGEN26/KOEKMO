@@ -830,7 +830,7 @@ OpenModelicas webbkompilator (wasm-jit). Detta är nu genomfört.
 
 ## Demografi per ettårsålder (2026-11-08)
 
-- SCB-data hämtade till `data/downloads/20261108T124756Z/` (README där). Källa: SCB, CC BY 4.0; användaren har godkänt användning med källhänvisning.
+- SCB-data hämtade till `data/downloads/20261108T124756Z/` (README där). Källa: SCB, CC0; användaren har godkänt användning med källhänvisning.
 - `Motala.Components.CohortDemography`: kohort-komponentmetoden. Väljbar fertilitetsmodell; användarens önskade standard är summerad fruktsamhet 1,41.
 - Kalibrering per basår 2020–2025 utan framtidsdata. Testet mot historien: `scripts/hindcast_demography.py` → `data/demography-hindcast.json`.
 - `Annual` och sajten använder fortfarande femgruppsdemografin; `Examples.AnnualCohort` använder den nya.
@@ -1015,7 +1015,7 @@ där sajten påverkas, i JavaScript-referensen:
 ## Källarkiv, licenser och git (2026-11-20)
 
 - Användarens besked: nedladdade arkiv hör inte hemma i git. De 98 filer i 12 arkiv som redan är incheckade (SCB, Kolada, Motalas årsredovisningar och budgetar utan bilder) får ligga kvar. `.gitignore` släpper från och med nu bara igenom `manifest.json` och `README.md` för nya arkiv under `data/downloads/`, alltså källa, fråga, licens, hämtningstid och SHA-256. `20261118T142244Z` saknar manifest och syns därför inte i git alls.
-- SCB-data får delas med källhänvisning (CC BY 4.0). SKR-data har egna villkor: siffrorna får användas i forskning, men hela dataset får inte publiceras. Arbetsböckerna förblir ignorerade.
+- SCB:s öppna data är CC0. CC BY 4.0 gäller bara texter och diagram på scb.se. Bearbetade siffror anges inte med "Källa: SCB". SKR-data har egna villkor: siffrorna får användas i forskning, men hela dataset får inte publiceras. Arbetsböckerna förblir ignorerade.
 - Användaren godkände att de kommunvisa SKR-utdragen (`skr-revenue-path.json`, skatt, bidrag och novemberbefolkning 2026–2033 ur 26:28) publiceras med källhänvisning. Varje utdrag har nu ett `source`-block med utgivare, titel, cirkulär, datum, länk och villkor. `scripts/recalculate_skr.py` skriver samma block vid omräkning.
 
 ## Granskning av länsgrenen (2026-11-20)

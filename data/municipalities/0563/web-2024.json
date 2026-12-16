@@ -628,7 +628,7 @@
   "skrRevenue": null,
   "budgetResult": null,
   "sources": {
-    "statistics": "Källa: SCB, Statistikdatabasen (CC BY 4.0); Kolada (RKA)",
+    "statistics": "Bearbetning av data från SCB, Statistikdatabasen (CC0), och Kolada (RKA)",
     "archive": "data/downloads/20261119T090414Z",
     "accounts": "https://www.statistikdatabasen.scb.se/goto/sv/ssd/TAB6777",
     "population": "https://api.kolada.se/v3/data/kpi/N01951/municipality/0563/year/2024"

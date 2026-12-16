@@ -5,7 +5,7 @@
 
 Writes a new timestamped folder under data/downloads/ with the raw SCB response and a manifest,
 then data/tax-capacity.json: per municipality and year, skattekraft in kronor per inhabitant and
-as a share of Sweden's mean. Källa: SCB, Statistikdatabasen (CC BY 4.0).
+as a share of Sweden's mean. Källa: SCB, Statistikdatabasen (CC0).
 
 SCB's year t is the equalisation year (utjämningsår) t: the tax base is the taxable income of
 year t-2 from Skatteverket's assessment in year t-1 (lag 2004:773, 3 §). The 2026 value for
@@ -47,11 +47,11 @@ def main():
              'response': {'format': 'json'}}
     data = request(URL, query)
     (out / 'skattekraft.json').write_bytes(data)
-    manifest = {'retrieved_at': datetime.now(timezone.utc).isoformat(), 'source': 'Statistics Sweden (SCB), Statistikdatabasen, CC BY 4.0',
+    manifest = {'retrieved_at': datetime.now(timezone.utc).isoformat(), 'source': 'Statistics Sweden (SCB), Statistikdatabasen, CC0',
                 'files': [{'file': 'skattekraft.json', 'url': URL, 'query': query, 'bytes': len(data),
                            'sha256': hashlib.sha256(data).hexdigest()}]}
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
-    (out / 'README.md').write_text('# Skatteunderlag och skattekraft per kommun\n\nKälla: SCB, Statistikdatabasen (CC BY 4.0), '
+    (out / 'README.md').write_text('# Skatteunderlag och skattekraft per kommun\n\nKälla: SCB, Statistikdatabasen (CC0), '
                                    'OE0101 SkatteKraft, 2010-2026. År t är utjämningsåret: inkomster år t-2. Hämtat med '
                                    '`scripts/fetch_tax_capacity.py`; bearbetat till `data/tax-capacity.json`.\n')
     table = json.loads(data)
@@ -62,7 +62,7 @@ def main():
             continue
         values.setdefault(region, {})[year] = {'taxBase': float(row['values'][0]), 'perInhabitant': float(row['values'][1])}
     sweden = values['00']
-    result = {'source': 'Källa: SCB, Statistikdatabasen (CC BY 4.0), OE0101 SkatteKraft', 'archive': str(out.relative_to(ROOT)),
+    result = {'source': 'Bearbetning av data från SCB, Statistikdatabasen (CC0), OE0101 SkatteKraft', 'archive': str(out.relative_to(ROOT)),
               'note': 'Year = equalisation year; income of year t-2. relative = skattekraft / Sweden\'s mean.',
               'sweden': sweden,
               'municipalities': {r: {y: {**v, 'relative': v['perInhabitant'] / sweden[y]['perInhabitant']} for y, v in years.items()}

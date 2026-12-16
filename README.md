@@ -406,9 +406,21 @@ the planning inputs. See [modelica/README.md](modelica/README.md).
 
 All inputs are archived with source, query, licence, time and SHA-256 under
 `data/downloads/<timestamp>/manifest.json`. Only manifests and READMEs of new
-archives are in git. SCB data are CC BY 4.0. SKR's workbooks are not in the
-repository; the municipal extracts (`skr-revenue-path.json` and per municipality)
-are published with source and terms in their `source` block.
+archives are in git. SKR's workbooks and Motala's budgets and annual reports
+are not in the repository; the page links to the originals on motala.se, and
+`scripts/fetch_planning_data.py` downloads them again. The municipal extracts
+(`skr-revenue-path.json` and per municipality) are published with source and
+terms in their `source` block.
+
+Terms of the sources, as published on 16 December 2026:
+
+| Source | Terms | Credit |
+| --- | --- | --- |
+| SCB, Statistikdatabasen | CC0 ([scb.se](https://www.scb.se/vara-tjanster/oppna-data/)). Not to be presented as a partnership with SCB. | "Källa: SCB" on unprocessed figures; processed figures must not name SCB as source, so they read "Bearbetning av data från SCB". Statistics another authority is responsible for are credited to it. |
+| Kolada (RKA) | Free, also commercially, no agreement ([kolada.se](https://www.kolada.se/om-oss/api/)). No open licence is named and republishing downloads is not addressed. | "Källa: Kolada" in a service; not on own processing. |
+| Sveriges riksbank | Open data, reuse without agreement ([riksbank.se](https://www.riksbank.se/sv/om-riksbanken/om-webbplatsen/oppna-data--information-tillganglig-for-vidareutnyttjande/)). | Source and date; not on own processing. |
+| SKR | No published reuse terms found. Figures are quoted with source; workbooks are not redistributed. | Circular or index and date. |
+| Motala kommun | Decisions of public authorities carry no copyright (upphovsrättslagen 9 §); photos in them do. The documents are linked, not copied. | Link to motala.se. |
 
 | Input | Source | Prepared by |
 | --- | --- | --- |
@@ -448,7 +460,8 @@ data/municipalities/CODE/care-weights.json`, `scripts/fetch_sector_costs.py CODE
 `scripts/import_skr.py` reads cached values from SKR's XLSX/XLSM with an explicit
 cell map and never runs macros; see `data/skr-motala/README.md`.
 `scripts/strip_pdf_images.py <archive>` blanks the pictures in archived PDFs
-(photos can carry third-party rights) and records the original hash.
+(photos can carry third-party rights) and records the original hash. Archived
+PDFs stay local.
 
 ## Accuracy
 
@@ -852,4 +865,5 @@ compilers.
 The project's own work, including the Modelica models, is MIT-licensed,
 copyright John Tinnerholm; see `LICENSE`. The published site bundles OpenModelica's web compiler under OSMC-PL
 1.8 or GNU AGPL 3, with the licence text and source revision in `omc-web/`.
-Source documents and data keep their publishers' terms.
+Source documents and data keep their publishers' terms; see [Data](#data).
+The page loads the DM Sans and Manrope fonts (SIL Open Font License) from Google Fonts.

@@ -4,7 +4,7 @@
     python3 scripts/prepare_demography.py data/downloads/<archive>
 
 Reads an archive written by fetch_mortality_data.py, checks every file against its
-manifest, and writes data/demography-inputs.json. Källa: SCB (CC BY 4.0); the output
+manifest, and writes data/demography-inputs.json. Källa: SCB (CC0); the output
 names each table it uses.
 
 Ages are single years 0..100, where 100 means 100 and older. Sex 1 = men, 2 = women.
@@ -244,7 +244,7 @@ def main():
             item[r['content']] = item.get(r['content'], 0) + v
 
     result = {
-        'source': 'Källa: SCB, Statistikdatabasen (CC BY 4.0)',
+        'source': 'Bearbetning av data från SCB, Statistikdatabasen (CC0)',
         'archive': str(archive.relative_to(ROOT)),
         'tables': sources,
         'ages': 'single years 0..100, where 100 is 100 and older; sex 1 = men, 2 = women',

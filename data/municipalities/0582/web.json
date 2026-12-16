@@ -21,7 +21,7 @@
     ],
     "reportedPopulation": 14741.0,
     "nationalPopulation": {
-      "source": "Källa: SCB, Statistikdatabasen (CC BY 4.0)",
+      "source": "Bearbetning av data från SCB, Statistikdatabasen (CC0)",
       "archive": "data/downloads/20261108T145741Z",
       "note": "Sweden, population on 31 December. Outcome to 2025, then SCB's latest projection.",
       "population": {
@@ -1595,7 +1595,7 @@
   },
   "budgetResult": null,
   "sources": {
-    "statistics": "Källa: SCB, Statistikdatabasen (CC BY 4.0); Kolada (RKA)",
+    "statistics": "Bearbetning av data från SCB, Statistikdatabasen (CC0), och Kolada (RKA)",
     "archive": "data/downloads/20261119T090541Z",
     "accounts": "https://www.statistikdatabasen.scb.se/goto/sv/ssd/TAB6777",
     "population": "https://api.kolada.se/v3/data/kpi/N01951/municipality/0582/year/2025"

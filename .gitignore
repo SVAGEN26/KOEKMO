@@ -64,8 +64,8 @@ data/downloads/**/PKV-*.xlsx
 # Original budget PDF with its images; the archive keeps an image-free copy.
 data/Budget-Mal-och-resursplan-for-2026-med-plan-for-2027-2028.pdf
 
-# Downloaded source archives stay local. Archives committed before 2026-11-20
-# remain tracked. Each new archive keeps only its manifest and README in git:
+# Downloaded source archives stay local, PDFs included. Archives committed
+# before 2026-11-20 remain tracked. Each new archive keeps only its manifest and README in git:
 # source URLs, query, licence, retrieval time and SHA-256 for every file.
 data/downloads/**
 !data/downloads/*/

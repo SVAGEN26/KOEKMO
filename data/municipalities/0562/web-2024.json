@@ -634,7 +634,7 @@
     "annual2022": "https://finspang.se/download/18.49468e17188b9f519ed4f44d/1687956932635/%C3%85rsredovisning%202022.pdf",
     "annual2021": "https://finspang.se/download/18.3b98bfc718120f1c8d7369e0/1655124820495/%C3%85rsredovisning%202021.pdf",
     "population": "https://api.kolada.se/v3/data/kpi/N01951/municipality/0562/year/2024",
-    "statistics": "Källa: SCB, Statistikdatabasen (CC BY 4.0); Kolada (RKA)",
+    "statistics": "Bearbetning av data från SCB, Statistikdatabasen (CC0), och Kolada (RKA)",
     "archive": "data/downloads/20261118T203655Z",
     "accounts": "https://www.statistikdatabasen.scb.se/goto/sv/ssd/TAB6777"
   }
