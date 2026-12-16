@@ -10,7 +10,7 @@ on:
     inputs:
       openmodelica_ref:
         description: OpenModelica branch, tag or full commit hash
-        default: master
+        default: 18416fe51c9cee3029cfbe99a7fab07dcb5301d9
 
 permissions:
   contents: read
@@ -21,6 +21,11 @@ concurrency:
 
 env:
   OM_REPO: https://github.com/OpenModelica/OpenModelica.git
+  # Pinned: OpenModelica master after 2026-12-03 builds a web compiler that cannot compile
+  # KOEKMO's models ("no wasm library defines the external functions omc_assert_model_error,
+  # log, GreaterZC, ..."). 18416fe51 (2026-12-02) is the commit the published site uses.
+  # Return to master once that is fixed upstream.
+  OM_DEFAULT_REF: 18416fe51c9cee3029cfbe99a7fab07dcb5301d9
   # wasm-opt must be binaryen 120+; Ubuntu 24.04's package is 108.
   BINARYEN_VERSION: '124'
   BINARYEN_SHA256: 0290c3779fedf592b8da0ded3032ff55c41a2b7bfa2d6bf7b7bac6f0e6e28963
@@ -35,7 +40,7 @@ jobs:
       - name: Resolve the OpenModelica commit
         id: om
         env:
-          REF: ${{ inputs.openmodelica_ref || 'master' }}
+          REF: ${{ inputs.openmodelica_ref || env.OM_DEFAULT_REF }}
         run: |
           sha=$(git ls-remote "$OM_REPO" "refs/heads/$REF" "refs/tags/$REF^{}" "refs/tags/$REF" | head -1 | cut -f1)
           if [ -z "$sha" ]; then
@@ -81,7 +86,14 @@ jobs:
       - name: Check out OpenModelica's submodules
         if: steps.cache.outputs.cache-hit != 'true'
         working-directory: OpenModelica
-        run: git submodule update --init --recursive --filter=blob:none OMCompiler/3rdParty OMCompiler/Compiler/boot/bomc
+        # OpenModelica dropped the bootstrapped C compiler (boot/bomc) on 2026-12-03 (#18598);
+        # older commits still need it.
+        run: |
+          paths=OMCompiler/3rdParty
+          if git config -f .gitmodules --get-regexp '^submodule\..*\.path$' | grep -q ' OMCompiler/Compiler/boot/bomc$'; then
+            paths="$paths OMCompiler/Compiler/boot/bomc"
+          fi
+          git submodule update --init --recursive --filter=blob:none $paths
 
       # Install the toolchain OpenModelica pins, with all its components, up front. Left to
       # cargo, parallel build steps race to install the same component and fail.
