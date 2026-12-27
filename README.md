@@ -10,7 +10,8 @@ and only what is decided once a year is a yearly step. Until November 2026 the
 project was called Motala ekonomilabb and the repository `Motala_Ekonomilab`;
 GitHub redirects the old address.
 Motala (0583) is the main case; all 13 municipalities in Östergötland run from
-their own accounts.
+their own accounts. The twelve in Örebro län start from the 2025 accounts only and
+have no hindcasts.
 
 The model covers the municipality's own accounts (kommunen, not the group):
 population by age, service demand and capacity, payroll, pensions and other
@@ -203,15 +204,26 @@ something else than the outcome, and the rule would mislead.
 | Söderköping | 150 | 143 (95 %) | 150, 150, 160 (2026–2028) | 143, 143, 152 |
 | Vadstena | 111 | 89 (80 %) | 153, 73, 39 (2026–2028) | 123, 59, 31 |
 | Mjölby | 466 | 437 (94 %) | 531, 444, 417 (2026–2028) | 504, 421, 396 |
+| Lekeberg | 35 | 32 (91 %) | 46 (2026) | 42 |
+| Laxå | 17 | 15 (87 %) | 19, 79, 11 (2026–2028) | 20, 84, 12 |
+| Hällefors | 63 | 59 (93 %) | 69, 50, 73, 33, 30 (2026–2030) | 64, 46, 67, 31, 28 |
+| Ljusnarsberg | 42 | 31 (75 %) | 46, 37 (2026–2027) | 35, 28 |
+| Örebro | 1 359 | 1 020 (75 %) | 1 350, 1 202, 1 203, 1 177 (2026–2029) | 1 067, 950, 951, 930 |
+| Kumla | 566 | 390 (69 %) | 574, 484, 335, 217 (2026–2029) | 396, 334, 231, 150 |
+| Askersund | 64 | 63 (99 %) | 54, 49, 46, 39, 40 (2026–2030) | 53, 47, 45, 38, 39 |
+| Nora | 96 | 58 (60 %) | 83, 79, 82, 63 (2026–2029) | 45, 43, 45, 34 |
 
 After the plan each returns to its base-year amount. Sources with pages are in
-the data file; the budgets are archived in the private source repository. Four
+the data file; the budgets are archived in the private source repository. Eight
 municipalities keep the base year's amount, with the reason in the data file
-(`excluded`): Ödeshög carried out more than its budget in 2025 (68.9 against 58.9
+(`excluded`). In Östergötland: Ödeshög carried out more than its budget in 2025 (68.9 against 58.9
 mnkr, projects carried over), so its plan of 180 mnkr for 2026 would become 223;
 Ydre's budgets have no investment amounts per year; Boxholm sets only a frame of
 15 mnkr a year and invested 25.7; Åtvidaberg's budget leaves out projects carried
-over and its exploitation area (29.8 mnkr against 93.4 in SCB's outcome).
+over and its exploitation area (29.8 mnkr against 93.4 in SCB's outcome). In
+Örebro län: Hallsberg and Lindesberg carried out less than half of their budgets,
+Karlskoga more than its budget without amounts carried over, and Degerfors' budget
+for 2026 was not found.
 
 Norrköping's budget for 2025 is the version with the change budget of November
 2024; the original was not found. Vadstena's budget for 2025 includes 88.7 mnkr

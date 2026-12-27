@@ -33,7 +33,7 @@ def request(url, query=None, attempts=4):
     body = None if query is None else json.dumps(query).encode()
     for attempt in range(attempts):
         try:
-            req = urllib.request.Request(url, data=body, headers={'User-Agent': 'Motala-research-data/1.0',
+            req = urllib.request.Request(url, data=body, headers={'User-Agent': 'municipal-research-data/1.0',
                                                                   'Content-Type': 'application/json'})
             with urllib.request.urlopen(req, timeout=120) as response:
                 return response.read()

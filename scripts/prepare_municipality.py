@@ -11,6 +11,9 @@ Writes data/municipalities/<code>/base-years.json and, with
 --modelica, modelica/Kommunekonomi/Municipalities/<Package>.mo: Data (one BaseYear per year 2017-2025), Continuous extending
 Kommunekonomi.Continuous.Economy with the latest base year, and a one-year test against the outcome.
 
+ownCash in annual-report-inputs.json replaces the cash item where SCB's includes the companies' money on the group
+account (Kumla from 2024).
+
 Definitions (SCB item codes):
   tax 6777:040, of which priorYearSettlement 6782:040; grants 6777:050, of which income
   equalisation 6782:090-170, cost equalisation 130-190, regulation 120-180, LSS 140-200 and
@@ -35,6 +38,7 @@ import textwrap
 import sys
 from pathlib import Path
 
+from county_sources import county_sources
 from prepare_county_cohorts import modelica_cohorts
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,15 +76,14 @@ def groups(ages):
 
 
 def county_archive(code):
-    archive = ROOT / json.loads((ROOT / 'data/municipalities/ostergotland-sources.json').read_text())['archive']
-    manifest = json.loads((archive / 'manifest.json').read_text())
-    return archive if code in manifest['municipalities'] else None
+    sources = county_sources(code)
+    return ROOT / sources['archive'] if sources else None
 
 
 def build(code, archive):
     rr, bs, tx, ct, inv = (jsonstat(archive / f'{t}.json') for t in ('TAB6777', 'TAB6779', 'TAB6782', 'TAB4202', 'TAB5179'))
     # Years before 2017 (population two years back, births the year before, opening debt) from the county's history archive.
-    history = ROOT / json.loads((ROOT / 'data/municipalities/ostergotland-sources.json').read_text())['historyArchive']
+    history = ROOT / county_sources(code)['historyArchive']
     for item, years in jsonstat(history / 'TAB6779.json', code).items():
         bs.setdefault(item, {}).update({y: v for y, v in years.items() if y not in bs.get(item, {})})
     population = {}
@@ -178,7 +181,7 @@ def build(code, archive):
             'operatingRevenue': g(rr, '010', y), 'netCostRoundingAdjustment': 0.0,
             'depreciation': -g(rr, '025', y), 'financialIncome': g(rr, '060', y) - through, 'interestExpense': interest,
             'otherFinancialExpense': financial_cost - interest,
-            'debt': debt(y), 'openingDebt': debt(y - 1), 'cash': g(bs, '065', y), 'assets': g(bs, '025', y),
+            'debt': debt(y), 'openingDebt': debt(y - 1), 'cash': supplement.get('ownCash', {}).get(str(y), g(bs, '065', y)), 'assets': g(bs, '025', y),
             'investment': g(inv, '950', y), 'taxRate': rates[y],
             'sectorShares': [round(sectors[str(y)]['shares'][k], 4) for k in ('education', 'elderly', 'other')],
             'educationShares': [round(x, 4) for x in sectors[str(y)]['educationSplit']],

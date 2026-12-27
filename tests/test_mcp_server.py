@@ -58,7 +58,7 @@ class Protocol(unittest.TestCase):
         data, error, _ = self.server.tool('list_municipalities')
         self.assertFalse(error)
         codes = {m['code'] for m in data['municipalities']}
-        self.assertEqual(len(codes), 13)
+        self.assertEqual(len(codes), 25)
         self.assertIn('0583', codes)
         data, _, _ = self.server.tool('list_parameters', all=True)
         shapes = {p['name']: p['shape'] for p in data['parameters']}

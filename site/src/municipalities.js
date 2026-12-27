@@ -13,11 +13,29 @@ const names={
   '0582':['Söderköping','Soderkoping'],
   '0583':['Motala','Motala'],
   '0584':['Vadstena','Vadstena'],
-  '0586':['Mjölby','Mjolby']
+  '0586':['Mjölby','Mjolby'],
+  '1814':['Lekeberg','Lekeberg'],
+  '1860':['Laxå','Laxa'],
+  '1861':['Hallsberg','Hallsberg'],
+  '1862':['Degerfors','Degerfors'],
+  '1863':['Hällefors','Hallefors'],
+  '1864':['Ljusnarsberg','Ljusnarsberg'],
+  '1880':['Örebro','Orebro'],
+  '1881':['Kumla','Kumla'],
+  '1882':['Askersund','Askersund'],
+  '1883':['Karlskoga','Karlskoga'],
+  '1884':['Nora','Nora'],
+  '1885':['Lindesberg','Lindesberg']
 };
 
+// The first two digits of a municipality code are its county.
+export const counties={'05':'Östergötland','18':'Örebro län'};
+export const countyOf=code=>counties[code.slice(0,2)];
+// Örebro län starts from the latest accounts only: no historical inputs or hindcasts are prepared for it.
+const firstYears=code=>code===DEFAULT_MUNICIPALITY?[2026,2025,2022]:countyOf(code)==='Östergötland'?[2026,2025]:[2026];
+
 export const municipalities=Object.fromEntries(Object.entries(names).map(([code,[name,packageName]])=>[
-  code,{name,packageName,firstYears:code===DEFAULT_MUNICIPALITY?[2026,2025,2022]:[2026,2025]}
+  code,{name,packageName,firstYears:firstYears(code)}
 ]));
 
 export function cohortModifiers(packageName, year) {

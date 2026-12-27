@@ -1,0 +1,19 @@
+{
+  "retrieved_at": "2026-12-27T14:20:26.100219+00:00",
+  "municipality": "1883",
+  "source": "Kolada (RKA), open data; statistics from SCB (Räkenskapssammandraget)",
+  "files": [
+    {
+      "file": "kolada-sector-kpi-metadata.json",
+      "url": "https://api.kolada.se/v3/kpi/N03067,N11004,N13004,N15015,N15028,N18002,N17014,N18003,N20014",
+      "bytes": 7189,
+      "sha256": "eafe5f430c6e4f808b4a21055130029d7c08252fc8a2add6c0c95e9b27ff57e2"
+    },
+    {
+      "file": "kolada-sector-costs-1883.json",
+      "url": "https://api.kolada.se/v3/data/kpi/N03067,N11004,N13004,N15015,N15028,N18002,N17014,N18003,N20014/municipality/1883/year/2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025",
+      "bytes": 13795,
+      "sha256": "2fef44310dae4a9122c4e6421b8c9cfa3430831cfb065fd44eb4e99ac1ec7351"
+    }
+  ]
+}

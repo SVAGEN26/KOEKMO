@@ -1,0 +1,30 @@
+{
+  "sources": {
+    "annual2025": "https://ljusnarsberg.se/download/18.5ec3acfb19ddcd00e5e7404/1778075243349/Kommunfullm%C3%A4ktige%20sammantr%C3%A4deshandlingar%202026-05-13.pdf",
+    "investeringsoverforing2026": "https://ljusnarsberg.se/download/18.468af2819d24e0bb48902d/1775115188028/Kommunfullm%C3%A4ktige%20sammantr%C3%A4deshandlingar%202026-04-09.pdf"
+  },
+  "ownDebt": {
+    "2023": 0,
+    "2024": 70,
+    "2025": 70
+  },
+  "onLending": {
+    "2023": 81,
+    "2024": 101,
+    "2025": 101
+  },
+  "forecastInterestRate": {
+    "2025": 3.2
+  },
+  "nonRecurring": {
+    "2024": {
+      "operating": -6.868,
+      "financial": 0
+    }
+  },
+  "locators": {
+    "ownDebt": "Årsredovisning 2025 s. 53: 91,0 långfristigt och 80,0 kortfristigt, 171 (2024 också 171). Utlåningen, 81,0 långfristigt (s. 45) och 20 kortfristigt (SCB 6779:052), dras av. 2024: 41 långfristigt i samma not; resten, 60, är skillnaden mellan kommunens och koncernens kortfristiga fordringar (s. 45), en tolkning. 2023 överstiger SCB:s utlåning lånen; satt till noll.",
+    "forecastInterestRate": "Årsredovisning 2025 s. 12: kommunens genomsnittliga ränta 3,20 procent.",
+    "nonRecurring": "Årsredovisning 2025 s. 48, not 2: kostnader som hör till tidigare år, bokförda 2024."
+  }
+}

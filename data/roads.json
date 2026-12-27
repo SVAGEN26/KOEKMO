@@ -1,6 +1,6 @@
 {
  "source": "Källa: Kolada (RKA)",
- "archive": "data/downloads/20261125T203859Z",
+ "archive": "data/downloads/20261227T134515Z",
  "kpis": {
   "N07024": "Nettokostnad väg- och järnvägsnät, parkering, kr/inv",
   "N07810": "Bil- och cykelväg i kommunen, kommunal, meter"
@@ -590,6 +590,539 @@
    "2025": {
     "netCostPerInhabitant": 2003.955175,
     "metres": 280349.0
+   }
+  },
+  "1814": {
+   "2015": {
+    "netCostPerInhabitant": 695.141484
+   },
+   "2016": {
+    "netCostPerInhabitant": 704.688318
+   },
+   "2017": {
+    "netCostPerInhabitant": 751.779359
+   },
+   "2018": {
+    "netCostPerInhabitant": 593.642188
+   },
+   "2019": {
+    "netCostPerInhabitant": 728.928832,
+    "metres": 36406.468274
+   },
+   "2020": {
+    "netCostPerInhabitant": 682.955619,
+    "metres": 36349.0
+   },
+   "2021": {
+    "netCostPerInhabitant": 870.626526,
+    "metres": 36625.0
+   },
+   "2022": {
+    "netCostPerInhabitant": 1142.074006,
+    "metres": 36917.0
+   },
+   "2023": {
+    "netCostPerInhabitant": 993.725308,
+    "metres": 36908.0
+   },
+   "2024": {
+    "netCostPerInhabitant": 1045.898211,
+    "metres": 37098.0
+   },
+   "2025": {
+    "netCostPerInhabitant": 983.387546,
+    "metres": 36363.0
+   }
+  },
+  "1860": {
+   "2015": {
+    "netCostPerInhabitant": 2141.796322,
+    "metres": 59657.8951976
+   },
+   "2016": {
+    "netCostPerInhabitant": 2192.503065,
+    "metres": 59657.8951976
+   },
+   "2017": {
+    "netCostPerInhabitant": 3191.38756,
+    "metres": 59657.1511376
+   },
+   "2018": {
+    "netCostPerInhabitant": 2903.494767,
+    "metres": 60087.8352164
+   },
+   "2019": {
+    "netCostPerInhabitant": 1951.786029,
+    "metres": 68450.201782
+   },
+   "2020": {
+    "netCostPerInhabitant": 1994.69871,
+    "metres": 69064.0
+   },
+   "2021": {
+    "netCostPerInhabitant": 2276.065926,
+    "metres": 71980.0
+   },
+   "2022": {
+    "netCostPerInhabitant": 2886.836442,
+    "metres": 72260.0
+   },
+   "2023": {
+    "netCostPerInhabitant": 2923.230853,
+    "metres": 72223.0
+   },
+   "2024": {
+    "netCostPerInhabitant": 2718.421538,
+    "metres": 74492.0
+   },
+   "2025": {
+    "netCostPerInhabitant": 2891.42116,
+    "metres": 74447.0
+   }
+  },
+  "1861": {
+   "2015": {
+    "netCostPerInhabitant": 1038.816171,
+    "metres": 156532.45771
+   },
+   "2016": {
+    "netCostPerInhabitant": 1201.674228,
+    "metres": 156532.45771
+   },
+   "2017": {
+    "netCostPerInhabitant": 1151.832789,
+    "metres": 156532.45771
+   },
+   "2018": {
+    "netCostPerInhabitant": 1181.772596,
+    "metres": 157455.35169
+   },
+   "2019": {
+    "netCostPerInhabitant": 1187.296008,
+    "metres": 158043.91379
+   },
+   "2020": {
+    "netCostPerInhabitant": 1104.315197,
+    "metres": 163647.0
+   },
+   "2021": {
+    "netCostPerInhabitant": 1632.934058,
+    "metres": 165858.0
+   },
+   "2022": {
+    "netCostPerInhabitant": 1710.620012,
+    "metres": 168989.0
+   },
+   "2023": {
+    "netCostPerInhabitant": 1428.782652,
+    "metres": 168961.0
+   },
+   "2024": {
+    "netCostPerInhabitant": 1332.630273,
+    "metres": 170929.0
+   },
+   "2025": {
+    "netCostPerInhabitant": 1489.615719,
+    "metres": 171486.0
+   }
+  },
+  "1862": {
+   "2015": {
+    "netCostPerInhabitant": 1030.388767,
+    "metres": 84590.614895
+   },
+   "2016": {
+    "netCostPerInhabitant": 919.658653,
+    "metres": 112470.77914
+   },
+   "2017": {
+    "netCostPerInhabitant": 1042.201076,
+    "metres": 112464.6208
+   },
+   "2018": {
+    "netCostPerInhabitant": 805.06984,
+    "metres": 112689.04192
+   },
+   "2019": {
+    "netCostPerInhabitant": -890.026898,
+    "metres": 112647.25466
+   },
+   "2020": {
+    "netCostPerInhabitant": 1411.379919,
+    "metres": 112649.0
+   },
+   "2021": {
+    "netCostPerInhabitant": 1391.126495,
+    "metres": 112703.0
+   },
+   "2022": {
+    "netCostPerInhabitant": 1343.126967,
+    "metres": 112907.0
+   },
+   "2023": {
+    "netCostPerInhabitant": 1957.999359,
+    "metres": 112962.0
+   },
+   "2024": {
+    "netCostPerInhabitant": 2583.854279,
+    "metres": 112962.0
+   },
+   "2025": {
+    "netCostPerInhabitant": 2283.858396,
+    "metres": 112962.0
+   }
+  },
+  "1863": {
+   "2015": {
+    "netCostPerInhabitant": 1797.923777
+   },
+   "2016": {
+    "netCostPerInhabitant": 1898.851219
+   },
+   "2017": {
+    "netCostPerInhabitant": 1922.633282
+   },
+   "2018": {
+    "netCostPerInhabitant": 1411.857368
+   },
+   "2019": {
+    "netCostPerInhabitant": 1611.435905
+   },
+   "2020": {
+    "netCostPerInhabitant": 1493.474478,
+    "metres": 55060.0
+   },
+   "2021": {
+    "netCostPerInhabitant": 1527.230253,
+    "metres": 66613.0
+   },
+   "2022": {
+    "netCostPerInhabitant": 1277.49399,
+    "metres": 66614.0
+   },
+   "2023": {
+    "netCostPerInhabitant": 2166.743649,
+    "metres": 66613.0
+   },
+   "2024": {
+    "netCostPerInhabitant": 2291.884196,
+    "metres": 66607.0
+   },
+   "2025": {
+    "netCostPerInhabitant": 2779.071622,
+    "metres": 66607.0
+   }
+  },
+  "1864": {
+   "2015": {
+    "netCostPerInhabitant": 1457.183442
+   },
+   "2016": {
+    "netCostPerInhabitant": 1479.624451
+   },
+   "2017": {
+    "netCostPerInhabitant": 1461.554027
+   },
+   "2018": {
+    "netCostPerInhabitant": 1487.618655
+   },
+   "2019": {
+    "netCostPerInhabitant": 1942.988891
+   },
+   "2020": {
+    "netCostPerInhabitant": 1593.709884,
+    "metres": 46549.0
+   },
+   "2021": {
+    "netCostPerInhabitant": 1766.724587,
+    "metres": 46344.0
+   },
+   "2022": {
+    "netCostPerInhabitant": 2621.208767,
+    "metres": 46377.0
+   },
+   "2023": {
+    "netCostPerInhabitant": 3210.574087,
+    "metres": 46344.0
+   },
+   "2024": {
+    "netCostPerInhabitant": 4531.013962,
+    "metres": 46344.0
+   },
+   "2025": {
+    "netCostPerInhabitant": 3458.275058,
+    "metres": 46344.0
+   }
+  },
+  "1880": {
+   "2015": {
+    "netCostPerInhabitant": 715.638003,
+    "metres": 647949.9208
+   },
+   "2016": {
+    "netCostPerInhabitant": 684.220936,
+    "metres": 702149.7598
+   },
+   "2017": {
+    "netCostPerInhabitant": 811.066531,
+    "metres": 706059.7672
+   },
+   "2018": {
+    "netCostPerInhabitant": 843.708229,
+    "metres": 718477.6478
+   },
+   "2019": {
+    "netCostPerInhabitant": 1095.83419,
+    "metres": 736640.0517
+   },
+   "2020": {
+    "netCostPerInhabitant": 1039.595603,
+    "metres": 757634.0
+   },
+   "2021": {
+    "netCostPerInhabitant": 1153.936313,
+    "metres": 794928.0
+   },
+   "2022": {
+    "netCostPerInhabitant": 1099.388195,
+    "metres": 781294.0
+   },
+   "2023": {
+    "netCostPerInhabitant": 1220.37302,
+    "metres": 811084.0
+   },
+   "2024": {
+    "netCostPerInhabitant": 1546.965155,
+    "metres": 825220.0
+   },
+   "2025": {
+    "netCostPerInhabitant": 1494.090997,
+    "metres": 842391.0
+   }
+  },
+  "1881": {
+   "2015": {
+    "netCostPerInhabitant": 867.353692,
+    "metres": 112442.7737106
+   },
+   "2016": {
+    "netCostPerInhabitant": 1059.998125,
+    "metres": 112442.7737107
+   },
+   "2017": {
+    "netCostPerInhabitant": 1069.608481,
+    "metres": 112442.7737107
+   },
+   "2018": {
+    "netCostPerInhabitant": 765.249538,
+    "metres": 119470.1963298
+   },
+   "2019": {
+    "netCostPerInhabitant": 1046.508418,
+    "metres": 197494.11067
+   },
+   "2020": {
+    "netCostPerInhabitant": 850.516879,
+    "metres": 198760.0
+   },
+   "2021": {
+    "netCostPerInhabitant": 946.531792,
+    "metres": 204712.0
+   },
+   "2022": {
+    "netCostPerInhabitant": 1262.422706,
+    "metres": 209533.0
+   },
+   "2023": {
+    "netCostPerInhabitant": 1484.277847,
+    "metres": 211604.0
+   },
+   "2024": {
+    "netCostPerInhabitant": 1562.541334,
+    "metres": 211604.0
+   },
+   "2025": {
+    "netCostPerInhabitant": 1701.169204,
+    "metres": 212092.0
+   }
+  },
+  "1882": {
+   "2015": {
+    "netCostPerInhabitant": 1454.129674
+   },
+   "2016": {
+    "netCostPerInhabitant": 1322.37192
+   },
+   "2017": {
+    "netCostPerInhabitant": 1256.017897,
+    "metres": 42940.682741
+   },
+   "2018": {
+    "netCostPerInhabitant": 1338.990542
+   },
+   "2019": {
+    "netCostPerInhabitant": 1287.421992,
+    "metres": 69190.49959
+   },
+   "2020": {
+    "netCostPerInhabitant": 1365.00741,
+    "metres": 72209.0
+   },
+   "2021": {
+    "netCostPerInhabitant": 1606.207734,
+    "metres": 74409.0
+   },
+   "2022": {
+    "netCostPerInhabitant": 1683.308689,
+    "metres": 74532.0
+   },
+   "2023": {
+    "netCostPerInhabitant": 2045.391183,
+    "metres": 74554.0
+   },
+   "2024": {
+    "netCostPerInhabitant": 2279.689814,
+    "metres": 76135.0
+   },
+   "2025": {
+    "netCostPerInhabitant": 2254.700404,
+    "metres": 77698.0
+   }
+  },
+  "1883": {
+   "2015": {
+    "netCostPerInhabitant": 1208.268666
+   },
+   "2016": {
+    "netCostPerInhabitant": 1165.040278,
+    "metres": 189105.10309325
+   },
+   "2017": {
+    "netCostPerInhabitant": 1176.53635,
+    "metres": 290561.8182
+   },
+   "2018": {
+    "netCostPerInhabitant": 1357.934186,
+    "metres": 290804.8965
+   },
+   "2019": {
+    "netCostPerInhabitant": 1363.253349,
+    "metres": 290684.1952
+   },
+   "2020": {
+    "netCostPerInhabitant": 1262.76311,
+    "metres": 290547.0
+   },
+   "2021": {
+    "netCostPerInhabitant": 1266.879127,
+    "metres": 290440.0
+   },
+   "2022": {
+    "netCostPerInhabitant": 927.934474,
+    "metres": 290468.0
+   },
+   "2023": {
+    "netCostPerInhabitant": 1562.704471,
+    "metres": 292564.0
+   },
+   "2024": {
+    "netCostPerInhabitant": 1631.84228,
+    "metres": 294156.0
+   },
+   "2025": {
+    "netCostPerInhabitant": 1427.343335,
+    "metres": 295068.0
+   }
+  },
+  "1884": {
+   "2015": {
+    "netCostPerInhabitant": 1150.542754,
+    "metres": 61444.65090128
+   },
+   "2016": {
+    "netCostPerInhabitant": 1152.648851,
+    "metres": 61770.8236113
+   },
+   "2017": {
+    "netCostPerInhabitant": 1172.327161,
+    "metres": 61770.8236113
+   },
+   "2018": {
+    "netCostPerInhabitant": 1369.004377,
+    "metres": 61993.2899813
+   },
+   "2019": {
+    "netCostPerInhabitant": 1352.041768,
+    "metres": 62973.6525213
+   },
+   "2020": {
+    "netCostPerInhabitant": 1372.543515,
+    "metres": 92621.0
+   },
+   "2021": {
+    "netCostPerInhabitant": 1513.85132,
+    "metres": 94438.0
+   },
+   "2022": {
+    "netCostPerInhabitant": 1722.549294,
+    "metres": 94494.0
+   },
+   "2023": {
+    "netCostPerInhabitant": 1991.907406,
+    "metres": 94438.0
+   },
+   "2024": {
+    "netCostPerInhabitant": 2463.201429,
+    "metres": 96062.0
+   },
+   "2025": {
+    "netCostPerInhabitant": 2375.648401,
+    "metres": 96062.0
+   }
+  },
+  "1885": {
+   "2015": {
+    "netCostPerInhabitant": 1091.92768
+   },
+   "2016": {
+    "netCostPerInhabitant": 1444.954515,
+    "metres": 170938.8773786
+   },
+   "2017": {
+    "netCostPerInhabitant": 1328.505484,
+    "metres": 170938.8773786
+   },
+   "2018": {
+    "netCostPerInhabitant": 1303.966066,
+    "metres": 175472.735255
+   },
+   "2019": {
+    "netCostPerInhabitant": 1359.038494,
+    "metres": 179755.949788
+   },
+   "2020": {
+    "netCostPerInhabitant": 1065.897371,
+    "metres": 179661.0
+   },
+   "2021": {
+    "netCostPerInhabitant": 1287.445447,
+    "metres": 210202.0
+   },
+   "2022": {
+    "netCostPerInhabitant": 1330.573928,
+    "metres": 210682.0
+   },
+   "2023": {
+    "netCostPerInhabitant": 1078.911214,
+    "metres": 210100.0
+   },
+   "2024": {
+    "netCostPerInhabitant": 1903.763882,
+    "metres": 216624.0
+   },
+   "2025": {
+    "netCostPerInhabitant": 1240.071261,
+    "metres": 216301.0
    }
   }
  }

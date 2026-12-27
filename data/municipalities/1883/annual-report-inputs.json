@@ -1,0 +1,13 @@
+{
+  "sources": {
+    "annual2025": "https://karlskoga.se/download/18.3496412919df417f857612/1778076578147/Karlskoga%20kommun%20%C3%85rsredovisning%202025.pdf",
+    "budget2027": "https://karlskoga.se/download/18.2375aec91a23a60a28f17b65/1796392325227/M%C3%A5l%20och%20budget%202027-2029.pdf"
+  },
+  "bankInterest": {
+    "2024": 23.509,
+    "2025": 21.78
+  },
+  "locators": {
+    "bankInterest": "Årsredovisning 2025 s. 76: räntekostnader på lån. SCB:s 6782:380 innehåller också leasingränta. Prognosräntan härleds ur räntan och medelskulden (4,8 procent); 400 av 511 mnkr är säkrade till 3,98 och 4,41 procent (s. 83)."
+  }
+}

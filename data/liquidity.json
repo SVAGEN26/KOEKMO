@@ -102,6 +102,8 @@
       "creditLine": 0,
       "note": "Mjölby: finanspolicyn är inte publicerad; årsredovisningen 2025 (s. 9) anger \"tillfredställande betalningsberedskap\" utan siffra; standard 30 dagar. Kredit anges inte; noll antas.",
       "sources": []
-    }
+    },
+    "1863": {"reserveDays": 30, "creditLine": 10, "note": "Hällefors: checkkredit 10 mnkr, gemensam med koncernbolaget och outnyttjad (årsredovisning 2025, s. 89). Ingen regel i dagar hittad; standard 30 dagar.", "sources": ["https://www.hellefors.se/download/18.5f20c8e71a06fc40677b0e47/1788765556176/%C3%85rsredovisning%202025.pdf"]},
+    "1883": {"reserveDays": 30, "creditLine": 100, "note": "Karlskoga: avtalad checkkredit 100 mnkr (årsredovisning 2025, s. 80). Ingen regel i dagar hittad; standard 30 dagar.", "sources": ["https://karlskoga.se/download/18.3496412919df417f857612/1778076578147/Karlskoga%20kommun%20%C3%85rsredovisning%202025.pdf"]}
   }
 }

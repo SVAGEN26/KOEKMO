@@ -1,0 +1,19 @@
+{
+  "retrieved_at": "2026-12-27T14:20:01.554645+00:00",
+  "municipality": "1864",
+  "source": "Kolada (RKA), open data; statistics from Socialstyrelsen and SCB",
+  "files": [
+    {
+      "file": "kolada-care-kpi-metadata.json",
+      "url": "https://api.kolada.se/v3/kpi/N21702,N21703,N21705,N23805,N23807,N23806,N21009,N21024,N23007,N23001,N23009,N20007,N20048,N01956,N01957",
+      "bytes": 10125,
+      "sha256": "6b3e2c0ed07290342c9c5464cb6ab75d49434c22231d08cd70212ba2e2fffb5f"
+    },
+    {
+      "file": "kolada-care-1864.json",
+      "url": "https://api.kolada.se/v3/data/kpi/N21702,N21703,N21705,N23805,N23807,N23806,N21009,N21024,N23007,N23001,N23009,N20007,N20048,N01956,N01957/municipality/1864/year/2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025",
+      "bytes": 32146,
+      "sha256": "354cea7e3501aa9517ab63927bb0651ecb020ba764ce4d9132f4e9734adf2c7d"
+    }
+  ]
+}

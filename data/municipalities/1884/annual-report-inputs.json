@@ -1,0 +1,23 @@
+{
+  "sources": {
+    "annual2025": "https://www.nora.se/wp-content/uploads/2026/07/arsredovisning-2025-nora-kommun.pdf",
+    "budget2026": "https://www.nora.se/wp-content/uploads/2026/07/budget-2026-2027.pdf",
+    "budget2027": "https://www.nora.se/wp-content/uploads/2026/07/budget-2027-2029.pdf"
+  },
+  "ownDebt": {
+    "2024": 67.45,
+    "2025": 65.45
+  },
+  "forecastInterestRate": {
+    "2025": 2.75
+  },
+  "workInProgress": {
+    "2024": 0,
+    "2025": 1.387
+  },
+  "locators": {
+    "ownDebt": "Årsredovisning 2025 s. 40, not 21: lån i Kommuninvest.",
+    "forecastInterestRate": "Antagande: internräntan 2,75 procent, budget 2026 s. 13. Årsredovisningen anger ingen genomsnittsränta för kommunen.",
+    "workInProgress": "Årsredovisning 2025 s. 33, kommunen."
+  }
+}

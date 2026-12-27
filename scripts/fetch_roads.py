@@ -3,7 +3,7 @@
 
     python3 scripts/fetch_roads.py
 
-For the 13 municipalities of Östergötland, 2015-2025:
+For the municipalities of Östergötland (13) and Örebro län (12), 2015-2025:
 
   N07024  net cost of roads, railways and parking, kr per inhabitant (SCB's account summary)
   N07810  municipal roads and cycle paths, metres
@@ -24,7 +24,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 API = 'https://api.kolada.se/v3/'
 YEARS = ','.join(str(y) for y in range(2015, 2026))
-MUNICIPALITIES = ['0509', '0512', '0513', '0560', '0561', '0562', '0563', '0580', '0581', '0582', '0583', '0584', '0586']
+MUNICIPALITIES = ['0509', '0512', '0513', '0560', '0561', '0562', '0563', '0580', '0581', '0582', '0583', '0584', '0586',
+                  '1814', '1860', '1861', '1862', '1863', '1864', '1880', '1881', '1882', '1883', '1884', '1885']
 KPIS = {
     'N07024': 'Nettokostnad väg- och järnvägsnät, parkering, kr/inv',
     'N07810': 'Bil- och cykelväg i kommunen, kommunal, meter',
@@ -76,7 +77,7 @@ def main():
                 result.setdefault(v['municipality'], {}).setdefault(str(v['period']), {})[FIELDS[kpi]] = total
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
     (out / 'README.md').write_text(
-        '# Vägnät och nettokostnad för vägar\n\nKälla: Kolada (RKA), öppna data. Östergötlands 13 kommuner, 2015-2025. '
+        '# Vägnät och nettokostnad för vägar\n\nKälla: Kolada (RKA), öppna data. Östergötlands 13 och Örebro läns 12 kommuner, 2015-2025. '
         'Hämtat med `scripts/fetch_roads.py`; bearbetat till `data/roads.json`. Se manifest.json för URL och SHA-256.\n')
     (ROOT / 'data/roads.json').write_text(json.dumps(
         {'source': 'Källa: Kolada (RKA)', 'archive': str(out.relative_to(ROOT)), 'kpis': KPIS,

@@ -1,0 +1,388 @@
+{
+  "retrieved_at": "2026-12-27T13:44:33.502625+00:00",
+  "municipalities": [
+    "1814",
+    "1860",
+    "1861",
+    "1862",
+    "1863",
+    "1864",
+    "1880",
+    "1881",
+    "1882",
+    "1883",
+    "1884",
+    "1885"
+  ],
+  "source": "SCB, Statistikdatabasen (CC0); Kolada (RKA), open data",
+  "files": [
+    {
+      "file": "deaths-2015-2024.json",
+      "url": "https://api.scb.se/OV0104/v1/doris/sv/ssd/BE/BE0101/BE0101I/DodaHandelseK",
+      "query": {
+        "query": [
+          {
+            "code": "Region",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1814",
+                "1860",
+                "1861",
+                "1862",
+                "1863",
+                "1864",
+                "1880",
+                "1881",
+                "1882",
+                "1883",
+                "1884",
+                "1885"
+              ]
+            }
+          },
+          {
+            "code": "Alder",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "tot"
+              ]
+            }
+          },
+          {
+            "code": "Kon",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1",
+                "2"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "BE0101D9"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2015",
+                "2016",
+                "2017",
+                "2018",
+                "2019",
+                "2020",
+                "2021",
+                "2022",
+                "2023",
+                "2024"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json"
+        }
+      },
+      "bytes": 12876,
+      "sha256": "5874c7af0986487115c17aaa9471de752bd58c4bcf396cbf5bc0e3926b7343e7"
+    },
+    {
+      "file": "deaths-2025.json",
+      "url": "https://api.scb.se/OV0104/v1/doris/sv/ssd/BE/BE0101/BE0101I/DodaHandelseKCKM",
+      "query": {
+        "query": [
+          {
+            "code": "Region",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1814",
+                "1860",
+                "1861",
+                "1862",
+                "1863",
+                "1864",
+                "1880",
+                "1881",
+                "1882",
+                "1883",
+                "1884",
+                "1885"
+              ]
+            }
+          },
+          {
+            "code": "Alder",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "TotSA"
+              ]
+            }
+          },
+          {
+            "code": "Kon",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1",
+                "2"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "000008FO"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2025"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json"
+        }
+      },
+      "bytes": 1722,
+      "sha256": "39eb227b046b1a67e60f3b78f8dcc5ac8859fbf883cdb6f0ac1c0dbe8c9bbafe"
+    },
+    {
+      "file": "births-2015-2024.json",
+      "url": "https://api.scb.se/OV0104/v1/doris/sv/ssd/BE/BE0101/BE0101H/FoddaK",
+      "query": {
+        "query": [
+          {
+            "code": "Region",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1814",
+                "1860",
+                "1861",
+                "1862",
+                "1863",
+                "1864",
+                "1880",
+                "1881",
+                "1882",
+                "1883",
+                "1884",
+                "1885"
+              ]
+            }
+          },
+          {
+            "code": "AlderModer",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "tot"
+              ]
+            }
+          },
+          {
+            "code": "Kon",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1",
+                "2"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "BE0101E2"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2015",
+                "2016",
+                "2017",
+                "2018",
+                "2019",
+                "2020",
+                "2021",
+                "2022",
+                "2023",
+                "2024"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json"
+        }
+      },
+      "bytes": 12970,
+      "sha256": "8c1986a23e8adb5c1a2fd8120c03e7e5fe9d03f9a3f682d9d2c8c1a4ff3025a0"
+    },
+    {
+      "file": "births-2025.json",
+      "url": "https://api.scb.se/OV0104/v1/doris/sv/ssd/BE/BE0101/BE0101H/FoddaKCKM",
+      "query": {
+        "query": [
+          {
+            "code": "Region",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1814",
+                "1860",
+                "1861",
+                "1862",
+                "1863",
+                "1864",
+                "1880",
+                "1881",
+                "1882",
+                "1883",
+                "1884",
+                "1885"
+              ]
+            }
+          },
+          {
+            "code": "AlderModer",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "TotSA"
+              ]
+            }
+          },
+          {
+            "code": "Kon",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1",
+                "2"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "00000863"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2025"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json"
+        }
+      },
+      "bytes": 1690,
+      "sha256": "2dce075891b436b9c983c6ab08229d99a466845ef6d16812c406e914d6c1a130"
+    },
+    {
+      "file": "total-fertility.json",
+      "url": "https://api.scb.se/OV0104/v1/doris/sv/ssd/BE/BE0101/BE0101H/FruktsamhetSum",
+      "query": {
+        "query": [
+          {
+            "code": "Region",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1814",
+                "1860",
+                "1861",
+                "1862",
+                "1863",
+                "1864",
+                "1880",
+                "1881",
+                "1882",
+                "1883",
+                "1884",
+                "1885"
+              ]
+            }
+          },
+          {
+            "code": "Kon",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "000001J4"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2015",
+                "2016",
+                "2017",
+                "2018",
+                "2019",
+                "2020",
+                "2021",
+                "2022",
+                "2023",
+                "2024",
+                "2025"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json"
+        }
+      },
+      "bytes": 6435,
+      "sha256": "176494c722aefcd368e3af8c3c61171bde93c7d53aa9b6559791a2a5f916b614"
+    }
+  ]
+}

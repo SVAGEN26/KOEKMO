@@ -1918,3 +1918,16 @@ arkivera data.
   vidare); `prepare_municipality.py` skriver samma rader, och Finspång återskapas exakt.
 - Lager- och flödeskomponenterna (`Stock`, `Transfer`, `AgeGroup` med flera) hade redan bilder och är orörda. Placeringar
   och kopplingar är orörda, så mocoals diagram gäller.
+
+## Örebro län (2026-12-27)
+
+- Alla tolv kommuner, bara start 2026 och inga bakåttest: bakåttesten prövar modellen som sådan, inte varje kommun.
+  `firstYears` i `site/src/municipalities.js` styr; `build.py` och sidan tål att `web-2024.json` och
+  `outcome-explanation.json` saknas.
+- `scripts/fetch_county.py` upprepar Östergötlands hämtning för andra koder och skriver `orebro-sources.json`;
+  `county_sources.py` väljer länets källfil.
+- Egna lån, egen kassa och ränta kommer ur årsredovisningarna där SCB:s poster inte räcker (`annual-report-inputs.json`,
+  med sida). Nytt fält `ownCash`: kassan utan bolagens medel på koncernkontot (Kumla, Hällefors, Askersund).
+- Låneräntan är ett antagande för Kumla, Laxå, Lekeberg, Lindesberg och Nora.
+- Örebro har 5 854 mnkr i kortfristiga placeringar som modellen inte har med; den lånar där kommunen kan sälja.
+- Ingen SKR-bana för länet: rikets takter gäller. Investeringsplaner för åtta av tolv, skälen för övriga i datafilen.

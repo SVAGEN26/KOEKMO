@@ -23,9 +23,9 @@ test('the plans are the budgets as recorded elsewhere in the project',()=>{
     const share=plan.baseOutcome/plan.baseBudget;
     assert.ok(share>=0.5&&share<=1,`${code}: ${share}`);
   }
-  // The others are named with a reason; together they are the 13.
+  // The others are named with a reason; together they are all 25.
   const excluded=read('data/investment-plans.json').excluded;
-  assert.equal(Object.keys(plans).length+Object.keys(excluded).length,13);
+  assert.equal(Object.keys(plans).length+Object.keys(excluded).length,25);
   for(const [code,x] of Object.entries(excluded)) assert.ok(!(code in plans)&&x.reason.length>40,code);
 });
 

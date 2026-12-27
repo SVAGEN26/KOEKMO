@@ -1,6 +1,6 @@
 # Modellerna som sajten kör
 
-Öppna `Kommunekonomi/package.mo` i OMEdit. Det laddar biblioteket och alla 13 kommuner. Biblioteket är en mapp,
+Öppna `Kommunekonomi/package.mo` i OMEdit. Det laddar biblioteket och alla 25 kommuner. Biblioteket är en mapp,
 som Modelica-specifikationen beskriver (avsnitt 13.4): `package.mo` definierar `Kommunekonomi`, och filer och mappar
 bredvid den blir dess delar i den ordning `package.order` anger. Kommunerna är underpaketet
 `Kommunekonomi.Municipalities`, en fil per kommun.
@@ -16,7 +16,7 @@ bredvid den blir dess delar i den ordning `package.order` anger. Kommunerna är 
   - `Motala.mo` är skriven för hand ur kommunens årsredovisningar: basår 2020–2025 (`Data.motala2020` till
     `motala2025`), handledning och ordlista, `Continuous` och exempel som `Hindcast2025`, `ContinuousCohort`
     och `Budget2026`.
-  - De tolv andra genereras av `scripts/prepare_municipality.py` ur SCB:s räkenskapssammandrag och Kolada, med basår
+  - De andra genereras av `scripts/prepare_municipality.py` ur SCB:s räkenskapssammandrag och Kolada, med basår
     2017–2025. Redigera dem inte för hand.
   - Varje basårspost säger var bokslutet kommer ifrån (`BaseYear.source`: årsredovisning eller räkenskapssammandrag).
 - `Browser.mo`: omslaget som webbläsaren kompilerar (wasm-jit), `BrowserContinuous` kring

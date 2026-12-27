@@ -1,0 +1,16 @@
+{
+  "sources": {
+    "annual2025": "https://degerfors.se/download/18.43efe22319ed46a4b3e7578/1782373361026/%C3%85rsredovisning%20Degerfors%20kommun%202025%20fastst%C3%A4lld%20i%20KF%202026-04-27.pdf"
+  },
+  "bankInterest": {
+    "2024": 11.318,
+    "2025": 9.661
+  },
+  "forecastInterestRate": {
+    "2025": 2.06
+  },
+  "locators": {
+    "bankInterest": "Årsredovisning 2025 s. 76, not 30: räntekostnad lån och ränteswappar.",
+    "forecastInterestRate": "Årsredovisning 2025 s. 33 och 76: genomsnittsränta 2,06 procent vid årsskiftet."
+  }
+}

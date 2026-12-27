@@ -209,3 +209,5 @@ details.assumption-group .slider:last-child{border-bottom:0}
 .group-changes.ai{color:var(--ai)}
 .legend-item.ai{color:var(--ai);font-weight:600}
 @media print{.ai-scenario-actions{display:none}}
+
+.county-heading{margin:28px 0 12px;font-size:20px}

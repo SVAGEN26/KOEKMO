@@ -1,0 +1,17 @@
+{
+  "sources": {
+    "annual2025": "https://www.hallsberg.se/download/18.6675132119d9a5629ccc5e/1776845700660/%C3%85rsredovisning%202025%20-%20Hallsbergs%20kommun.pdf",
+    "budget2026": "https://www.hallsberg.se/download/18.70ff391919ed4537acc52b70/1786095459257/M%C3%A5l%20och%20budget%202026%20samt%20fler%C3%A5rsplan%202027-2028.pdf"
+  },
+  "bankInterest": {
+    "2024": 4,
+    "2025": 5
+  },
+  "forecastInterestRate": {
+    "2025": 1.94
+  },
+  "locators": {
+    "bankInterest": "Årsredovisning 2025 s. 68: räntekostnader på långfristiga lån, avrundat till hela mnkr. SCB:s 6782:380 innehåller också 10 mnkr leasingränta.",
+    "forecastInterestRate": "Årsredovisning 2025 s. 29: genomsnittlig ränta 1,94 procent på lånen."
+  }
+}

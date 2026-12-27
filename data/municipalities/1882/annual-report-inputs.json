@@ -1,0 +1,25 @@
+{
+  "sources": {
+    "annual2025": "https://www.askersund.se/download/18.7cfa51c219ddcb7f64f7298/1778247331134/%C3%85rsredovisning%202025%20f%C3%B6r%20Askersunds%20kommun(26KS8-20).pdf",
+    "budget2026": "https://www.askersund.se/download/18.1f26929e199370e6bdf6311/1758027932608/Budget%20och%20m%C3%A5l%202026%20med%20plan%202027-2029%20KF%20260616.pdf",
+    "budgetoverenskommelse2026": "https://www.askersund.se/download/18.3be047cd1993730940615938/1759243693596/Budget%C3%B6verenskommelse%202026%20f%C3%B6r%20Askersunds%20kommun%20(MKDLLPOSD)(25KS49-9)%20(0).pdf"
+  },
+  "ownCash": {
+    "2024": 0,
+    "2025": 0
+  },
+  "forecastInterestRate": {
+    "2025": 2.8
+  },
+  "nonRecurring": {
+    "2025": {
+      "operating": 1.575,
+      "financial": 0
+    }
+  },
+  "locators": {
+    "ownCash": "Årsredovisning 2025 s. 39 och 41: kassa och bank är 8,5 mnkr, men bolagens medel på koncernkontot är 33,0. Kommunens egen del är alltså negativ (-24,5; 2024 -0,5) och sätts till noll. Underskottet ingår inte i låneskulden.",
+    "forecastInterestRate": "Årsredovisning 2025 s. 40: genomsnittlig ränta 2,80 procent.",
+    "nonRecurring": "Årsredovisning 2025 s. 36: reavinster."
+  }
+}

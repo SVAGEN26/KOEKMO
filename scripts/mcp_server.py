@@ -625,7 +625,7 @@ def handle(message):
             result = {'protocolVersion': requested if requested in PROTOCOLS else PROTOCOLS[0],
                       'capabilities': {'tools': {'listChanged': False}, 'prompts': {'listChanged': False}},
                       'serverInfo': SERVER_INFO,
-                      'instructions': 'Municipal economy model for Swedish municipalities (Motala and Östergötland). '
+                      'instructions': 'Municipal economy model for Swedish municipalities (Östergötland and Örebro län). '
                                       'Start with list_municipalities, then start_session, set_decisions and advance year by year.'}
         elif method == 'ping':
             result = {}
