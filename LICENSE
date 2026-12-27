@@ -35,12 +35,28 @@ It does not cover:
   https://github.com/OpenModelica/OpenModelica. omc-web/manifest.json names the
   exact compiler revision.
 - Source material in data/, cited in data/sources.json and the download
-  manifests:
-  - Motala kommun's annual reports and budgets are public documents (allmänna
-    handlingar). Their images are removed (scripts/strip_pdf_images.py), since
-    photos can carry third-party rights.
-  - SCB and Kolada data are open data, used with attribution.
-  - SKR's figures are used with attribution. SKR's workbooks are not
+  manifests. The site credits each source next to data it shows unchanged and
+  never credits a source for KOEKMO's own processing:
+  - SCB (Statistikdatabasen): open data under CC0 1.0. "Källa: SCB" is given
+    where SCB's figures are shown unchanged. Processed figures do not name SCB
+    as source, as SCB asks. https://www.scb.se/vara-tjanster/oppna-data/
+  - Kolada (RKA): free to use, also commercially, without agreement. "Källa:
+    Kolada" is given next to raw Kolada data in the service. Own processing is
+    not credited to Kolada, as Kolada asks. https://www.kolada.se/om-oss/api/
+  - Sveriges riksbank (SWEA, interest rates): open data, free to reuse without
+    permission or agreement, provided the source and the date are stated.
+    Processing of the data must not name the Riksbank as source. KOEKMO shows
+    its own yearly means and rate scenarios, marked as its own calculations,
+    and names the Riksbank as source of the underlying statistics, retrieved 24
+    November 2026.
+    https://www.riksbank.se/sv/om-riksbanken/om-webbplatsen/oppna-data--information-tillganglig-for-vidareutnyttjande/
+  - SKR: figures are quoted with "Källa: SKR, Prognosunderlag K 2026-2033
+    (cirkulär 26:28)" or the circular they come from. SKR's workbooks are not
     redistributed; data/skr-motala/README.md links to SKR's original.
+  - The municipalities' annual reports and budgets are not in this repository.
+    The site links to the originals.
+  - Linköpings kommun's population database (Samlad planering, files bep6001
+    and bep6006 in data/downloads/20261106T090534Z) marks its tables as
+    copyrighted and names no licence.
 - Research papers in research/papers/ are not redistributed; fetch.py retrieves
   them from their publishers.

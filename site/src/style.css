@@ -211,3 +211,4 @@ details.assumption-group .slider:last-child{border-bottom:0}
 @media print{.ai-scenario-actions{display:none}}
 
 .county-heading{margin:28px 0 12px;font-size:20px}
+.site-footer{flex-direction:column;gap:14px}.site-footer .footer-credits p{margin:0 0 6px;font-size:11px;line-height:1.55;max-width:120ch}.site-footer .footer-meta{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
