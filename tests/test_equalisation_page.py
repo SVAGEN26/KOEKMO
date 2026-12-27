@@ -53,7 +53,8 @@ class EqualisationPage(unittest.TestCase):
         cited = set(re.findall(r'href="#(k\d+)"', self.page))
         self.assertEqual(cited, listed)
         self.assertGreaterEqual(len(listed), 10)
-        sources = self.page[self.page.index('<ol class="sources">'):]
+        start = self.page.index('<ol class="sources">')
+        sources = self.page[start:self.page.index('</ol>', start)]  # the reference list, not the footer
         links = re.findall(r'href="(https://[^"]+)"', sources)
         self.assertGreaterEqual(len(links), len(listed))
         for link in links:

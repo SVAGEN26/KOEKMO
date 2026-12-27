@@ -8,6 +8,7 @@ import {createModelView} from './model-view.js';
 import {connect as connectAi,isLoopback} from './ai-link.js';
 import {createChat,markdown,withoutThinking} from './ai-chat.js';
 import {checkState,scenarioFile,readScenarioFile} from './scenario-file.js';
+import {SKR_2021,SKR_2026,skrCredit} from './credits.js';
 const $=id=>document.getElementById(id),nf=new Intl.NumberFormat('sv-SE',{maximumFractionDigits:0}),nf1=new Intl.NumberFormat('sv-SE',{maximumFractionDigits:1}),
   unsignedZero=text=>/^[−-]0(,0+)?$/.test(text)?text.slice(1):text,  // a stock that is paid off is 0, not −0
   fmt=x=>unsignedZero(nf.format(x)),decimal=x=>unsignedZero(nf1.format(x));
@@ -92,8 +93,8 @@ const presetOverrides=choice=>{
   return preset;
 };
 const skrSources={
-  'skr-2021':{circular:'21:35',url:'https://extra.skr.se/download/18.4c5da23117c02359242545dc/1633090430755/21035.pdf'},
-  'skr-2026':{circular:'26:28',url:'https://skr.se/ekonomiochbudgetplanering/skatteunderlagsprognoserochmodellverktyg.8271.html'}
+  'skr-2021':{circular:SKR_2021.circular,url:SKR_2021.url,vintage:'2021'},
+  'skr-2026':{circular:SKR_2026.circular,url:SKR_2026.url,vintage:'2026'}
 };
 const comparisonSelectors=[$('comparison-scenario'),$('comparison-preset')];
 const scenarioStorageKey='motala.saved-scenarios.v1';
@@ -708,7 +709,8 @@ function renderSkrComparison(scenario,choice,selected) {
     }
   }
   $('replay-tables').innerHTML=tables.join('')+population;
-  const sourceLink=`<a href="${source.url}">SKR:s underlag till cirkulär ${source.circular}</a>.`;
+  // SKR's columns are SKR's figures; the model columns and differences are KOEKMO's own.
+  const sourceLink=`${skrCredit(source.vintage)} Gäller kolumnerna märkta SKR ${source.circular}.${population?' Kolumnen SCB:s utfall: Källa: SCB.':''} Modellbanor och skillnader är egna beräkningar.`;
   $('replay-notes').innerHTML=historical
     ?`Modellen utgår från bokslutet för 2021, som publicerades 2022. ${sourceLink}`
     :sourceLink;
@@ -1164,8 +1166,8 @@ function renderEvidence(sources,backtest){$('sources').innerHTML=sources.map(s=>
 function renderPlanning(){
   $('planning-revenue-note').textContent=planning.revenueImport.message;
   const revenue=planning.revenuePath;
-  $('planning-revenues').innerHTML=revenue?`<caption>Omräknad SKR-referens för Motala. Mnkr; befolkning avser 1 november året före intäktsåret. Scenariots justerade belopp visas i resultat-tabellen.</caption><thead><tr><th scope="col">År</th><th scope="col">Skatt inkl. avräkningar</th><th scope="col">Bidrag, utjämning &amp; fastighetsavgift</th><th scope="col">Summa</th><th scope="col">Referensbefolkning</th></tr></thead><tbody>${revenue.rows.map(r=>`<tr><th scope="row">${r.year}</th><td>${decimal(r.tax)}</td><td>${decimal(r.grants)}</td><td>${decimal(r.tax+r.grants)}</td><td>${fmt(r.population)}</td></tr>`).join('')}</tbody>`:'';
-  $('planning-rates').innerHTML=`<caption>Årsvisa SKR-antaganden. Procentuell förändring, inte prognoser för kommunens intäktsbelopp.</caption><thead><tr><th scope="col">År</th><th scope="col">Skatteunderlag</th><th scope="col">Arbetskraft</th><th scope="col">Övrig förbrukning</th></tr></thead><tbody>${planning.rows.map(r=>`<tr><th scope="row">${r.year}</th><td>${decimal(r.taxBaseGrowth)} %</td><td>${decimal(r.labourCostGrowth)} %</td><td>${decimal(r.otherPriceGrowth)} %</td></tr>`).join('')}</tbody>`;
+  $('planning-revenues').innerHTML=revenue?`<caption>Omräknad SKR-referens för Motala. Mnkr; befolkning avser 1 november året före intäktsåret. Scenariots justerade belopp visas i resultat-tabellen. ${skrCredit('2026')}</caption><thead><tr><th scope="col">År</th><th scope="col">Skatt inkl. avräkningar</th><th scope="col">Bidrag, utjämning &amp; fastighetsavgift</th><th scope="col">Summa</th><th scope="col">Referensbefolkning</th></tr></thead><tbody>${revenue.rows.map(r=>`<tr><th scope="row">${r.year}</th><td>${decimal(r.tax)}</td><td>${decimal(r.grants)}</td><td>${decimal(r.tax+r.grants)}</td><td>${fmt(r.population)}</td></tr>`).join('')}</tbody>`:'';
+  $('planning-rates').innerHTML=`<caption>Årsvisa SKR-antaganden. Procentuell förändring, inte prognoser för kommunens intäktsbelopp. ${skrCredit('2026')}</caption><thead><tr><th scope="col">År</th><th scope="col">Skatteunderlag</th><th scope="col">Arbetskraft</th><th scope="col">Övrig förbrukning</th></tr></thead><tbody>${planning.rows.map(r=>`<tr><th scope="row">${r.year}</th><td>${decimal(r.taxBaseGrowth)} %</td><td>${decimal(r.labourCostGrowth)} %</td><td>${decimal(r.otherPriceGrowth)} %</td></tr>`).join('')}</tbody>`;
   $('planning-older').innerHTML=`<caption>Källprognos, personer. Modellens 65+ är en åldringskedja med samma tre grupper; äldreomsorgens behov väger dem efter kostnad per invånare (Kolada).</caption><thead><tr><th scope="col">År</th><th scope="col">65–79 år</th><th scope="col">80–89 år</th><th scope="col">90+ år</th><th scope="col">Totalt, alla åldrar</th></tr></thead><tbody>${planning.rows.map(r=>`<tr><th scope="row">${r.year}</th>${r.olderGroups.map(v=>`<td>${fmt(v)}</td>`).join('')}<td>${fmt(r.sourceTotal)}</td></tr>`).join('')}</tbody>`;
   $('planning-kolada').innerHTML=`<caption>Senaste tillgängliga totalvärde per serie. År och enhet varierar; värdena används som jämförelseunderlag. Källa: Kolada.</caption><thead><tr><th scope="col">Nyckeltal</th><th scope="col">År</th><th scope="col">Värde</th></tr></thead><tbody>${planning.koladaLatest.map(r=>`<tr><th scope="row"><details><summary>${safe(r.title)}</summary><p>${safe(r.description)}</p><p>${safe(r.id)}${r.status?' · '+safe(r.status):''}</p></details></th><td>${r.year}</td><td>${decimal(r.value)}</td></tr>`).join('')}</tbody>`;
   $('planning-documents').innerHTML=planning.documents.map(r=>`<a class="button secondary" href="${safe(r.url)}" rel="noopener">${safe(r.title)} ↗</a>`).join('');

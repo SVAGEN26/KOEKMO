@@ -31,7 +31,7 @@ sup a{text-decoration:none;font-weight:600}
 .note{color:var(--muted);font-size:14px}
 ol.sources{padding-left:22px;font-size:14px}
 ol.sources li{margin-bottom:8px;overflow-wrap:anywhere}
-footer{color:var(--muted);font-size:13px;margin-top:24px}
+footer{color:var(--muted);font-size:13px;margin-top:24px;border-top:1px solid var(--line);padding-top:12px}footer p{margin:0 0 8px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -170,7 +170,7 @@ footer{color:var(--muted);font-size:13px;margin-top:24px}
 </ol>
 <p class="note">Uppgifterna kontrollerades mot källorna 2026-11-26. Lagtexten gäller; den här sidan är en sammanfattning.</p>
 </section>
-<footer>KOEKMO · Oberoende forskningsprototyp · Ingen officiell kommunprognos</footer>
+<footer class="site-footer"><div class="footer-credits"><p><strong>Källor.</strong> Källa: SCB, Statistikdatabasen. Källa: Kolada. Källa: Sveriges riksbank, räntestatistik (SWEA), hämtad 24 november 2026. Källa: SKR, <a href="https://skr.se/download/18.22a5529f1a0fb7804e67d572/1791283712510/Prognosunderlag-K-2026-2033-26028.xlsm">Prognosunderlag K 2026-2033 (cirkulär 26:28)</a>. Källan anges också vid varje tabell som visar data oförändrade. Scenarier, räntebanor, omräkningar och andra bearbetningar är KOEKMO:s egna beräkningar och ska inte tillskrivas källorna.</p><p>MIT-licensen gäller projektets egen kod och dokumentation. Data från SKR, Kolada, SCB, Sveriges riksbank och kommunerna lyder under respektive källas villkor. <a href="LICENSE.txt">LICENSE.txt</a></p><p>Kontakt: <a href="https://github.com/SVAGEN26/KOEKMO/issues">frågor och felrapporter i GitHub-repots issues</a>. Ansvarig: John Tinnerholm.</p></div><p><a href="index.html">KOEKMO</a> · Oberoende forskningsprototyp · Ingen officiell kommunprognos</p></footer>
 </main>
 <script>
 const number=x=>(x<0?'−':'')+Math.abs(x).toLocaleString('sv-SE');

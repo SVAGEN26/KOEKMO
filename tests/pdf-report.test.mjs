@@ -14,7 +14,7 @@ function snapshot(overrides={},revenuePath=b.planningInputs.revenuePath){
 test('report includes every graph with active values and distinct SKR reference',{skip},()=>{
  const state=snapshot({interestRate:5,investment:321,migrationDelta:120});
  const html=buildScenarioReport(state);
- assert.equal((html.match(/class="report-page"/g)||[]).length,6);
+ assert.equal((html.match(/class="report-page"/g)||[]).length,7);
  for(const id of Object.keys(state.charts))assert.ok(html.includes(`data-chart="${id}"`));
  assert.match(html,/5 %/);assert.match(html,/321 mnkr/);assert.match(html,/120 personer/);
  assert.match(html,/Effektiva årsvisa antaganden/);assert.match(html,/Referens: skatt/);
@@ -23,6 +23,11 @@ test('report includes every graph with active values and distinct SKR reference'
  const formatted=new Intl.NumberFormat('sv-SE',{maximumFractionDigits:2}).format(total);
  assert.ok(html.includes(formatted));
  assert.match(html,/1 november|1 November/);
+ // Sources, licence and contact on the last page; the SKR reference is credited to circular 26:28.
+ assert.match(html,/Källor, villkor och kontakt/);
+ assert.match(html,/MIT-licensen gäller projektets egen kod och dokumentation/);
+ assert.ok(html.includes('https://svagen26.github.io/KOEKMO/LICENSE.txt'));
+ assert.match(html,/Referenskolumnerna: Källa: SKR, <a href="[^"]+26028\.xlsm">Prognosunderlag K 2026-2033 \(cirkulär 26:28\)<\/a>/);
 });
 test('report accurately distinguishes source-off, no revenue import and missing graphs',{skip},()=>{
  const off=structuredClone(b);delete off.planningInputs;
