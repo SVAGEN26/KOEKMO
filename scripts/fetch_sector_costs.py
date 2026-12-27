@@ -45,7 +45,7 @@ EDUCATION = {'N11004': 0, 'N15015': 0, 'N13004': 1, 'N15028': 1, 'N18002': 1, 'N
 def request(url, attempts=4):
     for attempt in range(attempts):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'Motala-research-data/1.0'})
+            req = urllib.request.Request(url, headers={'User-Agent': 'municipal-research-data/1.0'})
             with urllib.request.urlopen(req, timeout=60) as response:
                 return response.read()
         except OSError:

@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from county_sources import county_sources
 from prepare_municipality import county_archive, jsonstat, px
 from prepare_model_experiments import migration_cells, migration_inputs
 
@@ -123,8 +124,7 @@ def prepare(code, year, source):
         value = next((row['population'] for row in november['rows'] if row['year'] == year), None)
         if value is not None:
             baseline['experiments']['novemberPopulation'] = value
-    county_sources = read(Path('data/municipalities/ostergotland-sources.json'))
-    migration_archive = county_sources.get('migrationArchive')
+    migration_archive = county_sources(code).get('migrationArchive')
     if migration_archive and year in (2024, 2025):
         archive = Path(migration_archive)
         manifest = read(archive/'manifest.json')

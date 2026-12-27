@@ -19,7 +19,7 @@ they fit the model's five age groups, to add as few perturbed cells as possible.
 
 data/migration-groups.json holds, per year 2000-2025 and for the age groups 0-6, 7-15, 16-18, 19-64 and 65+,
 net migration (domestic and foreign) per inhabitant of the age group at the start of the year: pooled for each
-of SKR's nine groups, and for each of Östergötland's 13 municipalities. Age is the age at the end of the year,
+of SKR's nine groups, and for each municipality of Östergötland (13) and Örebro län (12). Age is the age at the end of the year,
 as in SCB's migration tables. All 290 municipalities are in the archive, not in the repository.
 Källa: SCB, Statistikdatabasen (CC0); SKR, Kommungruppsindelning 2023.
 """
@@ -46,7 +46,9 @@ PARTS_2025 = {'0-6': (['-4'], [5, 6]), '7-15': (['10-14'], [7, 8, 9, 15]), '16-1
               '65+': (['65-69', '70-79', '80-89', '90-99', '100+1'], [])}
 FLOWS = {'BE0101A2': 'in', 'BE0101A3': 'out', 'BE0101AX': 'immigration', 'BE0101AY': 'emigration',
          '0000086D': 'in', '0000086E': 'out', '00000869': 'immigration', '00000867': 'emigration'}
-COUNTY = ('0509', '0512', '0513', '0560', '0561', '0562', '0563', '0580', '0581', '0582', '0583', '0584', '0586')
+# Östergötland and Örebro län
+COUNTY = ('0509', '0512', '0513', '0560', '0561', '0562', '0563', '0580', '0581', '0582', '0583', '0584', '0586',
+          '1814', '1860', '1861', '1862', '1863', '1864', '1880', '1881', '1882', '1883', '1884', '1885')
 FIRST, LAST = 2000, 2025
 
 

@@ -1,0 +1,500 @@
+{
+ "source": "Källa: Kolada (RKA), Socialstyrelsen och SCB",
+ "archive": "data/downloads/20261227T142035Z",
+ "kpis": {
+  "values": [
+   {
+    "id": "N01956",
+    "title": "Invånare 65-79 år, antal",
+    "description": "Antal invånare 65-79 år den 31/12. Källa: SCB.",
+    "is_divided_by_gender": true,
+    "municipality_type": "A",
+    "auspice": "X",
+    "operating_area": "Befolkning",
+    "perspective": "Volymer",
+    "prel_publication_date": null,
+    "publication_date": "2027-02-24",
+    "publ_period": "2026",
+    "has_ou_data": false,
+    "search_score": null
+   },
+   {
+    "id": "N01957",
+    "title": "Invånare 80+, antal",
+    "description": "Antal invånare 80+ den 31/12. Källa: SCB.",
+    "is_divided_by_gender": true,
+    "municipality_type": "A",
+    "auspice": "X",
+    "operating_area": "Befolkning",
+    "perspective": "Volymer",
+    "prel_publication_date": null,
+    "publication_date": "2027-02-24",
+    "publ_period": "2026",
+    "has_ou_data": false,
+    "search_score": null
+   },
+   {
+    "id": "N20007",
+    "title": "Kostnad äldreomsorg, kr/inv 65+",
+    "description": "Bruttokostnad minus interna intäkter och försäljning till andra kommuner och regioner avseende vård och omsorg enligt SoL/HSL, dividerad med antalet invånare 65+ i kommunen den 31/12. Källa: SCB Räkenskapssammandraget.",
+    "is_divided_by_gender": false,
+    "municipality_type": "K",
+    "auspice": "T",
+    "operating_area": "Hälso- och sjukvård",
+    "perspective": "Resurser",
+    "prel_publication_date": "2027-03-31",
+    "publication_date": "2027-08-31",
+    "publ_period": "2026",
+    "has_ou_data": false,
+    "search_score": null
+   },
+   {
+    "id": "N20048",
+    "title": "Kostnad äldreomsorg, kr/inv 80+",
+    "description": "Bruttokostnad minus interna intäkter och försäljning till andra kommuner och regioner avseende vård och omsorg enligt SoL/HSL, dividerad med antalet invånare 80+ i kommunen den 31/12. Källa: SCB Räkenskapssammandraget.",
+    "is_divided_by_gender": false,
+    "municipality_type": "K",
+    "auspice": "T",
+    "operating_area": "Hälso- och sjukvård",
+    "perspective": "Resurser",
+    "prel_publication_date": "2027-03-31",
+    "publication_date": "2027-08-31",
+    "publ_period": "2026",
+    "has_ou_data": false,
+    "search_score": null
+   },
+   {
+    "id": "N21009",
+    "title": "Kostnad hemtjänst äldreomsorg, kr/inv 65+",
+    "description": "Bruttokostnad minus interna intäkter och försäljning till andra kommuner och regioner för hemtjänst äldreomsorg, dividerat med antal invånare 65+ 31/12. Avser samtlig regi. Källa: SCB-Räkenskapssammandraget",
+    "is_divided_by_gender": false,
+    "municipality_type": "K",
+    "auspice": "T",
+    "operating_area": "Äldre",
+    "perspective": "Resurser",
+    "prel_publication_date": "2027-03-31",
+    "publication_date": "2027-08-31",
+    "publ_period": "2026",
+    "has_ou_data": false,
+    "search_score": null
+   },
+   {
+    "id": "N21024",
+    "title": "Kostnad hemtjänst äldreomsorg, kr/inv 80+",
+    "description": "Bruttokostnad minus interna intäkter och försäljning till andra kommuner och regioner för hemtjänst äldreomsorg, dividerat med antal invånare 80+ 31/12. Avser samtlig regi. Källa: SCB:s Räkenskapssammandrag och befolkningsstatistik.",
+    "is_divided_by_gender": false,
+    "municipality_type": "K",
+    "auspice": "T",
+    "operating_area": "Äldre",
+    "perspective": "Resurser",
+    "prel_publication_date": "2027-03-31",
+    "publication_date": "2027-08-31",
+    "publ_period": "2026",
+    "has_ou_data": false,
+    "search_score": null
+   },
+   {
+    "id": "N21702",
+    "title": "Hemtjänsttagare 65+ i ordinärt boende, antal",
+    "description": "Antal personer 65+ år med hemtjänst i ordinärt boende. Avser fram till 2020 ett snitt av årets månader, från 2021 en kommunindividuell median. Personer med hemtjänstbeslut som endast omfattar trygghetslarm, matdistribution, avlösning eller ledsagning har exkluderats. Ålder beräknas efter hur många år personen har fyllt vid mätdagen (sista dagen) respektive månad. Källa: SCB och Socialstyrelsen.",
+    "is_divided_by_gender": true,
+    "municipality_type": "K",
+    "auspice": "T",
+    "operating_area": "Äldre",
+    "perspective": "Volymer",
+    "prel_publication_date": "2027-04-23",
+    "publication_date": "2027-11-12",
+    "publ_period": "2026",
+    "has_ou_data": false,
+    "search_score": null
+   },
+   {
+    "id": "N21703",
+    "title": "Hemtjänsttagare 65-79 i ordinärt boende, antal",
+    "description": "Antal personer 65-79 år i särskilt boende eller med hemtjänst i ordinärt boende. Avser fram till 2020 ett snitt av årets månader, från 2021 en kommunindividuell median. Personer med hemtjänstbeslut som endast omfattar trygghetslarm, matdistribution, avlösning eller ledsagning har exkluderats. Ålder beräknas efter hur många år personen har fyllt vid mätdagen (sista dagen) respektive månad. Källa: SCB och Socialstyrelsen.",
+    "is_divided_by_gender": true,
+    "municipality_type": "K",
+    "auspice": "T",
+    "operating_area": "Äldre",
+    "perspective": "Volymer",
+    "prel_publication_date": "2027-04-23",
+    "publication_date": "2027-11-12",
+    "publ_period": "2026",
+    "has_ou_data": false,
+    "search_score": null
+   },
+   {
+    "id": "N21705",
+    "title": "Hemtjänsttagare 80+ i ordinärt boende, antal",
+    "description": "Antal personer 80+ år med hemtjänst i ordinärt boende. Avser fram till 2020 ett snitt av årets månader, från 2021 en kommunindividuell median. Personer med hemtjänstbeslut som endast omfattar trygghetslarm, matdistribution, avlösning eller ledsagning har exkluderats. Ålder beräknas efter hur många år personen har fyllt vid mätdagen (sista dagen) respektive månad. Källa: SCB och Socialstyrelsen.",
+    "is_divided_by_gender": true,
+    "municipality_type": "K",
+    "auspice": "T",
+    "operating_area": "Äldre",
+    "perspective": "Volymer",
+    "prel_publication_date": "2027-04-23",
+    "publication_date": "2027-11-12",
+    "publ_period": "2026",
+    "has_ou_data": false,
+    "search_score": null
+   },
+   {
+    "id": "N23001",
+    "title": "Kostnad särskilt boende äldreomsorg, kr/inv 80+",
+    "description": "Bruttokostnad minus interna intäkter och försäljning till andra kommuner och regioner för särskilt boende äldreomsorg, dividerat med antal invånare 80+ 31/12. Avser samtlig regi. Källa: SCB:s Räkenskapssammandrag och befolkningsstatistik.",
+    "is_divided_by_gender": false,
+    "municipality_type": "K",
+    "auspice": "T",
+    "operating_area": "Äldre",
+    "perspective": "Resurser",
+    "prel_publication_date": "2027-03-31",
+    "publication_date": "2027-08-31",
+    "publ_period": "2026",
+    "has_ou_data": false,
+    "search_score": null
+   },
+   {
+    "id": "N23007",
+    "title": "Kostnad särskilt boende äldreomsorg, kr/inv 65+",
+    "description": "Bruttokostnad minus interna intäkter och försäljning till andra kommuner och regioner för särskilt boende äldreomsorg, dividerat med antal invånare 65+ 31/12. Avser samtlig regi. Källa: SCB:s Räkenskapssammandrag och befolkningsstatistik.",
+    "is_divided_by_gender": false,
+    "municipality_type": "K",
+    "auspice": "T",
+    "operating_area": "Äldre",
+    "perspective": "Resurser",
+    "prel_publication_date": "2027-03-31",
+    "publication_date": "2027-08-31",
+    "publ_period": "2026",
+    "has_ou_data": false,
+    "search_score": null
+   },
+   {
+    "id": "N23009",
+    "title": "Kostnad särskilt boende äldreomsorg, kr/brukare",
+    "description": "Bruttokostnad minus interna intäkter och försäljning till andra kommuner och regioner för särskilt boende eller annat boende äldreomsorg, dividerat med antal personer 65+ som bor permanent i särskilt boende eller annat boende exempelvis biståndsbedömt trygghetsboende. 2016–2023 ingick kostnader för både särskilt boende och annat boende, men de beräknades bara per brukare i särskilt boende. När uppgifterna delades upp togs annat boende bort. Från 2024 gäller både kostnader och antal boende endast särskilt boende. År 2013-2020 avser antal personer i särskilt boende ett månadssnitt av antal brukare, från år 2021 avses en kommunindividuell median (från Socialstyrelsens individstatistik). Även brukare i biståndsbedömt trygghetsboende är medräknade vilket gör att det i de kommuner biståndsbedömt trygghetsboende förekommer blir uppgiften missvisande. 2007-2012 hämtas antalet brukare från Socialstyrelsens individstatistik 1/10. T.o.m. 2006 från Socialstyrelsens mängdstatistik. Avser samtlig regi. Källa: SCB-Räkenskapssammandraget och Socialstyrelsens individstatistik.",
+    "is_divided_by_gender": false,
+    "municipality_type": "K",
+    "auspice": "T",
+    "operating_area": "Äldre",
+    "perspective": "Resurser",
+    "prel_publication_date": "2027-04-23",
+    "publication_date": "2027-11-12",
+    "publ_period": "2026",
+    "has_ou_data": false,
+    "search_score": null
+   },
+   {
+    "id": "N23805",
+    "title": "Brukare 65+ i särskilt boende äldre, antal",
+    "description": "Antal personer 65+ år i särskilt boende. År 2013-2020 så avser antal personer i särskilt boende ett månadssnitt av antal brukare, från år 2021 en kommunindividuell median (från Socialstyrelsens individstatistik). Även brukare i biståndsbedömt trygghetsboende är medräknade. 2007-2012 hämtas antalet brukare från Socialstyrelsens individstatistik 1/10. T.o.m. 2006 från Socialstyrelsens mängdstatistik. Avser samtlig regi. Källa: Socialstyrelsen och SCB.",
+    "is_divided_by_gender": true,
+    "municipality_type": "K",
+    "auspice": "T",
+    "operating_area": "Äldre",
+    "perspective": "Volymer",
+    "prel_publication_date": "2027-04-23",
+    "publication_date": "2027-11-12",
+    "publ_period": "2026",
+    "has_ou_data": false,
+    "search_score": null
+   },
+   {
+    "id": "N23806",
+    "title": "Brukare 80+ i särskilt boende äldre, antal",
+    "description": "Antal personer 80+ år i särskilt boende. År 2013-2020 avses ett snitt av årets tolv månader, från år 2021 avses en kommunindividuell median. Fr.o.m. 2007 hämtas antalet från Socialstyrelsens individstatistik. T.o.m. 2006 från Socialstyrelsens mängdstatistik. Avser samtlig regi. Källa: Socialstyrelsen.",
+    "is_divided_by_gender": true,
+    "municipality_type": "K",
+    "auspice": "T",
+    "operating_area": "Äldre",
+    "perspective": "Volymer",
+    "prel_publication_date": "2027-04-23",
+    "publication_date": "2027-11-12",
+    "publ_period": "2026",
+    "has_ou_data": false,
+    "search_score": null
+   },
+   {
+    "id": "N23807",
+    "title": "Brukare 65-79 år i särskilt boende äldre, antal",
+    "description": "Antal personer 65-79 år i särskilt boende. 2013-2020 avser antal personer i särskilt boende ett månadssnitt av antal brukare, från år 2021 en kommunindividuell median (från Socialstyrelsens individstatistik). 2007-2012 hämtas antalet brukare från Socialstyrelsens individstatistik 1/10. T.o.m. 2006 från Socialstyrelsens mängdstatistik. Avser samtlig regi. Källa: Socialstyrelsen och SCB.",
+    "is_divided_by_gender": true,
+    "municipality_type": "K",
+    "auspice": "T",
+    "operating_area": "Äldre",
+    "perspective": "Volymer",
+    "prel_publication_date": "2027-04-23",
+    "publication_date": "2027-11-12",
+    "publ_period": "2026",
+    "has_ou_data": false,
+    "search_score": null
+   }
+  ]
+ },
+ "method": "and age group g (65-79, 80+):\n\n    cost per inhabitant(g) = home-care users(g) / inhabitants(g) * cost per home-care user\n                           + residential-care users(g) / inhabitants(g) * cost per residential place\n\n- Cost per home-care user = home-care cost per inhabitant 65+ (N21009) * inhabitants 65+\n  / home-care users 65+ (N21702). The same cost per user is assumed at every age.\n- Cost per residential place = N23009 (kr per user).\n- Users: N21703/N21705 (home care), N23807/N23806 (residential care); inhabitants N01956/N01957.\n\nEach base year uses the mean of the three years ending in it. Kolada has no split of 80+;\nthe model's default gives 80-89 and 90+ the same cost per inhabitant.",
+ "yearly": {
+  "2015": {
+   "homeCarePerUser": 288703.29669924726,
+   "residentialCarePerUser": 788950.537634,
+   "65-79": {
+    "homeCareShare": 0.022384542884071632,
+    "residentialShare": 0.01142789820923657,
+    "costPerInhabitant": 15478.537761940974
+   },
+   "80+": {
+    "homeCareShare": 0.193943763518385,
+    "residentialShare": 0.13266041816870944,
+    "costPerInhabitant": 160654.71213897155
+   }
+  },
+  "2016": {
+   "homeCarePerUser": 306439.2265146519,
+   "residentialCarePerUser": 809802.617627,
+   "65-79": {
+    "homeCareShare": 0.022706209453197405,
+    "residentialShare": 0.011719956749304912,
+    "costPerInhabitant": 16448.924915979835
+   },
+   "80+": {
+    "homeCareShare": 0.19020172910662825,
+    "residentialShare": 0.13328530259365995,
+    "costPerInhabitant": 166220.0576807371
+   }
+  },
+  "2017": {
+   "homeCarePerUser": 340032.06997235573,
+   "residentialCarePerUser": 846006.389776,
+   "65-79": {
+    "homeCareShare": 0.02067064768029398,
+    "residentialShare": 0.01232583065457051,
+    "costPerInhabitant": 17456.414611463188
+   },
+   "80+": {
+    "homeCareShare": 0.184,
+    "residentialShare": 0.13169696969454545,
+    "costPerInhabitant": 173982.37875063514
+   }
+  },
+  "2018": {
+   "homeCarePerUser": 334644.0217328315,
+   "residentialCarePerUser": 883055.812287,
+   "65-79": {
+    "homeCareShare": 0.024328666513656186,
+    "residentialShare": 0.011475786091347258,
+    "costPerInhabitant": 18275.20241405328
+   },
+   "80+": {
+    "homeCareShare": 0.18594748048261178,
+    "residentialShare": 0.13088478826827538,
+    "costPerInhabitant": 177804.78572004233
+   }
+  },
+  "2019": {
+   "homeCarePerUser": 321502.67380232085,
+   "residentialCarePerUser": 886441.942307,
+   "65-79": {
+    "homeCareShare": 0.02643573381950775,
+    "residentialShare": 0.009039805530993619,
+    "costPerInhabitant": 16512.421879869726
+   },
+   "80+": {
+    "homeCareShare": 0.1771978021978022,
+    "residentialShare": 0.13541666666895605,
+    "costPerInhabitant": 177008.58022125717
+   }
+  },
+  "2020": {
+   "homeCarePerUser": 328768.4478425445,
+   "residentialCarePerUser": 937706.896552,
+   "65-79": {
+    "homeCareShare": 0.027834351663272233,
+    "residentialShare": 0.009410122953156822,
+    "costPerInhabitant": 17974.993783614984
+   },
+   "80+": {
+    "homeCareShare": 0.1786896095301125,
+    "residentialShare": 0.12602029561217737,
+    "costPerInhabitant": 176917.6058718659
+   }
+  },
+  "2021": {
+   "homeCarePerUser": 328852.02864571835,
+   "residentialCarePerUser": 993384.279476,
+   "65-79": {
+    "homeCareShare": 0.03046028880866426,
+    "residentialShare": 0.00947653429602888,
+    "costPerInhabitant": 19430.76796145397
+   },
+   "80+": {
+    "homeCareShare": 0.18123803446075304,
+    "residentialShare": 0.1196553924696873,
+    "costPerInhabitant": 178464.28113409955
+   }
+  },
+  "2022": {
+   "homeCarePerUser": 342211.5384646154,
+   "residentialCarePerUser": 1053755.458515,
+   "65-79": {
+    "homeCareShare": 0.03096045197740113,
+    "residentialShare": 0.0103954802259887,
+    "costPerInhabitant": 21549.317934766623
+   },
+   "80+": {
+    "homeCareShare": 0.17536140791954746,
+    "residentialShare": 0.11502199874292897,
+    "costPerInhabitant": 181215.7562161362
+   }
+  },
+  "2023": {
+   "homeCarePerUser": 369265.20680545253,
+   "residentialCarePerUser": 1113749.460043,
+   "65-79": {
+    "homeCareShare": 0.03001833180568286,
+    "residentialShare": 0.010999083409715857,
+    "costPerInhabitant": 23334.94871071913
+   },
+   "80+": {
+    "homeCareShare": 0.16736401673640167,
+    "residentialShare": 0.1090854751942618,
+    "costPerInhabitant": 183295.59734810176
+   }
+  },
+  "2024": {
+   "homeCarePerUser": 364855.1068812043,
+   "residentialCarePerUser": 1164353.944563,
+   "65-79": {
+    "homeCareShare": 0.0296708391284191,
+    "residentialShare": 0.011937876680574873,
+    "costPerInhabitant": 24725.470984188374
+   },
+   "80+": {
+    "homeCareShare": 0.16414565826330532,
+    "residentialShare": 0.10280112044817927,
+    "costPerInhabitant": 179586.27178907752
+   }
+  },
+  "2025": {
+   "homeCarePerUser": 390521.75995132676,
+   "residentialCarePerUser": 1102370.221328,
+   "65-79": {
+    "homeCareShare": 0.02761387774368657,
+    "residentialShare": 0.01321689874911494,
+    "costPerInhabitant": 25353.735734876853
+   },
+   "80+": {
+    "homeCareShare": 0.14824380165289255,
+    "residentialShare": 0.09788223140495868,
+    "costPerInhabitant": 165794.88742132584
+   }
+  }
+ },
+ "baseYears": {
+  "2017": {
+   "years": [
+    2015,
+    2016,
+    2017
+   ],
+   "costPerInhabitant": {
+    "65-79": 16461.292429794663,
+    "80+": 166952.38285678127
+   },
+   "ratio80to6579": 10.142118765510798
+  },
+  "2018": {
+   "years": [
+    2016,
+    2017,
+    2018
+   ],
+   "costPerInhabitant": {
+    "65-79": 17393.513980498767,
+    "80+": 172669.07405047154
+   },
+   "ratio80to6579": 9.927210467307779
+  },
+  "2019": {
+   "years": [
+    2017,
+    2018,
+    2019
+   ],
+   "costPerInhabitant": {
+    "65-79": 17414.67963512873,
+    "80+": 176265.24823064488
+   },
+   "ratio80to6579": 10.121647479238392
+  },
+  "2020": {
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "costPerInhabitant": {
+    "65-79": 17587.53935917933,
+    "80+": 177243.65727105513
+   },
+   "ratio80to6579": 10.077797334312585
+  },
+  "2021": {
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "costPerInhabitant": {
+    "65-79": 17972.727874979562,
+    "80+": 177463.4890757409
+   },
+   "ratio80to6579": 9.874043067373972
+  },
+  "2022": {
+   "years": [
+    2020,
+    2021,
+    2022
+   ],
+   "costPerInhabitant": {
+    "65-79": 19651.693226611857,
+    "80+": 178865.88107403388
+   },
+   "ratio80to6579": 9.101805071525234
+  },
+  "2023": {
+   "years": [
+    2021,
+    2022,
+    2023
+   ],
+   "costPerInhabitant": {
+    "65-79": 21438.344868979908,
+    "80+": 180991.87823277919
+   },
+   "ratio80to6579": 8.442437106917911
+  },
+  "2024": {
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "costPerInhabitant": {
+    "65-79": 23203.24587655804,
+    "80+": 181365.87511777182
+   },
+   "ratio80to6579": 7.8164010364172185
+  },
+  "2025": {
+   "years": [
+    2023,
+    2024,
+    2025
+   ],
+   "costPerInhabitant": {
+    "65-79": 24471.38514326145,
+    "80+": 176225.5855195017
+   },
+   "ratio80to6579": 7.201291814412392
+  }
+ }
+}

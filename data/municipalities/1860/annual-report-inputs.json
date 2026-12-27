@@ -1,0 +1,49 @@
+{
+  "sources": {
+    "annual2025": "https://www.laxa.se/download/18.4e9b541219d9a6c19f9342c2/1777019137638/%C3%85rsredovisning%202025.pdf",
+    "budget2026": "https://www.laxa.se/download/18.15af126319a768a457d422cd/1763736219473/Budget%202026%20och%20verksamhetsplan%202027-2028.pdf"
+  },
+  "ownDebt": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+  },
+  "onLending": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+  },
+  "bankInterest": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+  },
+  "forecastInterestRate": {
+    "2025": 2.24
+  },
+  "locators": {
+    "ownDebt": "Kommunen har inga egna banklån (årsredovisning 2025 s. 12 och 65); SCB:s poster visar noll alla år 2016-2025. Räntekostnaden i SCB:s 6782:380 är leasing och ligger kvar i övriga finansiella kostnader. SCB:s långfristiga utlåning är betald med egna pengar och räknas inte som vidareutlåning.",
+    "forecastInterestRate": "Antagande: kommunkoncernens genomsnittliga låneränta 2,24 procent, årsredovisning 2025 s. 18. Kommunen har inga egna lån."
+  }
+}

@@ -1,4 +1,4 @@
-import {DEFAULT_MUNICIPALITY,municipalities} from './municipalities.js';
+import {DEFAULT_MUNICIPALITY,counties,countyOf,municipalities} from './municipalities.js';
 import {sum,validateRevenuePath,followStateFrame,extendPlanning,migrationBasis,MIGRATION_GROUP_WEIGHT,workingCapitalDays,rateFixing,liquidityFor,liquidityRule} from './scenario-inputs.js';
 import {MAX_YEARS} from './omc-session.js';
 import {createWorkerEngine,ENGINE} from './jit-engine.js';
@@ -323,7 +323,7 @@ function selectMunicipality(code,firstYear=null) {
   $('debt-note').textContent=motala?'Investeringar finansieras med kassaflöde och nya lån. Överskott amorterar skuld.'
     :lentOn>1?`Skulden är kommunens egna lån. Därutöver har kommunen lånat ${fmt(lentOn)} mnkr som den har lånat vidare till sina bolag. Den delen ingår inte, och räntan på den är borttagen ur både kostnader och intäkter.`
     :'Skulden är kommunens lån och obligationer med kortfristig del, enligt SCB. Investeringar finansieras med kassaflöde och nya lån.';
-  $('municipality-code').textContent=`${code} / Östergötland`;
+  $('municipality-code').textContent=`${code} / ${countyOf(code)}`;
   $('municipality-title').textContent=`${/[aeiouyåäö]$/i.test(name)?name:name+'s'} kommun`;  // Motala kommun, Linköpings kommun
   $('municipality-notice').textContent=motala
     ?'Bokslut, hämtad befolkningsprognos och omräknad SKR-referens för Motala. Intäktsmodellen och flera kostnadssamband är förenklade; bättre prognosprecision är inte visad.'
@@ -993,7 +993,7 @@ function revenueRange(values) {
   run.rows.forEach((r,i)=>{const e=i?error(r.year):NaN;low.push(values[i]*(1-e));high.push(values[i]*(1+e));});
   const text=rows.map(r=>`${decimal(r.meanAbsErrorPercent)} % ${r.yearsAhead?`efter ${r.yearsAhead} år`:'samma år'}`).join(', ');
   return {low,high,title:"SKR:s genomsnittliga prognosfel",
-    note:`Bandet visar hur fel SKR:s prognoser för skatt och bidrag har legat i länets 13 kommuner, ${revenueUncertainty.forecasts.length} prognoser 2021–2024 mot utfallen: ${text}. Längsta horisonten bygger på en enda prognos, och därefter hålls bandet kvar. Prognoserna låg oftast för lågt under inflationsåren. Samma inflation höjde också kostnaderna, så resultatet är mindre osäkert än intäkterna var för sig. Bandet är ingen sannolikhet.`};
+    note:`Bandet visar hur fel SKR:s prognoser för skatt och bidrag har legat i Östergötlands 13 kommuner, ${revenueUncertainty.forecasts.length} prognoser 2021–2024 mot utfallen: ${text}. Längsta horisonten bygger på en enda prognos, och därefter hålls bandet kvar. Prognoserna låg oftast för lågt under inflationsåren. Samma inflation höjde också kostnaderna, så resultatet är mindre osäkert än intäkterna var för sig. Bandet är ingen sannolikhet.`};
 }
 // What it takes to reach the result target: the tax rate, or a slower cost growth, from one extra run of each.
 // The result is close to linear in both; the answer is the change that brings each year to the target, solved per
@@ -1176,7 +1176,9 @@ function renderPlanning(){
 async function renderOutcomeExplanation(code) {
   seriesData??=await fetch('series.json').then(r=>r.ok?r.json():Promise.reject(Error('series.json saknas')));
   if(code!==activeMunicipality) return;
-  const m=seriesData.municipalities[code],e=m.explanation,years=e.years,name=m.name;
+  const m=seriesData.municipalities[code],e=m.explanation;
+  if(!e) {$('outcome-explanation').hidden=true;return;}  // no hindcast for this municipality
+  const years=e.years,name=m.name;
   const head=first=>`<thead><tr><th scope="col">${first}</th>${years.map(y=>`<th scope="col">${y}</th>`).join('')}</tr></thead>`;
   const cells=(values,format=fmt)=>values.map(v=>`<td${v<0?' class="negative"':''}>${v==null?'–':format(Math.round(v))}</td>`).join('');
   const signed=v=>signedPeople.format(v);
@@ -1199,6 +1201,7 @@ function renderMunicipalityEvidence(period) {
   $('municipality-evidence-title').textContent=`Källor för ${name}`;
   const links=[
     [`Bokslut ${period.baseline.baseYear}`,period.sources.accounts],
+    ...(period.sources[`annual${period.baseline.baseYear}`]&&period.sources[`annual${period.baseline.baseYear}`]!==period.sources.accounts?[[`Kommunens årsredovisning ${period.baseline.baseYear}`,period.sources[`annual${period.baseline.baseYear}`]]]:[]),
     ...(period.sources.accounts.endsWith('/TAB6777')?[]:[['SCB:s resultaträkning, TAB6777','https://www.statistikdatabasen.scb.se/goto/sv/ssd/TAB6777']]),
     ['SCB:s balansräkning, TAB6779','https://www.statistikdatabasen.scb.se/goto/sv/ssd/TAB6779'],
     ['Folkmängd, Kolada N01951',period.sources.population],['Kolada','https://www.kolada.se/'],
@@ -1270,6 +1273,7 @@ const aiAdapter={
     if(name in {pkv:1,nationalPopulation:1,hindcast:1,responses:1,explanationSummary:1}) return seriesData.national[name==='nationalPopulation'?'population':name];
     const m=seriesData.municipalities[code];
     if(!m) throw Error(`Okänd kommun ${code}.`);
+    if(!m[name]) return {municipality:code,name:m.name,note:'Serien finns inte för kommunen: den startar bara från senaste bokslutet och har inget bakåttest.'};
     return {municipality:code,name:m.name,...m[name]};
   }
 };
@@ -1444,21 +1448,23 @@ function applyShared(state,firstYear,endYear){
 }
 function renderMunicipalityCards(){
   const ordered=Object.entries(municipalities).sort(([,a],[,b])=>a.name.localeCompare(b.name,'sv'));
-  $('municipality-cards').innerHTML=ordered.map(([code,{name}])=>{
+  const card=([code,{name}])=>{
     const base=regional[code].current.baseline,revenue=base.tax+base.grants,share=100*base.publishedResult/revenue;
     return `<a class="municipality-card" href="?kommun=${code}" data-code="${code}"><span class="card-name">${safe(name)}</span><span class="card-code">${code}</span>
       <dl><div><dt>Invånare</dt><dd>${fmt(base.reportedPopulation)}</dd></div><div><dt>Resultat ${base.baseYear}</dt><dd class="${base.publishedResult<0?'negative':''}">${signedMoney.format(Math.round(base.publishedResult))} mnkr</dd></div>
       <div><dt>Av skatt och bidrag</dt><dd>${decimal(share)} %</dd></div><div><dt>Skattesats</dt><dd>${decimal(base.taxRate)} %</dd></div></dl></a>`;
-  }).join('');
+  };
+  $('municipality-cards').innerHTML=Object.entries(counties).map(([prefix,county])=>
+    `<h2 class="county-heading">${safe(county)}</h2><div class="municipality-cards">${ordered.filter(([code])=>code.startsWith(prefix)).map(card).join('')}</div>`).join('');
   const year=regional[DEFAULT_MUNICIPALITY].current.baseline.baseYear;
   $('cards-note').innerHTML=`Bokslut ${year} för kommunen, inte koncernen: <a href="https://www.statistikdatabasen.scb.se/goto/sv/ssd/TAB6777">SCB:s räkenskapssammandrag</a>, för Motala årsredovisningen. Invånare 31 december ${year}.`;
 }
 function showStart(){
   document.body.classList.add('picking');
   $('start-view').hidden=false;
-  $('municipality-brand').textContent='Östergötland';
-  $('municipality-code').textContent='13 kommuner';
-  document.title='KOEKMO · Östergötlands kommuner';
+  $('municipality-brand').textContent='Kommuner';
+  $('municipality-code').textContent=`${Object.keys(municipalities).length} kommuner`;
+  document.title='KOEKMO · Kommunekonomiskt modell-labb';
   window.scrollTo(0,0);
 }
 function openMunicipality(code,firstYear=null){

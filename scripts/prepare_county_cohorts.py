@@ -2,12 +2,13 @@
 import json
 from pathlib import Path
 
+from county_sources import county_sources
 from prepare_demography import ROOT, by_age, calibrate, fertility_profiles, load
 from write_demography_modelica import cohort_records
 
 
 def county_cohorts(code, population_archive, years, base_years=(2024, 2025)):
-    sources = json.loads((ROOT / 'data/municipalities/ostergotland-sources.json').read_text())
+    sources = county_sources(code)
     if 'cohortArchive' not in sources:
         return {}
     archive = ROOT / sources['cohortArchive']

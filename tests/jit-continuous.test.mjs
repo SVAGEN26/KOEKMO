@@ -182,8 +182,9 @@ test('the exported Scenario.mo is the scenario the page ran',{skip},()=>{
   assert.throws(()=>modelicaSource(sourced,history,{timeModel:'annual'},revenue),/kontinuerlig/);
 });
 
-test('all 13 municipalities run eight years in continuous time from the 2024 and 2025 accounts',{skip},()=>{
-  for(const code of Object.keys(municipalities)) for(const [year,file] of [[2024,'web-2024.json'],[2025,'web.json']]) {
+test('every municipality runs eight years in continuous time from each year it can start',{skip},()=>{
+  for(const [code,{firstYears}] of Object.entries(municipalities)) for(const [year,file] of [[2024,'web-2024.json'],[2025,'web.json']]) {
+    if(!firstYears.includes(year+1)) continue;   // Örebro län starts from the latest accounts only
     const {baseline,history:local,planning:inputs}=read(`data/municipalities/${code}/${file}`);
     const extended=inputs?extendPlanning(inputs,year+8):null;
     const run=continuous({...baseline,planningInputs:extended},local);

@@ -16,7 +16,7 @@ import explain_outcome as eo  # noqa: E402
 import read_skr_vintages as skr  # noqa: E402
 
 load = lambda path: json.loads((ROOT / path).read_text())
-CODES = sorted(p.parent.name for p in (ROOT / 'data/municipalities').glob('[0-9]*/base-years.json'))
+CODES = sorted(p.parent.name for p in (ROOT / 'data/municipalities').glob('05*/base-years.json'))  # Örebro län has no hindcasts
 explanation = lambda code: load('data/outcome-explanation.json' if code == '0583' else f'data/municipalities/{code}/outcome-explanation.json')
 
 

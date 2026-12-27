@@ -97,9 +97,15 @@ test('Finspång uses its own base year, reacts to migration, and keeps the Motal
 
 
 test('the same cohort component runs for every municipality from both county base years',{skip},t=>{
-  let cohortError=0,groupError=0;
-  for(const [code,{packageName}] of Object.entries(municipalities)) {
+  let cohortError=0,groupError=0,compared=0;
+  for(const [code,{packageName,firstYears}] of Object.entries(municipalities)) {
     const current=read(`../data/municipalities/${code}/web.json`);
+    const observed=simulate(current.baseline,current.history,{demographyMode:'cohort-observed',years:1,migrationDelta:100});
+    assert.equal(observed.rows[1].year,2026,code);
+    assert.ok(Math.abs(observed.rows[1].populationBalance)<1e-7,code);
+    assert.equal(current.baseline.experiments.years.at(-1),2024,code);
+    if(!firstYears.includes(2025)) continue;   // Örebro län starts from the latest accounts only
+    compared++;
     const previous=read(`../data/municipalities/${code}/web-2024.json`);
     const baseline={...previous.baseline,planningInputs:extendPlanning(previous.planning,2032)};
     const groups=simulate(baseline,previous.history,{years:1});
@@ -112,12 +118,8 @@ test('the same cohort component runs for every municipality from both county bas
     assert.ok(first.population80Plus>0&&first.population80Plus<first.cohorts[4],code);
     assert.match(modelicaSource(baseline,previous.history,{demographyMode:'cohort'}),
       new RegExp(`data=Kommunekonomi\\.Municipalities\\.${packageName}\\.Data\\.SCB\\.${packageName.toLowerCase()}2024`));
-    const observed=simulate(current.baseline,current.history,{demographyMode:'cohort-observed',years:1,migrationDelta:100});
-    assert.equal(observed.rows[1].year,2026,code);
-    assert.ok(Math.abs(observed.rows[1].populationBalance)<1e-7,code);
-    assert.equal(current.baseline.experiments.years.at(-1),2024,code);
   }
-  t.diagnostic(`2025 absolute population error, mean across 13 municipalities: cohorts ${(cohortError/13).toFixed(1)}, five groups ${(groupError/13).toFixed(1)} people`);
+  t.diagnostic(`2025 absolute population error, mean across ${compared} municipalities: cohorts ${(cohortError/compared).toFixed(1)}, five groups ${(groupError/compared).toFixed(1)} people`);
 });
 
 // Properties of the model, checked in continuous time. Tax and grants are set at the start of each year; costs and

@@ -24,8 +24,8 @@ class MigrationGroups(unittest.TestCase):
         self.assertEqual(sorted(groups), ['A1', 'A2', 'B3', 'B4', 'B5', 'C6', 'C7', 'C8', 'C9'])
         self.assertEqual(sum(g['municipalities'] for g in groups.values()), 290)
         county = self.table['municipalities']
-        self.assertEqual(len(county), 13)
-        self.assertEqual({m['group'] for m in county.values()}, {'B3', 'B4', 'B5', 'C7'})
+        self.assertEqual(len(county), 25)   # Östergötland 13, Örebro län 12
+        self.assertEqual({m['group'] for code, m in county.items() if code.startswith('05')}, {'B3', 'B4', 'B5', 'C7'})
         self.assertEqual((county['0583']['group'], groups['B5']['name']), ('B5', 'Lågpendlingskommun nära större stad'))
         self.assertEqual(county['0580']['group'], 'B3')
         for rates in [g['rates'] for g in groups.values()] + [m['rates'] for m in county.values()]:

@@ -1,0 +1,53 @@
+{
+  "sources": {
+    "annual2025": "https://www.orebro.se/download/18.cb9e0e919dd7aa82685b5/1777536785535/%C3%85rsredovisning%20%C3%96rebro%20kommun%202025.pdf",
+    "budget2026": "https://www.orebro.se/download/18.373e7d5197a1b30d4419a5/1751453212420/%C3%96vergripande%20strategier%20och%20budget%202026%20med%20plan%20f%C3%B6r%202027-2029.pdf",
+    "tillaggsbudget2026": "https://www.orebro.se/download/18.4fd25cec19a0a2d3d491a28/1761748792311/Till%C3%A4ggsbudget%20till%20%C3%96vergripande%20strategier%20och%20budget%202026%20med%20plan%20f%C3%B6r%202027-2029.pdf"
+  },
+  "ownDebt": {
+    "2016": 4,
+    "2017": 4,
+    "2018": 4,
+    "2019": 4,
+    "2020": 4,
+    "2021": 4,
+    "2022": 4,
+    "2023": 4,
+    "2024": 4,
+    "2025": 4
+  },
+  "onLending": {
+    "2024": 19597.4,
+    "2025": 19850.4
+  },
+  "bankInterest": {
+    "2024": 824.2,
+    "2025": 554.6
+  },
+  "forecastInterestRate": {
+    "2025": 2.19
+  },
+  "workInProgress": {
+    "2024": 1726.2,
+    "2025": 938.1
+  },
+  "nonRecurring": {
+    "2024": {
+      "operating": 81,
+      "financial": 387.3
+    },
+    "2025": {
+      "operating": 48,
+      "financial": 139.4
+    }
+  },
+  "locators": {
+    "ownDebt": "Årsredovisning 2025 s. 48: Örebro kommun exklusive internbanken har 4 mnkr i lån 2021-2025. Åren 2016-2020 är antagna till samma belopp; texten säger att kommunen sedan flera år saknar egen låneskuld.",
+    "onLending": "Internbankens utlåning till bolagen, årsredovisning 2025 s. 49 och 68.",
+    "bankInterest": "Internbankens räntekostnader, årsredovisning 2025 s. 66. De motsvaras av ränteintäkter från bolagen.",
+    "forecastInterestRate": "Årsredovisning 2025 s. 20: genomsnittlig ränta 2,19 procent.",
+    "workInProgress": "Årsredovisning 2025 s. 60, pågående nyanläggningar, kommunen.",
+    "nonRecurring": "Årsredovisning 2025 s. 41: jämförelsestörande poster. Positivt tal är en intäkt som tas bort ur basåret.",
+    "cash": "Kassa och bank är 114 mnkr. Kommunen har dessutom 5 854 mnkr i kortfristiga placeringar (s. 60 och 68), delvis för pensioner, som modellen inte har med. Modellen lånar därför där kommunen i stället kan sälja placeringar."
+  }
+}

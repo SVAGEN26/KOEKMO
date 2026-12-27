@@ -1,0 +1,579 @@
+{
+  "retrieved_at": "2026-12-27T14:20:42.024595+00:00",
+  "municipality": "1882",
+  "source": "Statistics Sweden (SCB), Statistikdatabasen, CC0",
+  "files": [
+    {
+      "file": "TAB6777.json",
+      "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6777/data?lang=sv&outputFormat=json-stat2&valueCodes[Region]=1882&valueCodes[Resultatraknposter]=*&valueCodes[ContentsCode]=*&valueCodes[Tid]=2017&valueCodes[Tid]=2018&valueCodes[Tid]=2019&valueCodes[Tid]=2020&valueCodes[Tid]=2021&valueCodes[Tid]=2022&valueCodes[Tid]=2023&valueCodes[Tid]=2024&valueCodes[Tid]=2025",
+      "query": null,
+      "bytes": 5773,
+      "sha256": "36915aaf9a4392dc9c0f06dcbb5125d2d368ccf5237f641816acd518a053b981"
+    },
+    {
+      "file": "TAB6779.json",
+      "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6779/data?lang=sv&outputFormat=json-stat2&valueCodes[Region]=1882&valueCodes[Balansraknposter]=*&valueCodes[ContentsCode]=*&valueCodes[Tid]=2017&valueCodes[Tid]=2018&valueCodes[Tid]=2019&valueCodes[Tid]=2020&valueCodes[Tid]=2021&valueCodes[Tid]=2022&valueCodes[Tid]=2023&valueCodes[Tid]=2024&valueCodes[Tid]=2025",
+      "query": null,
+      "bytes": 13171,
+      "sha256": "607e03abccadd65bf624b3117c202127abd3dfcd7d6d704b192a9d9e482c87bd"
+    },
+    {
+      "file": "TAB6782.json",
+      "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6782/data?lang=sv&outputFormat=json-stat2&valueCodes[Region]=1882&valueCodes[Kontopost]=*&valueCodes[ContentsCode]=*&valueCodes[Tid]=2017&valueCodes[Tid]=2018&valueCodes[Tid]=2019&valueCodes[Tid]=2020&valueCodes[Tid]=2021&valueCodes[Tid]=2022&valueCodes[Tid]=2023&valueCodes[Tid]=2024&valueCodes[Tid]=2025",
+      "query": null,
+      "bytes": 7359,
+      "sha256": "619e14140a9bd33bf2c4e5223ba45dcde7257acbbad0d85d5833071b58ab6013"
+    },
+    {
+      "file": "TAB4202.json",
+      "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4202/data?lang=sv&outputFormat=json-stat2&valueCodes[Region]=1882&valueCodes[Kontopost]=*&valueCodes[ContentsCode]=*&valueCodes[Tid]=2017&valueCodes[Tid]=2018&valueCodes[Tid]=2019&valueCodes[Tid]=2020&valueCodes[Tid]=2021&valueCodes[Tid]=2022&valueCodes[Tid]=2023&valueCodes[Tid]=2024&valueCodes[Tid]=2025",
+      "query": null,
+      "bytes": 9352,
+      "sha256": "948b98a47873e16d7cb266456fd5a7b203a2401fbebd55b2a872abb383e22a68"
+    },
+    {
+      "file": "TAB5179.json",
+      "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5179/data?lang=sv&outputFormat=json-stat2&valueCodes[Region]=1882&valueCodes[Verksomrkom]=950&valueCodes[ContentsCode]=000002ZW&valueCodes[Tid]=2017&valueCodes[Tid]=2018&valueCodes[Tid]=2019&valueCodes[Tid]=2020&valueCodes[Tid]=2021&valueCodes[Tid]=2022&valueCodes[Tid]=2023&valueCodes[Tid]=2024&valueCodes[Tid]=2025",
+      "query": null,
+      "bytes": 2772,
+      "sha256": "9dec52cb6f268dd9f1071baaf0aae3b13da9315b0226e2d23d7396ff71fa4576"
+    },
+    {
+      "file": "population-2017-2024.json",
+      "url": "https://api.scb.se/OV0104/v1/doris/sv/ssd/BE/BE0101/BE0101A/BefolkningNy",
+      "query": {
+        "query": [
+          {
+            "code": "Region",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1882"
+              ]
+            }
+          },
+          {
+            "code": "Civilstand",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "OG",
+                "G",
+                "SK",
+                "ÄNKL"
+              ]
+            }
+          },
+          {
+            "code": "Alder",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "20",
+                "21",
+                "22",
+                "23",
+                "24",
+                "25",
+                "26",
+                "27",
+                "28",
+                "29",
+                "30",
+                "31",
+                "32",
+                "33",
+                "34",
+                "35",
+                "36",
+                "37",
+                "38",
+                "39",
+                "40",
+                "41",
+                "42",
+                "43",
+                "44",
+                "45",
+                "46",
+                "47",
+                "48",
+                "49",
+                "50",
+                "51",
+                "52",
+                "53",
+                "54",
+                "55",
+                "56",
+                "57",
+                "58",
+                "59",
+                "60",
+                "61",
+                "62",
+                "63",
+                "64",
+                "65",
+                "66",
+                "67",
+                "68",
+                "69",
+                "70",
+                "71",
+                "72",
+                "73",
+                "74",
+                "75",
+                "76",
+                "77",
+                "78",
+                "79",
+                "80",
+                "81",
+                "82",
+                "83",
+                "84",
+                "85",
+                "86",
+                "87",
+                "88",
+                "89",
+                "90",
+                "91",
+                "92",
+                "93",
+                "94",
+                "95",
+                "96",
+                "97",
+                "98",
+                "99",
+                "100+"
+              ]
+            }
+          },
+          {
+            "code": "Kon",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1",
+                "2"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "BE0101N1"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2017",
+                "2018",
+                "2019",
+                "2020",
+                "2021",
+                "2022",
+                "2023",
+                "2024"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json"
+        }
+      },
+      "bytes": 348609,
+      "sha256": "f27202179d5fdca6d05485cd63fa878c0fbc50be0f0c0bde55d9881032b442d4"
+    },
+    {
+      "file": "population-2025.json",
+      "url": "https://api.scb.se/OV0104/v1/doris/sv/ssd/BE/BE0101/BE0101A/BefolkningCKM",
+      "query": {
+        "query": [
+          {
+            "code": "Region",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1882"
+              ]
+            }
+          },
+          {
+            "code": "Civilstand",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "SC"
+              ]
+            }
+          },
+          {
+            "code": "Alder",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "20",
+                "21",
+                "22",
+                "23",
+                "24",
+                "25",
+                "26",
+                "27",
+                "28",
+                "29",
+                "30",
+                "31",
+                "32",
+                "33",
+                "34",
+                "35",
+                "36",
+                "37",
+                "38",
+                "39",
+                "40",
+                "41",
+                "42",
+                "43",
+                "44",
+                "45",
+                "46",
+                "47",
+                "48",
+                "49",
+                "50",
+                "51",
+                "52",
+                "53",
+                "54",
+                "55",
+                "56",
+                "57",
+                "58",
+                "59",
+                "60",
+                "61",
+                "62",
+                "63",
+                "64",
+                "65",
+                "66",
+                "67",
+                "68",
+                "69",
+                "70",
+                "71",
+                "72",
+                "73",
+                "74",
+                "75",
+                "76",
+                "77",
+                "78",
+                "79",
+                "80",
+                "81",
+                "82",
+                "83",
+                "84",
+                "85",
+                "86",
+                "87",
+                "88",
+                "89",
+                "90",
+                "91",
+                "92",
+                "93",
+                "94",
+                "95",
+                "96",
+                "97",
+                "98",
+                "99",
+                "100+1"
+              ]
+            }
+          },
+          {
+            "code": "Kon",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1",
+                "2"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "000007ME"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2025"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json"
+        }
+      },
+      "bytes": 11359,
+      "sha256": "1f4279c8144df04371694c5bb4ff1e4b59e4a63d10aa8294a9f872e87ffd8b0e"
+    },
+    {
+      "file": "changes-2017-2024.json",
+      "url": "https://api.scb.se/OV0104/v1/doris/sv/ssd/BE/BE0101/BE0101G/BefforandrKvRLK",
+      "query": {
+        "query": [
+          {
+            "code": "Region",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1882"
+              ]
+            }
+          },
+          {
+            "code": "Forandringar",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "115",
+                "130"
+              ]
+            }
+          },
+          {
+            "code": "Period",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "hel"
+              ]
+            }
+          },
+          {
+            "code": "Kon",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1+2"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "000002Z9"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2017",
+                "2018",
+                "2019",
+                "2020",
+                "2021",
+                "2022",
+                "2023",
+                "2024"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json"
+        }
+      },
+      "bytes": 1739,
+      "sha256": "c13c8a1dddc4ca67341461303edb568c7ead62cd7951a1ed49968285e0c5c96f"
+    },
+    {
+      "file": "changes-2025.json",
+      "url": "https://api.scb.se/OV0104/v1/doris/sv/ssd/BE/BE0101/BE0101G/BefforandrKvRLKCKM",
+      "query": {
+        "query": [
+          {
+            "code": "Region",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1882"
+              ]
+            }
+          },
+          {
+            "code": "Forandringar",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "115",
+                "130"
+              ]
+            }
+          },
+          {
+            "code": "Period",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "hel"
+              ]
+            }
+          },
+          {
+            "code": "Kon",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "TotSa"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "000007TB"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2025"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json"
+        }
+      },
+      "bytes": 933,
+      "sha256": "4c88b0a7daf31db0f9cda5858718ef9a5b64e231dd278c51f6d99adff43c1824"
+    },
+    {
+      "file": "tax-rate.json",
+      "url": "https://api.scb.se/OV0104/v1/doris/sv/ssd/OE/OE0101/Kommunalskatter2000",
+      "query": {
+        "query": [
+          {
+            "code": "Region",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "1882"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "OE0101D2"
+              ]
+            }
+          },
+          {
+            "code": "Tid",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2017",
+                "2018",
+                "2019",
+                "2020",
+                "2021",
+                "2022",
+                "2023",
+                "2024",
+                "2025"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json"
+        }
+      },
+      "bytes": 724,
+      "sha256": "bdafba6accb214a12c8633f9bf42fe236aeb3b0b9e43e23422fd96792724b3f1"
+    }
+  ]
+}

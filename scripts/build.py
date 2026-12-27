@@ -25,6 +25,31 @@ def sha(path):
     return digest.hexdigest()
 
 
+def explanation_series(e):
+    """The explanation run of one municipality as the page and the AI tools read it."""
+    years = [str(y) for y in e['years']]
+    return {
+        'source': 'scripts/explain_outcome.py', 'unit': 'mnkr', 'model': e['model'], 'baseYear': e['origin'], 'years': e['years'],
+        'description': 'Why the result did not become what was believed: the model from the base year\'s accounts as things '
+                       'were believed then, and with one cause at a time set to what happened (cumulative, in this order). '
+                       'remaining is the model with every outcome set in, minus the accounts, per line. Only inputs are '
+                       'changed, no equation.',
+        'baseYearResult': e['baseYear']['result'],
+        'steps': [{'step': s['step'], 'label': s['label'], 'result': [e['runs'][s['step']][y]['result'] for y in years]} for s in e['steps']],
+        'outcome': {'result': [e['outcome'][y]['result'] for y in years], 'source': e['outcome'][years[0]]['source']},
+        'remaining': {k: [r[k] for r in e['remainingByLine']] for k in e['remainingByLine'][0] if k != 'year'},
+        'inputs': e['inputs'],
+        'inflationScenario': {
+            'description': e['inflationScenario']['description'], 'priceSurprise': e['inflationScenario']['shock'],
+            **{name: [e['inflationScenario']['runs'][name][y]['result'] for y in years] for name in ('mechanism', 'compensated')}},
+        'taxAndGrants': {'outcome': [e['outcome'][y]['tax'] + e['outcome'][y]['grants'] for y in years],
+                         'believed': [e['runs']['believed'][y]['tax'] + e['runs']['believed'][y]['grants'] for y in years],
+                         'skr': [{'circular': f['circular'], 'published': f['published'],
+                                  'rows': [{'year': r['year'], 'forecast': r['tax'] + r['grants']} for r in f['rows']]}
+                                 for f in e['skrForecasts']],
+                         'skrSource': 'SKR, Prognosunderlag K; data/skr-historical/forecasts.json'}}
+
+
 def series_catalogue():
     """Outcomes and history the AI tools read (site/src/ai-tools.js, get_series): one file, with sources."""
     load = lambda path: json.loads((ROOT / path).read_text())
@@ -68,28 +93,9 @@ def series_catalogue():
                          'interestExpense': r['interestExpense'], 'debt': r['debt'], 'cash': r['cash'], 'assets': r['assets'],
                          'investment': r['investment'], 'grantComponents': r['grantComponents']})
         drift = residual['municipalities'].get(code, {})
-        e = load('data/outcome-explanation.json' if code == '0583' else f'data/municipalities/{code}/outcome-explanation.json')
-        years = [str(y) for y in e['years']]
-        explanation = {
-            'source': 'scripts/explain_outcome.py', 'unit': 'mnkr', 'model': e['model'], 'baseYear': e['origin'], 'years': e['years'],
-            'description': 'Why the result did not become what was believed: the model from the base year\'s accounts as things '
-                           'were believed then, and with one cause at a time set to what happened (cumulative, in this order). '
-                           'remaining is the model with every outcome set in, minus the accounts, per line. Only inputs are '
-                           'changed, no equation.',
-            'baseYearResult': e['baseYear']['result'],
-            'steps': [{'step': s['step'], 'label': s['label'], 'result': [e['runs'][s['step']][y]['result'] for y in years]} for s in e['steps']],
-            'outcome': {'result': [e['outcome'][y]['result'] for y in years], 'source': e['outcome'][years[0]]['source']},
-            'remaining': {k: [r[k] for r in e['remainingByLine']] for k in e['remainingByLine'][0] if k != 'year'},
-            'inputs': e['inputs'],
-            'inflationScenario': {
-                'description': e['inflationScenario']['description'], 'priceSurprise': e['inflationScenario']['shock'],
-                **{name: [e['inflationScenario']['runs'][name][y]['result'] for y in years] for name in ('mechanism', 'compensated')}},
-            'taxAndGrants': {'outcome': [e['outcome'][y]['tax'] + e['outcome'][y]['grants'] for y in years],
-                             'believed': [e['runs']['believed'][y]['tax'] + e['runs']['believed'][y]['grants'] for y in years],
-                             'skr': [{'circular': f['circular'], 'published': f['published'],
-                                      'rows': [{'year': r['year'], 'forecast': r['tax'] + r['grants']} for r in f['rows']]}
-                                     for f in e['skrForecasts']],
-                             'skrSource': 'SKR, Prognosunderlag K; data/skr-historical/forecasts.json'}}
+        explained_file = 'data/outcome-explanation.json' if code == '0583' else f'data/municipalities/{code}/outcome-explanation.json'
+        # A municipality that starts from the latest accounts only has no explanation run.
+        explanation = explanation_series(load(explained_file)) if (ROOT / explained_file).is_file() else None
         out['municipalities'][code] = {
             'name': records['name'],
             'accounts': {'unit': 'mnkr; population in persons; taxRate in percent', 'source': records['source'],
@@ -138,7 +144,7 @@ def main():
         package = records['packageName']
         municipal_data[code] = {
             'current': json.loads((folder / 'web.json').read_text()),
-            'historical': json.loads((folder / 'web-2024.json').read_text()),
+            'historical': json.loads((folder / 'web-2024.json').read_text()) if (folder / 'web-2024.json').is_file() else None,
         }
         if code != '0583':
             shutil.copy2(ROOT / 'modelica/Kommunekonomi/Municipalities' / f'{package}.mo', DIST / f'{package}.mo')

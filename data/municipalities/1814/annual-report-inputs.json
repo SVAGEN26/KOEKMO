@@ -1,0 +1,49 @@
+{
+  "sources": {
+    "annual2025": "https://lekeberg.se/download/18.7e770ca319dd77309c32f97/1777470732302/%C3%85rsredovisning%202025.pdf",
+    "kf-protokoll2026": "https://meetings.lekeberg.se/committees/kommunfullmaktige/mote-2025-11-24/protocol/protokoll-kf-2025-11-24pdf?downloadMode=open"
+  },
+  "ownDebt": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+  },
+  "onLending": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+  },
+  "bankInterest": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+  },
+  "forecastInterestRate": {
+    "2025": 2.5
+  },
+  "locators": {
+    "ownDebt": "Kommunen har inga egna banklån (årsredovisning 2025 s. 20); SCB:s poster visar noll alla år 2016-2025. Räntekostnaden i SCB:s 6782:380 är leasing och ligger kvar i övriga finansiella kostnader. SCB:s långfristiga utlåning är betald med egna pengar och räknas inte som vidareutlåning.",
+    "forecastInterestRate": "Antagande: internräntan 2,5 procent, årsredovisning 2025 s. 78. Egna lån saknas."
+  }
+}

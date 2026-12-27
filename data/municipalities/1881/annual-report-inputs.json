@@ -1,0 +1,49 @@
+{
+  "sources": {
+    "annual2025": "https://www.kumla.se/download/18.16b70fd919d9a51885d8f95/1777368553847/Kumla%20kommuns%20%C3%A5rsredovisning%202025.pdf",
+    "budget2026": "https://www.kumla.se/download/18.5f553a3d19c9879cd6a1393/1772723832497/Kumla%20kommun%20Budget%202026.pdf",
+    "budget2027": "https://www.kumla.se/download/18.5f22ff8a1a24fd76ca815a7/1797602359269/Budget%202027%2C%20fler%C3%A5rsplan%202028-2029.pdf"
+  },
+  "ownDebt": {
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+  },
+  "bankInterest": {
+    "2024": 0,
+    "2025": 0
+  },
+  "ownCash": {
+    "2024": 189,
+    "2025": 24
+  },
+  "forecastInterestRate": {
+    "2025": 2.75
+  },
+  "workInProgress": {
+    "2024": 173.562,
+    "2025": 262.845
+  },
+  "nonRecurring": {
+    "2024": {
+      "operating": 7.937,
+      "financial": 5.087
+    },
+    "2025": {
+      "operating": 19.284,
+      "financial": 1.598
+    }
+  },
+  "budgetResult": {
+    "2025": 25.4
+  },
+  "locators": {
+    "ownDebt": "Årsredovisning 2025 s. 15: kommunen har inga skulder i banker eller kreditinstitut; not 23 (s. 72) och not 24 (s. 73) visar noll 2025 och 2024. Budget 2027 s. 12 visar noll även 2023. SCB TAB6779:134 har ändå 56 mnkr kortfristigt 2025; årsredovisningen gäller. Finansiell leasing, 403 mnkr (not 23), räknas inte som lån här; dess kostnad ligger i avskrivningar och övriga finansiella kostnader.",
+    "bankInterest": "Utan banklån finns ingen bankränta: not 9 (s. 64) har inga räntekostnader på lån för kommunen. SCB:s räntekostnad (6782:380) är i huvudsak leasing och ligger kvar i övriga finansiella kostnader.",
+    "ownCash": "Kommunens egen likviditet utan placeringar för pensioner, mnkr. Årsredovisning 2025 s. 43: minskade med 165 till 24. Kassa och bank i balansräkningen, 145 (2025) och 282 (2024), innehåller från 2024 även bolagens medel på koncernkontot, som kommunen är skyldig dem.",
+    "forecastInterestRate": "Antagande: kommunens internränta 2,75 procent, budget 2026 s. 39 och budget 2027 s. 35. Egna lån saknas vid årsskiftet 2025/26. Bolagens genomsnittsränta var 2,21 procent, 2,90 utan derivat (årsredovisning 2025 s. 15 och 72).",
+    "workInProgress": "Årsredovisning 2025 s. 58, Pågående arbete, not 14, kommunen.",
+    "nonRecurring": "Årsredovisning 2025 s. 65, not 10, kommunen: realisationsvinster minus utrangering (operating), orealiserade värdeförändringar (financial). Positivt tal är en intäkt som tas bort ur basåret. Summa 20,882 (2025) och 13,024 (2024).",
+    "budgetResult": "Årsredovisning 2025 s. 38: resultatet 78,2 var 52,8 bättre än budgeterat."
+  }
+}

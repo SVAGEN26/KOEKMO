@@ -1,0 +1,22 @@
+{
+  "sources": {
+    "annual2025": "https://www.lindesberg.se/download/18.7871ff3019d9a5b28ac939/1776439657234/Kallelse%20kommunfullm%C3%A4ktige%202026-04-20.pdf",
+    "budget2026": "https://www.lindesberg.se/download/18.52c1773a19b2beaf73b7072c/1768805188254/M%C3%A5l%20och%20budget%202026-2028.pdf",
+    "budget2027": "https://www.lindesberg.se/download/18.1287f9119ed44c3e3b4feaa/1785822713583/M%C3%A5l%20och%20budget%202027-2029%20Kommunfullm%C3%A4ktige.pdf"
+  },
+  "ownDebt": {
+    "2024": 0.3,
+    "2025": 303.3
+  },
+  "onLending": {
+    "2024": 123.7,
+    "2025": 62
+  },
+  "forecastInterestRate": {
+    "2025": 2.75
+  },
+  "locators": {
+    "ownDebt": "Årsredovisning 2025 s. 78, not 23: lån för VA-kollektivet 303,3. Lånet för Tallen (62,0; 124,0 år 2024) motsvaras av en fordran på 123,7 (not 16, s. 75) och räknas som vidareutlåning. SCB:s långfristiga fordran på 48,4 är en utdelningsfordran, inte utlåning.",
+    "forecastInterestRate": "Antagande: internräntan 2,75 procent, budget 2026 s. 16."
+  }
+}

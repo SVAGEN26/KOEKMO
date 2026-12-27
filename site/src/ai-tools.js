@@ -3,7 +3,7 @@
 // The tools only call the adapter the page provides; no model text or code from the assistant reaches the compiler.
 
 // What the assistant should know and how it should work; the bridge (MCP) and the page's own chat (ai-chat.js) both send it.
-export const INSTRUCTIONS='Scenariolabb för kommunekonomin i Östergötlands 13 kommuner. Verktygen arbetar i den sida användaren har öppen: '
+export const INSTRUCTIONS='Scenariolabb för kommunekonomin i 25 kommuner i Östergötland (13) och Örebro län (12, start bara 2026 och utan bakåttest). Verktygen arbetar i den sida användaren har öppen: '
   +'börja med get_state och list_assumptions, pröva med preview_scenario och visa med set_assumptions.';
 export const GUIDANCE='Börja med get_state och list_assumptions och läs förklaringarna. Hämta utfall med get_series (accounts) om historiken behövs. '
   +'Pröva alternativ med preview_scenario och jämför resultat, skuld och kassa. Visa det scenario du rekommenderar med set_assumptions '

@@ -1,0 +1,39 @@
+{
+  "sources": {
+    "annual2025": "https://www.hellefors.se/download/18.5f20c8e71a06fc40677b0e47/1788765556176/%C3%85rsredovisning%202025.pdf",
+    "budget2026": "https://www.hellefors.se/download/18.6b7f89c719c00940c4d89779/1769693558666/Strategisk%20planering%202026-2030%20och%20budget%202026.pdf"
+  },
+  "ownDebt": {
+    "2024": 303.1,
+    "2025": 352.9
+  },
+  "bankInterest": {
+    "2024": 5.5,
+    "2025": 8.3
+  },
+  "ownCash": {
+    "2024": 26.6,
+    "2025": 6.0
+  },
+  "forecastInterestRate": {
+    "2025": 2.48
+  },
+  "workInProgress": {
+    "2024": 3.701,
+    "2025": 15.185
+  },
+  "nonRecurring": {
+    "2024": {
+      "operating": -2.375,
+      "financial": 0
+    }
+  },
+  "locators": {
+    "ownDebt": "Årsredovisning 2025 s. 43 och not 22 (s. 90): 322,9 långfristigt och 30,0 kortfristigt. SCB:s kortfristiga del (13,8) räknas inte.",
+    "bankInterest": "SCB 6782:380 minus leasingräntan i årsredovisning 2025 s. 86 (5,590 och 5,189).",
+    "ownCash": "Årsredovisning 2025 s. 89, not 19: kassa och bank minus Hällefors Bostads AB:s del på koncernkontot (31,401 och 6,338).",
+    "forecastInterestRate": "Årsredovisning 2025 s. 47 och 90: 2,48 procent vid årsskiftet.",
+    "workInProgress": "Årsredovisning 2025 s. 77, not 15, kommunen.",
+    "nonRecurring": "Årsredovisning 2025 s. 85, not 5: kostnader av engångskaraktär 2024."
+  }
+}

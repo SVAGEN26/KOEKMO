@@ -42,7 +42,7 @@ KPIS = {
 def request(url, attempts=4):
     for attempt in range(attempts):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'Motala-research-data/1.0'})
+            req = urllib.request.Request(url, headers={'User-Agent': 'municipal-research-data/1.0'})
             with urllib.request.urlopen(req, timeout=60) as response:
                 return response.read()
         except OSError:
